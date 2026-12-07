@@ -39,9 +39,16 @@ import {
   Zap
 } from "lucide-react";
 import { content, Language, Article } from "./types";
-import { staticContentData, siteMetadata, buildJsonLdSchema } from "./staticContent";
+import {
+  staticContentData,
+  siteMetadata,
+  buildJsonLdSchema,
+  contractReviewMetadata,
+  buildContractReviewJsonLdSchema
+} from "./staticContent";
 import GruenderstrukturCheck from "./components/GruenderstrukturCheck";
 import VardaNavigator from "./components/VardaNavigator";
+import ContractReviewPage from "./components/ContractReviewPage";
 
 import contractIntelligenceImage from "./assets/images/contractintelligence2.png"
 import contractIntelligenceImageEng from "./assets/images/contractintelligence2eng.png"
@@ -822,7 +829,20 @@ export default function App() {
     }
     return "DE";
   });
-  const [currentView, setCurrentView] = useState<"website" | "navigator">("website");
+  const [currentView, setCurrentView] = useState<"website" | "navigator" | "vertragspruefung">(() => {
+    if (typeof window !== "undefined") {
+      const path = window.location.pathname.toLowerCase();
+      if (
+        path === "/vertragspruefung" ||
+        path === "/vertragspruefung/" ||
+        path === "/en/contract-review" ||
+        path === "/en/contract-review/"
+      ) {
+        return "vertragspruefung";
+      }
+    }
+    return "website";
+  });
   const [activeSection, setActiveSection] = useState("home");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [isKompendiumOpen, setIsKompendiumOpen] = useState(false);
@@ -943,11 +963,27 @@ export default function App() {
     return () => clearInterval(carouselTimer);
   }, []);
 
-  // Language switcher that switches between / and /en/ cleanly with window history
+  // Language switcher that switches between / and /en/ (or /vertragspruefung and /en/contract-review) cleanly with window history
   const switchLanguage = (newLang: Language) => {
     setLang(newLang);
     if (typeof window !== "undefined") {
       const hash = window.location.hash;
+      const currentPath = window.location.pathname.toLowerCase();
+      const isContractReviewPath =
+        currentView === "vertragspruefung" ||
+        currentPath === "/vertragspruefung" ||
+        currentPath === "/vertragspruefung/" ||
+        currentPath === "/en/contract-review" ||
+        currentPath === "/en/contract-review/";
+
+      if (isContractReviewPath) {
+        const targetPath = newLang === "EN" ? "/en/contract-review/" : "/vertragspruefung/";
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState(null, "", targetPath);
+        }
+        return;
+      }
+
       const targetPath = newLang === "EN" ? "/en/" : "/";
       if (window.location.pathname !== targetPath) {
         window.history.pushState(null, "", targetPath + (hash || ""));
@@ -955,11 +991,49 @@ export default function App() {
     }
   };
 
-  // Standalone linkability and language sync routing for "Gründerstruktur Check" and Varda Legal Navigator
+  const homeBasePath = lang === "EN" ? "/en/" : "/";
+  const contractReviewPath = lang === "EN" ? "/en/contract-review/" : "/vertragspruefung/";
+
+  const navigateToContractReview = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", contractReviewPath);
+    }
+    setCurrentView("vertragspruefung");
+    setSelectedArticle(null);
+    setIsMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const navigateToWebsite = (e: React.MouseEvent<HTMLAnchorElement>, targetHash?: string) => {
+    e.preventDefault();
+    const cleanHash = targetHash ? (targetHash.startsWith("#") ? targetHash : `#${targetHash}`) : "";
+    const nextUrl = `${homeBasePath}${cleanHash === "#home" ? "" : cleanHash}`;
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", nextUrl);
+    }
+    setCurrentView("website");
+    setSelectedArticle(null);
+    setIsMenuOpen(false);
+    setTimeout(() => {
+      if (cleanHash && cleanHash !== "#home") {
+        const el = document.getElementById(cleanHash.slice(1));
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 120);
+  };
+
+  // Standalone linkability and language sync routing for "Gründerstruktur Check", Varda Legal Navigator and Contract Review
   useEffect(() => {
     const handleRouting = () => {
       const hash = window.location.hash;
       const path = window.location.pathname.toLowerCase();
+      const isDeContractReview = path === "/vertragspruefung" || path === "/vertragspruefung/";
+      const isEnContractReview = path === "/en/contract-review" || path === "/en/contract-review/";
 
       if (path.startsWith("/en") || path === "/en") {
         setLang("EN");
@@ -1015,6 +1089,10 @@ export default function App() {
           "#kontakt"
         ];
         if (anchors.includes(hash)) {
+          if (isDeContractReview || isEnContractReview) {
+            const targetBase = isEnContractReview ? "/en/" : "/";
+            window.history.replaceState(null, "", targetBase + hash);
+          }
           setCurrentView("website");
           setTimeout(() => {
             const element = document.getElementById(hash.slice(1));
@@ -1022,6 +1100,16 @@ export default function App() {
               element.scrollIntoView({ behavior: "smooth" });
             }
           }, 150);
+        } else if (isEnContractReview) {
+          setLang("EN");
+          setCurrentView("vertragspruefung");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (isDeContractReview) {
+          setLang("DE");
+          setCurrentView("vertragspruefung");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          setCurrentView("website");
         }
       }
     };
@@ -1042,16 +1130,19 @@ export default function App() {
   useEffect(() => {
     // 1. Determine active page content parameters
     const origin = typeof window !== "undefined" ? window.location.origin : "https://vardalegal.com";
-    const canonicalUrl = lang === "EN" ? "https://vardalegal.com/en/" : "https://vardalegal.com/";
+    const activeMeta =
+      currentView === "vertragspruefung"
+        ? contractReviewMetadata[lang]
+        : siteMetadata[lang];
+    const canonicalUrl = activeMeta.canonicalUrl;
 
     // Sync html root lang attribute
     if (typeof document !== "undefined" && document.documentElement) {
-      document.documentElement.lang = lang === "DE" ? "de" : "en";
+      document.documentElement.lang = activeMeta.htmlLang;
     }
 
-    const meta = siteMetadata[lang];
-    let pageTitle = meta.title;
-    let pageDescription = meta.description;
+    let pageTitle = activeMeta.title;
+    let pageDescription = activeMeta.description;
     let pageImage = `${origin}${execFigmaImage}`;
     let pageType = "website";
 
@@ -1061,7 +1152,7 @@ export default function App() {
         ? "Unser interaktives Kanzlei-Prüfungs-Toolkit bietet unmittelbare Orientierung für Corporate- und Handelsrecht. Executive Checks für Gesellschaftsstrukturen und Commercial-Risk-Faktoren."
         : "Our interactive legal assessment toolkit brings immediate governance precision to your browser. Checks for share structures, corporate compliance and commercial contracts.";
       pageImage = `${origin}${execFigmaImage}`;
-    } else if (selectedArticle) {
+    } else if (selectedArticle && currentView === "website") {
       pageTitle = `${selectedArticle.title} | Varda Legal`;
       pageDescription = selectedArticle.abstract || selectedArticle.excerpt || pageDescription;
       pageType = "article";
@@ -1090,9 +1181,9 @@ export default function App() {
       }
       link.setAttribute("href", href);
     };
-    updateHreflang("de", meta.hreflangDe);
-    updateHreflang("en", meta.hreflangEn);
-    updateHreflang("x-default", meta.hreflangXDefault);
+    updateHreflang("de", activeMeta.hreflangDe);
+    updateHreflang("en", activeMeta.hreflangEn);
+    updateHreflang("x-default", activeMeta.hreflangXDefault);
 
     // 4. Set Standard and Open Graph meta-tags
     const updateMetaTag = (attrName: "name" | "property", attrVal: string, contentVal: string) => {
@@ -1113,12 +1204,18 @@ export default function App() {
     updateMetaTag("property", "og:url", canonicalUrl);
     updateMetaTag("property", "og:type", pageType);
     updateMetaTag("property", "og:site_name", "Varda Legal");
-    updateMetaTag("property", "twitter:card", "summary_large_image");
-    updateMetaTag("property", "twitter:title", pageTitle);
-    updateMetaTag("property", "twitter:description", pageDescription);
+    updateMetaTag("property", "og:locale", activeMeta.ogLocale);
+    updateMetaTag("property", "og:locale:alternate", activeMeta.ogLocaleAlternate);
+    updateMetaTag("name", "twitter:card", "summary_large_image");
+    updateMetaTag("name", "twitter:title", pageTitle);
+    updateMetaTag("name", "twitter:description", pageDescription);
 
     // 5. Build structured JSON-LD data from single source of truth
-    const baseSchema = buildJsonLdSchema(lang) as { "@context": string; "@graph": any[] };
+    const baseSchema = (
+      currentView === "vertragspruefung"
+        ? buildContractReviewJsonLdSchema(lang)
+        : buildJsonLdSchema(lang)
+    ) as { "@context": string; "@graph": any[] };
     const graph: any[] = [...baseSchema["@graph"]];
 
     // If on Varda Navigator view, inject WebPage and Service JSON-LD schemas
@@ -1142,8 +1239,8 @@ export default function App() {
       });
     }
 
-    // If reading an article, inject BlogPosting and FAQPage if FAQ questions exist
-    if (selectedArticle) {
+    // If reading an article on the main site, inject BlogPosting and FAQPage if FAQ questions exist
+    if (selectedArticle && currentView === "website") {
       graph.push({
         "@type": "BlogPosting",
         "@id": `${canonicalUrl}#entry`,
@@ -1179,35 +1276,37 @@ export default function App() {
       }
     }
 
-    // Add blogs schema to keep reference of standard content
-    graph.push({
-      "@type": "Blog",
-      "@id": "https://vardalegal.com/#blog",
-      "name": "Denkwerk",
-      "publisher": {
-        "@id": "https://vardalegal.com/#legalservice"
-      },
-      "blogPost": [
-        {
-          "@type": "BlogPosting",
-          "headline": "Die Series A-Runde in Deutschland: Anatomie des Term Sheets",
-          "datePublished": "2026-05-14",
-          "abstract": "Liquidationspräferenzen, Vesting-Klauseln und Anti-Dilution: Ein pragmatischer Navigator durch die wichtigsten Deal-Terms deutscher VCs im Jahr 2026."
+    // Add blogs schema on homepage/navigator views only (never overwrite Contract Review pages with homepage blog schema)
+    if (currentView !== "vertragspruefung") {
+      graph.push({
+        "@type": "Blog",
+        "@id": "https://vardalegal.com/#blog",
+        "name": "Denkwerk",
+        "publisher": {
+          "@id": "https://vardalegal.com/#legalservice"
         },
-        {
-          "@type": "BlogPosting",
-          "headline": "VSOP vs. ESOP: Was bringt Schlüsselmitarbeiter wirklich zum Bleiben?",
-          "datePublished": "2026-04-03",
-          "abstract": "Virtuelle Mitarbeiterbeteiligungsprogramme (VSOP) sind der deutsche Standard. Doch wie gestaltet man sie steuerlich optimal und motivationsfördernd?"
-        },
-        {
-          "@type": "BlogPosting",
-          "headline": "Fintech & BaFin: Lizenzierungsgrenzen klug navigieren",
-          "datePublished": "2026-03-12",
-          "abstract": "Wann greift das KWG oder ZAG? Wie junge Fintech-Scaleups regulatorische Fallstricke umgehen und Partnerschaften rechtssicher strukturieren."
-        }
-      ]
-    });
+        "blogPost": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Die Series A-Runde in Deutschland: Anatomie des Term Sheets",
+            "datePublished": "2026-05-14",
+            "abstract": "Liquidationspräferenzen, Vesting-Klauseln und Anti-Dilution: Ein pragmatischer Navigator durch die wichtigsten Deal-Terms deutscher VCs im Jahr 2026."
+          },
+          {
+            "@type": "BlogPosting",
+            "headline": "VSOP vs. ESOP: Was bringt Schlüsselmitarbeiter wirklich zum Bleiben?",
+            "datePublished": "2026-04-03",
+            "abstract": "Virtuelle Mitarbeiterbeteiligungsprogramme (VSOP) sind der deutsche Standard. Doch wie gestaltet man sie steuerlich optimal und motivationsfördernd?"
+          },
+          {
+            "@type": "BlogPosting",
+            "headline": "Fintech & BaFin: Lizenzierungsgrenzen klug navigieren",
+            "datePublished": "2026-03-12",
+            "abstract": "Wann greift das KWG oder ZAG? Wie junge Fintech-Scaleups regulatorische Fallstricke umgehen und Partnerschaften rechtssicher strukturieren."
+          }
+        ]
+      });
+    }
 
     const consolidatedSchema = {
       "@context": "https://schema.org",
@@ -1388,14 +1487,11 @@ export default function App() {
 
       {/* HEADER NAVIGATION */}
       <header className="sticky top-0 z-40 w-full border-b border-charcoal/10 bg-paper-light/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 md:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 md:px-8">
           {/* Logo Stacked in Premium Sans-Serif */}
           <a 
-            href="#home" 
-            onClick={() => {
-              setCurrentView("website");
-              window.location.hash = "#home";
-            }}
+            href={homeBasePath}
+            onClick={(e) => navigateToWebsite(e, "#home")}
             className="flex flex-col select-none leading-none group shrink-0"
           >
             <span className="font-display text-lg font-bold tracking-[0.22em] text-charcoal leading-none">VARDA</span>
@@ -1403,46 +1499,34 @@ export default function App() {
           </a>
 
           {/* Desktop Visible Editorial Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8 font-mono text-xs uppercase tracking-widest text-charcoal/80">
-            <a 
-              href="#ma" 
-              onClick={() => setCurrentView("website")}
-              className="hover:text-[#C0823E] transition-colors py-1 font-semibold"
-            >
-              M&A
-            </a>
-            <a 
-              href="#startups-scaleups" 
-              onClick={() => setCurrentView("website")}
-              className="hover:text-[#C0823E] transition-colors py-1 font-semibold"
-            >
-              {lang === "DE" ? "STARTUPS & SCALE-UPS" : "STARTUPS & SCALE-UPS"}
-            </a>
-            <a 
-              href="#so-arbeitet-varda" 
-              onClick={() => setCurrentView("website")}
-              className="hover:text-[#C0823E] transition-colors py-1 font-semibold"
-            >
-              {lang === "DE" ? "SO ARBEITET VARDA" : "HOW VARDA WORKS"}
-            </a>
-            <a 
-              href="#konstantin" 
-              onClick={() => setCurrentView("website")}
-              className="hover:text-[#C0823E] transition-colors py-1 font-semibold"
-            >
-              KONSTANTIN
-            </a>
-            <a 
-              href="#letsgo" 
-              onClick={() => setCurrentView("website")}
-              className="hover:text-[#C0823E] transition-colors py-1 font-semibold"
-            >
-              {lang === "DE" ? "KONTAKT" : "CONTACT"}
-            </a>
+          <nav className="hidden xl:flex items-center space-x-5 font-mono text-xs uppercase tracking-wider text-charcoal/80 whitespace-nowrap">
+            {staticContentData[lang].navLinks.map((navItem) => {
+              const isContractReviewLink =
+                navItem.href.includes("vertragspruefung") || navItem.href.includes("contract-review");
+              const hashIndex = navItem.href.indexOf("#");
+              const targetHash = hashIndex >= 0 ? navItem.href.slice(hashIndex) : "#home";
+
+              return (
+                <a
+                  key={navItem.href}
+                  href={navItem.href}
+                  onClick={(e) =>
+                    isContractReviewLink
+                      ? navigateToContractReview(e)
+                      : navigateToWebsite(e, targetHash)
+                  }
+                  className={`hover:text-[#C0823E] transition-colors py-1 font-semibold ${
+                    isContractReviewLink && currentView === "vertragspruefung" ? "text-[#C0823E]" : ""
+                  }`}
+                >
+                  {navItem.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Top Right Controls (Language Switch, Primary CTA, Circular Menu Button) */}
-          <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="flex items-center space-x-3 sm:space-x-4 shrink-0">
             {/* Language Switch */}
             <div className="flex items-center border border-charcoal/15 px-2.5 py-1 font-mono text-[10px] tracking-wider bg-white/60 shadow-2xs">
               <button
@@ -1468,8 +1552,8 @@ export default function App() {
 
             {/* Primary CTA Button */}
             <a
-              href="#letsgo"
-              onClick={() => setCurrentView("website")}
+              href={`${homeBasePath}#letsgo`}
+              onClick={(e) => navigateToWebsite(e, "#letsgo")}
               className="bg-charcoal text-white hover:bg-[#C0823E] text-[11px] font-mono uppercase tracking-wider px-3.5 py-2 sm:px-4 sm:py-2.5 transition-colors duration-300 font-bold shrink-0 inline-flex items-center"
             >
               {d.nav.cta}
@@ -1533,7 +1617,7 @@ export default function App() {
               
               {/* Header inside the dropdown */}
               <div className="flex justify-between items-center pb-8 border-b border-charcoal/10">
-                <a href="#home" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-2 font-display text-lg font-bold tracking-widest text-[#2C2C2C]">
+                <a href={homeBasePath} onClick={(e) => navigateToWebsite(e, "#home")} className="flex items-center space-x-2 font-display text-lg font-bold tracking-widest text-[#2C2C2C]">
                   <span>VARDA</span>
                   <span className="text-brand-red font-sans text-xl font-black">•</span>
                   <span className="font-serif italic font-normal tracking-normal text-base text-charcoal/85">Legal</span>
@@ -1607,25 +1691,33 @@ export default function App() {
                         sec: "02",
                         desc: lang === "DE" ? "Gründung, Wachstum & operative Verträge" : "Formation, growth & commercial agreements"
                       },
+                      {
+                        label: lang === "DE" ? "Vertragsprüfung" : "Contract Review",
+                        href: contractReviewPath,
+                        isContractReview: true,
+                        subtitle: lang === "DE" ? "03 / Vertragsprüfung" : "03 / Contract Review",
+                        sec: "03",
+                        desc: lang === "DE" ? "Anwaltliche Prüfung von Vertragsentwürfen" : "Lawyer-reviewed commercial contract drafts"
+                      },
                       { 
                         label: lang === "DE" ? "So arbeitet Varda" : "How Varda Works", 
                         target: "#so-arbeitet-varda", 
-                        subtitle: lang === "DE" ? "03 / Methode" : "03 / Methodology",
-                        sec: "03",
+                        subtitle: lang === "DE" ? "04 / Methode" : "04 / Methodology",
+                        sec: "04",
                         desc: lang === "DE" ? "Vier-Schritte-Methode & klare Handlungsempfehlung" : "Four-step methodology & actionable recommendations"
                       },
                       { 
                         label: "Konstantin", 
                         target: "#konstantin", 
-                        subtitle: lang === "DE" ? "04 / Profil" : "04 / Profile",
-                        sec: "04",
+                        subtitle: lang === "DE" ? "05 / Profil" : "05 / Profile",
+                        sec: "05",
                         desc: lang === "DE" ? "Dr. Konstantin Filbinger · Hintergrund & Prinzipien" : "Dr. Konstantin Filbinger · Background & principles"
                       },
                       { 
                         label: lang === "DE" ? "Kontakt" : "Contact", 
                         target: "#letsgo", 
-                        subtitle: lang === "DE" ? "05 / Erstgespräch" : "05 / Consultation",
-                        sec: "05",
+                        subtitle: lang === "DE" ? "06 / Erstgespräch" : "06 / Consultation",
+                        sec: "06",
                         desc: lang === "DE" ? "Direkter Kontakt & Terminvereinbarung" : "Direct contact & consultation"
                       }
                     ].map((menuItem, idx) => (
@@ -1635,14 +1727,17 @@ export default function App() {
                         className="border-b border-charcoal/10 pb-2.5 group transition-all duration-300"
                       >
                         <a
-                          href={menuItem.target}
-                          onClick={() => {
-                            setIsMenuOpen(false);
-                            if (menuItem.target.includes("navigator")) {
+                          href={menuItem.href ?? `${homeBasePath}${menuItem.target}`}
+                          onClick={(e) => {
+                            if (menuItem.isContractReview) {
+                              navigateToContractReview(e);
+                            } else if (menuItem.target && menuItem.target.includes("navigator")) {
+                              e.preventDefault();
+                              setIsMenuOpen(false);
                               setCurrentView("navigator");
                               window.scrollTo({ top: 0, behavior: "smooth" });
                             } else {
-                              setCurrentView("website");
+                              navigateToWebsite(e, menuItem.target);
                             }
                           }}
                           className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-1"
@@ -1733,6 +1828,8 @@ export default function App() {
               window.location.hash = "#home";
             }}
           />
+        ) : currentView === "vertragspruefung" ? (
+          <ContractReviewPage lang={lang} onNavigateHome={navigateToWebsite} />
         ) : (
           <>
             {/* SECTION 1: HOMEPAGE (HERO REFINEMENT) */}
@@ -2018,10 +2115,10 @@ export default function App() {
             </h2>
           </div>
 
-          {/* 3 Mandate Worlds Editorial Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-stretch">
+          {/* 4 Mandate Worlds 2x2 Editorial Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-12 md:gap-y-14 items-stretch">
             {staticContentData[lang].mandatesList.map((mandate, mIdx) => {
-              const isCore = mIdx === 2;
+              const isCore = Boolean(mandate.badge);
               return (
                 <div 
                   key={mIdx} 
@@ -2054,11 +2151,22 @@ export default function App() {
                     </p>
                   </div>
 
-                  {/* Service Line */}
-                  <div className={`pt-6 mt-8 ${isCore ? "border-t border-[#C0823E]/30" : "border-t border-charcoal/15"}`}>
+                  {/* Service Line & Optional Internal Link */}
+                  <div className={`pt-6 mt-8 space-y-4 ${isCore ? "border-t border-[#C0823E]/30" : "border-t border-charcoal/15"}`}>
                     <p className={`font-mono text-xs ${isCore ? "text-charcoal/85 font-medium" : "text-charcoal/70"} tracking-wide leading-relaxed`}>
                       {mandate.services}
                     </p>
+                    {mandate.linkHref && mandate.linkLabel && (
+                      <div>
+                        <a
+                          href={mandate.linkHref}
+                          onClick={navigateToContractReview}
+                          className="font-mono text-xs uppercase tracking-[0.15em] font-bold text-charcoal hover:text-[#C0823E] border-b border-charcoal/40 hover:border-[#C0823E] pb-1 transition-colors inline-flex items-center"
+                        >
+                          <span>{mandate.linkLabel}</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
@@ -2539,12 +2647,29 @@ export default function App() {
                 {lang === "DE" ? "Navigation" : "Navigation"}
               </div>
               <ul className="space-y-2 font-sans text-xs">
-                <li><a href="#ma" className="hover:text-brand-red transition-all">M&A</a></li>
-                <li><a href="#startups-scaleups" className="hover:text-brand-red transition-all">Startups & Scale-ups</a></li>
-                <li><a href="#so-arbeitet-varda" className="hover:text-brand-red transition-all">{lang === "DE" ? "So arbeitet Varda" : "How Varda Works"}</a></li>
-                <li><a href="#konstantin" className="hover:text-brand-red transition-all">Konstantin</a></li>
-                <li><a href="#letsgo" className="hover:text-brand-red transition-all">{lang === "DE" ? "Kontakt" : "Contact"}</a></li>
-                <li><a href={lang === "DE" ? "#navigator" : "#en/navigator"} onClick={() => setCurrentView("navigator")} className="hover:text-brand-red transition-all font-semibold text-[#C0823E]">Navigator</a></li>
+                {staticContentData[lang].navLinks.map((navItem) => {
+                  const isContractReviewLink =
+                    navItem.href.includes("vertragspruefung") || navItem.href.includes("contract-review");
+                  const hashIndex = navItem.href.indexOf("#");
+                  const targetHash = hashIndex >= 0 ? navItem.href.slice(hashIndex) : "#home";
+
+                  return (
+                    <li key={navItem.href}>
+                      <a
+                        href={navItem.href}
+                        onClick={(e) =>
+                          isContractReviewLink
+                            ? navigateToContractReview(e)
+                            : navigateToWebsite(e, targetHash)
+                        }
+                        className="hover:text-brand-red transition-all"
+                      >
+                        {navItem.label}
+                      </a>
+                    </li>
+                  );
+                })}
+                <li><a href={lang === "DE" ? "/#navigator" : "/en/#en/navigator"} onClick={(e) => { e.preventDefault(); const navUrl = lang === "DE" ? "/#navigator" : "/en/#en/navigator"; window.history.pushState(null, "", navUrl); setCurrentView("navigator"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="hover:text-brand-red transition-all font-semibold text-[#C0823E]">Navigator</a></li>
               </ul>
             </div>
 

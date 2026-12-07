@@ -1,4 +1,5 @@
 import { Language } from './types';
+import { contractReviewContent } from './contractReviewContent';
 
 export interface VardaPageMetadata {
   lang: Language;
@@ -40,6 +41,33 @@ export const siteMetadata: Record<Language, VardaPageMetadata> = {
   }
 };
 
+export const contractReviewMetadata: Record<Language, VardaPageMetadata> = {
+  DE: {
+    lang: "DE",
+    htmlLang: "de",
+    ogLocale: "de_DE",
+    ogLocaleAlternate: "en_US",
+    title: "Vertragsprüfung | Mit KI erstellt. Anwaltlich geprüft. | Varda Legal",
+    description: "Persönliche anwaltliche Prüfung und Überarbeitung Ihres mit KI erstellten Vertragsentwurfs zum vorab vereinbarten Festpreis. Ab 500 € netto.",
+    canonicalUrl: "https://vardalegal.com/vertragspruefung/",
+    hreflangDe: "https://vardalegal.com/vertragspruefung/",
+    hreflangEn: "https://vardalegal.com/en/contract-review/",
+    hreflangXDefault: "https://vardalegal.com/vertragspruefung/"
+  },
+  EN: {
+    lang: "EN",
+    htmlLang: "en",
+    ogLocale: "en_US",
+    ogLocaleAlternate: "de_DE",
+    title: "Legal Review of AI-Generated Contracts | Varda Legal Germany",
+    description: "Have your AI-generated commercial contract personally reviewed by a German-qualified lawyer. Specific amendments and fixed fees from €500 excl. VAT.",
+    canonicalUrl: "https://vardalegal.com/en/contract-review/",
+    hreflangDe: "https://vardalegal.com/vertragspruefung/",
+    hreflangEn: "https://vardalegal.com/en/contract-review/",
+    hreflangXDefault: "https://vardalegal.com/vertragspruefung/"
+  }
+};
+
 export interface StaticPageContent {
   lang: Language;
   navAriaLabel: string;
@@ -76,6 +104,8 @@ export interface StaticPageContent {
     body: string;
     services: string;
     badge?: string;
+    linkLabel?: string;
+    linkHref?: string;
   }[];
   methodSecNum: string;
   methodTitle: string;
@@ -117,11 +147,12 @@ export const staticContentData: Record<Language, StaticPageContent> = {
     lang: "DE",
     navAriaLabel: "Hauptnavigation",
     navLinks: [
-      { href: "#ma", label: "M&A" },
-      { href: "#startups-scaleups", label: "Startups & Scale-ups" },
-      { href: "#so-arbeitet-varda", label: "So arbeitet Varda" },
-      { href: "#konstantin", label: "Konstantin" },
-      { href: "#letsgo", label: "Kontakt" }
+      { href: "/#ma", label: "M&A" },
+      { href: "/#startups-scaleups", label: "Startups & Scale-ups" },
+      { href: "/vertragspruefung/", label: "Vertragsprüfung" },
+      { href: "/#so-arbeitet-varda", label: "So arbeitet Varda" },
+      { href: "/#konstantin", label: "Konstantin" },
+      { href: "/#letsgo", label: "Kontakt" }
     ],
     heroBadge: "CORPORATE & M&A · STARTUPS · SCALE-UPS",
     heroTitle: "Rechtsberatung, die Sie über die Ziellinie bringt.",
@@ -201,6 +232,14 @@ export const staticContentData: Record<Language, StaticPageContent> = {
         body: "Wenn Sie ein Unternehmen kaufen oder verkaufen, sollten Sie bei den entscheidenden Punkten wissen, welche Optionen Sie haben und was wir empfehlen. Varda begleitet Gründer, Gesellschafter und Unternehmen von der Vorbereitung über Due Diligence und Vertragsverhandlung bis zu Signing und Closing.",
         services: "Unternehmensverkauf · Unternehmenskauf · Founder Exit · Small Cap M&A",
         badge: "[ KERNBEREICH ]"
+      },
+      {
+        num: "04",
+        title: "Vertragsprüfung",
+        body: "Sie haben einen Vertrag selbst erstellt, mithilfe von KI vorbereitet oder von Ihrem Geschäftspartner erhalten? Varda prüft bestehende Vertragsentwürfe, überarbeitet die entscheidenden Stellen und ordnet die rechtlichen und wirtschaftlichen Risiken ein.",
+        services: "Wirtschaftsverträge · KI-Vertragsentwürfe · Risikoeinordnung · Festpreis ab 500 € netto",
+        linkLabel: "Zur Vertragsprüfung →",
+        linkHref: "/vertragspruefung/"
       }
     ],
     methodSecNum: "04 / SO ARBEITET VARDA",
@@ -268,6 +307,7 @@ export const staticContentData: Record<Language, StaticPageContent> = {
     navLinks: [
       { href: "/en/#ma", label: "M&A" },
       { href: "/en/#startups-scaleups", label: "Startups & Scale-ups" },
+      { href: "/en/contract-review/", label: "Contract Review" },
       { href: "/en/#so-arbeitet-varda", label: "How Varda Works" },
       { href: "/en/#konstantin", label: "Konstantin" },
       { href: "/en/#letsgo", label: "Contact" }
@@ -350,6 +390,14 @@ export const staticContentData: Record<Language, StaticPageContent> = {
         body: "When buying or selling a company, you should know your options and what we recommend on the critical points. Varda guides founders, shareholders and companies from preparation through due diligence and contract negotiation to signing and closing.",
         services: "Company Sale · Company Acquisition · Founder Exit · Small Cap M&A",
         badge: "[ CORE FOCUS ]"
+      },
+      {
+        num: "04",
+        title: "Contract Review",
+        body: "Have you drafted a contract yourself, used AI to prepare it or received a draft from a business partner? Varda reviews existing commercial contracts, makes the necessary amendments and assesses the legal and commercial risks.",
+        services: "Commercial Contracts · AI-Drafted Contracts · Risk Assessment · Fixed fee from €500 excl. VAT",
+        linkLabel: "To Contract Review →",
+        linkHref: "/en/contract-review/"
       }
     ],
     methodSecNum: "04 / HOW VARDA WORKS",
@@ -497,17 +545,57 @@ export function buildJsonLdSchema(lang: Language): object {
   };
 }
 
+function renderStaticLanguageNav(lang: Language, pageKind: "home" | "contract-review"): string {
+  const isDe = lang === "DE";
+  const deHref = pageKind === "contract-review" ? "/vertragspruefung/" : "/";
+  const enHref = pageKind === "contract-review" ? "/en/contract-review/" : "/en/";
+  const label = isDe ? "Sprachauswahl" : "Language switcher";
+
+  return `<nav aria-label="${label}">
+          <a href="${deHref}" hreflang="de"${isDe ? ' aria-current="page"' : ''}>DE</a>
+          <a href="${enHref}" hreflang="en"${!isDe ? ' aria-current="page"' : ''}>EN</a>
+        </nav>`;
+}
+
+function renderStaticHeaderHtml(lang: Language, pageKind: "home" | "contract-review"): string {
+  const d = staticContentData[lang];
+  const isDe = lang === "DE";
+  const homeBase = isDe ? "/" : "/en/";
+
+  return `<header>
+        <a href="${homeBase}">VARDA LEGAL</a>
+        <nav aria-label="${d.navAriaLabel}">
+          ${d.navLinks.map(l => `<a href="${l.href}">${l.label}</a>`).join('\n          ')}
+        </nav>
+        ${renderStaticLanguageNav(lang, pageKind)}
+      </header>`;
+}
+
+function renderStaticFooterHtml(lang: Language, pageKind: "home" | "contract-review"): string {
+  const d = staticContentData[lang];
+  const isDe = lang === "DE";
+  const footerNavLabel = isDe ? "Footer-Navigation" : "Footer navigation";
+  const navigatorHref = isDe ? "/#navigator" : "/en/#en/navigator";
+
+  return `<footer>
+        <nav aria-label="${footerNavLabel}">
+          ${d.navLinks.map(l => `<a href="${l.href}">${l.label}</a>`).join('\n          ')}
+          <a href="${navigatorHref}">Navigator</a>
+        </nav>
+        ${renderStaticLanguageNav(lang, pageKind)}
+        <p>VARDA LEGAL — ${d.footerTagline}</p>
+        <p>${d.footerAddress}</p>
+        <p>${d.footerBarNote}</p>
+        <p>${d.footerCopyright}</p>
+      </footer>`;
+}
+
 export function renderStaticHtmlForLanguage(lang: Language): string {
   const d = staticContentData[lang];
   const isDe = lang === "DE";
 
   return `
-      <header>
-        <a href="${isDe ? '/' : '/en/'}">VARDA LEGAL</a>
-        <nav aria-label="${d.navAriaLabel}">
-          ${d.navLinks.map(l => `<a href="${l.href}">${l.label}</a>`).join('\n          ')}
-        </nav>
-      </header>
+      ${renderStaticHeaderHtml(lang, "home")}
 
       <main>
         <!-- Hero Section -->
@@ -517,8 +605,8 @@ export function renderStaticHtmlForLanguage(lang: Language): string {
           <p>${d.heroSubtitle}</p>
           <p>${d.heroDirectSentence}</p>
           <div>
-            <a href="${isDe ? '#letsgo' : '/en/#letsgo'}">${d.heroCta}</a>
-            <a href="${isDe ? '#so-arbeitet-varda' : '/en/#so-arbeitet-varda'}">${d.heroSecCta}</a>
+            <a href="${isDe ? '/#letsgo' : '/en/#letsgo'}">${d.heroCta}</a>
+            <a href="${isDe ? '/#so-arbeitet-varda' : '/en/#so-arbeitet-varda'}">${d.heroSecCta}</a>
           </div>
         </section>
 
@@ -562,9 +650,11 @@ export function renderStaticHtmlForLanguage(lang: Language): string {
           
           ${d.mandatesList.map(m => `
           <article>
-            <h3>${m.title}</h3>
+            ${m.badge ? `<p>${m.badge}</p>` : ''}
+            <h3>${m.num} / ${m.title}</h3>
             <p>${m.body}</p>
             <p>${isDe ? 'Leistungen' : 'Services'}: ${m.services}</p>
+            ${m.linkHref && m.linkLabel ? `<p><a href="${m.linkHref}">${m.linkLabel}</a></p>` : ''}
           </article>`).join('')}
         </section>
 
@@ -619,11 +709,355 @@ export function renderStaticHtmlForLanguage(lang: Language): string {
         </section>
       </main>
 
-      <footer>
-        <p>VARDA LEGAL — ${d.footerTagline}</p>
-        <p>${d.footerAddress}</p>
-        <p>${d.footerBarNote}</p>
-        <p>${d.footerCopyright}</p>
-      </footer>
+      ${renderStaticFooterHtml(lang, "home")}
+  `.trim();
+}
+
+export function buildContractReviewJsonLdSchema(lang: Language): object {
+  const isDe = lang === "DE";
+  const meta = contractReviewMetadata[lang];
+  const c = contractReviewContent[lang];
+  const homeUrl = isDe ? "https://vardalegal.com/" : "https://vardalegal.com/en/";
+  const serviceId = `${meta.canonicalUrl}#service`;
+  const webpageId = `${meta.canonicalUrl}#webpage`;
+  const faqId = `${meta.canonicalUrl}#faq`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vardalegal.com/#website",
+        "url": "https://vardalegal.com/",
+        "name": "Varda Legal",
+        "alternateName": "Varda",
+        "inLanguage": isDe ? "de-DE" : "en-US"
+      },
+      {
+        "@type": "LegalService",
+        "@id": "https://vardalegal.com/#legalservice",
+        "name": "Varda Legal",
+        "url": homeUrl,
+        "description": isDe
+          ? "Wirtschaftskanzlei in München. Persönliche rechtliche Beratung für Unternehmen, Gründer und Gesellschafter."
+          : "Commercial law boutique based in Munich, Germany. Personal legal advice for businesses, founders and shareholders.",
+        "email": "info@vardalegal.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Auenstraße 21",
+          "postalCode": "80469",
+          "addressLocality": "München",
+          "addressRegion": "Bayern",
+          "addressCountry": "DE"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": isDe ? "Deutschland" : "Germany"
+        },
+        "founder": {
+          "@id": "https://vardalegal.com/#konstantin-filbinger"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://vardalegal.com/#konstantin-filbinger",
+        "name": "Dr. Konstantin Filbinger",
+        "jobTitle": isDe ? "Rechtsanwalt" : "German-qualified lawyer (Rechtsanwalt)",
+        "url": `${homeUrl}#konstantin`,
+        "worksFor": {
+          "@id": "https://vardalegal.com/#legalservice"
+        },
+        "knowsAbout": isDe
+          ? [
+              "Deutsches Wirtschaftsrecht",
+              "Vertragsprüfung",
+              "Wirtschaftsverträge",
+              "Gesellschaftsrecht"
+            ]
+          : [
+              "German Commercial Law",
+              "Contract Review",
+              "Commercial Agreements",
+              "Corporate Law"
+            ]
+      },
+      {
+        "@type": "Service",
+        "@id": serviceId,
+        "name": isDe
+          ? "Anwaltliche Vertragsprüfung (inkl. KI-generierter Vertragsentwürfe)"
+          : "Personal Legal Review of Self-Drafted and AI-Generated Commercial Contracts",
+        "serviceType": isDe
+          ? "Anwaltliche Vertragsprüfung nach deutschem Recht"
+          : "Commercial Contract Review under German Law",
+        "category": isDe
+          ? "Wirtschaftsrecht · Deutsches Recht"
+          : "Commercial Law · German Law",
+        "url": meta.canonicalUrl,
+        "description": isDe
+          ? "Persönliche anwaltliche Prüfung und Überarbeitung selbst erstellter und mit KI erstellter Vertragsentwürfe von Unternehmen auf Grundlage des deutschen Rechts durch Rechtsanwalt Dr. Konstantin Filbinger."
+          : "Personal legal review and amendment of commercial contract drafts prepared by businesses themselves, including AI-generated drafts, under German law by German-qualified lawyer Dr. Konstantin Filbinger.",
+        "provider": [
+          { "@id": "https://vardalegal.com/#legalservice" },
+          { "@id": "https://vardalegal.com/#konstantin-filbinger" }
+        ],
+        "areaServed": {
+          "@type": "Country",
+          "name": isDe ? "Deutschland" : "Germany"
+        },
+        "availableLanguage": [
+          {
+            "@type": "Language",
+            "name": "German",
+            "alternateName": "de"
+          },
+          {
+            "@type": "Language",
+            "name": "English",
+            "alternateName": "en"
+          }
+        ],
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": isDe
+            ? "Unternehmen, Gründer und Selbstständige"
+            : "Businesses, founders and entrepreneurs"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": c.fees.tiers[0].title,
+            "description": c.fees.tiers[0].description,
+            "url": `${meta.canonicalUrl}#honorar`,
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 500,
+              "priceCurrency": "EUR",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": c.fees.tiers[1].title,
+            "description": c.fees.tiers[1].description,
+            "url": `${meta.canonicalUrl}#honorar`,
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "minPrice": 950,
+              "priceCurrency": "EUR",
+              "valueAddedTaxIncluded": false
+            }
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": webpageId,
+        "url": meta.canonicalUrl,
+        "name": meta.title,
+        "description": meta.description,
+        "inLanguage": isDe ? "de-DE" : "en-US",
+        "isPartOf": {
+          "@id": "https://vardalegal.com/#website"
+        },
+        "about": {
+          "@id": serviceId
+        },
+        "mainEntity": {
+          "@id": serviceId
+        },
+        "author": {
+          "@id": "https://vardalegal.com/#konstantin-filbinger"
+        },
+        "publisher": {
+          "@id": "https://vardalegal.com/#legalservice"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        "url": meta.canonicalUrl,
+        "inLanguage": isDe ? "de-DE" : "en-US",
+        "isPartOf": {
+          "@id": webpageId
+        },
+        "mainEntity": c.faq.items.map((item) => ({
+          "@type": "Question",
+          "name": item.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": item.answer
+          }
+        }))
+      }
+    ]
+  };
+}
+
+export function renderContractReviewStaticHtmlForLanguage(lang: Language): string {
+  const c = contractReviewContent[lang];
+  const isDe = lang === "DE";
+  const homeBase = isDe ? "/" : "/en/";
+
+  const redlineHtml = c.example.redlineSegments
+    .map((segment) => {
+      if (segment.type === "del") {
+        return `<del>${segment.content}</del>`;
+      }
+      if (segment.type === "ins") {
+        return `<ins>${segment.content}</ins>`;
+      }
+      return segment.content;
+    })
+    .join("");
+
+  return `
+      ${renderStaticHeaderHtml(lang, "contract-review")}
+
+      <main>
+        <!-- Section 01: Hero -->
+        <section id="contract-review-hero" aria-labelledby="contract-review-heading">
+          ${c.hero.breadcrumb ? `<p><a href="${homeBase}">${c.hero.breadcrumb.homeLabel}</a> / ${c.hero.breadcrumb.currentLabel}</p>` : ''}
+          <p>${c.hero.label}</p>
+          <h1 id="contract-review-heading">${c.hero.headingLines[0]}<br />${c.hero.headingLines[1]}</h1>
+          <p>${c.hero.subheading}</p>
+          ${c.hero.body.map((p) => `<p>${p}</p>`).join('\n          ')}
+          ${c.hero.trustLine ? `<p>${c.hero.trustLine}</p>` : ''}
+          <div>
+            <p><strong>${c.hero.feeLabel}:</strong> ${c.hero.feeValue}</p>
+            <p><strong>${c.hero.contactLabel}:</strong> <a href="mailto:${c.hero.email}">${c.hero.email}</a></p>
+          </div>
+        </section>
+
+        <!-- Section 02: Approach -->
+        <section id="beratungsansatz" aria-labelledby="beratungsansatz-heading">
+          <p>${c.approach.label}</p>
+          <h2 id="beratungsansatz-heading">${c.approach.heading}</h2>
+          ${c.approach.body.map((p) => `<p>${p}</p>`).join('\n          ')}
+          <p><strong>${c.approach.closingStatement}</strong></p>
+        </section>
+
+        <!-- Section 03: Scope of Review -->
+        <section id="leistungsumfang" aria-labelledby="leistungsumfang-heading">
+          <p>${c.scope.label}</p>
+          <h2 id="leistungsumfang-heading">${c.scope.heading}</h2>
+          <p>${c.scope.intro}</p>
+          <ol>
+            ${c.scope.items
+              .map(
+                (item) => `
+            <li>
+              <h3>${item.num} — ${item.title}</h3>
+              <p>${item.body}</p>
+            </li>`
+              )
+              .join('')}
+          </ol>
+        </section>
+
+        <!-- Section 04: Example -->
+        <section id="beispiel" aria-labelledby="beispiel-heading">
+          <p>${c.example.label}</p>
+          <h2 id="beispiel-heading">${c.example.heading}</h2>
+          <p>${c.example.context}</p>
+          <div>
+            <h3>${c.example.originalLabel}</h3>
+            <p>${c.example.originalDraft}</p>
+          </div>
+          <div>
+            <h3>${c.example.redlineLabel}</h3>
+            <p>${redlineHtml}</p>
+          </div>
+          <h3>${c.example.explanationHeading}</h3>
+          ${c.example.explanationParagraphs.map((p) => `<p>${p}</p>`).join('\n          ')}
+          <p>${c.example.note}</p>
+        </section>
+
+        <!-- Section 05: Types of Contracts -->
+        <section id="vertragsarten" aria-labelledby="vertragsarten-heading">
+          <p>${c.contractTypes.label}</p>
+          <h2 id="vertragsarten-heading">${c.contractTypes.heading}</h2>
+          <p>${c.contractTypes.intro}</p>
+          <ul>
+            ${c.contractTypes.categories.map((cat) => `<li>${cat}</li>`).join('\n            ')}
+          </ul>
+          <p>${c.contractTypes.closing}</p>
+        </section>
+
+        <!-- Section 06: Fees -->
+        <section id="honorar" aria-labelledby="honorar-heading">
+          <p>${c.fees.label}</p>
+          <h2 id="honorar-heading">${c.fees.heading}</h2>
+          <p>${c.fees.intro}</p>
+          ${c.fees.tiers
+            .map(
+              (tier) => `
+          <article>
+            <p>${tier.code}</p>
+            <h3>${tier.title} — ${tier.fee}</h3>
+            <p>${tier.description}</p>
+          </article>`
+            )
+            .join('')}
+          <p>${c.fees.closing}</p>
+        </section>
+
+        <!-- Section 07: Process -->
+        <section id="ablauf" aria-labelledby="ablauf-heading">
+          <p>${c.process.label}</p>
+          <h2 id="ablauf-heading">${c.process.heading}</h2>
+          <ol>
+            ${c.process.steps
+              .map(
+                (step) => `
+            <li>
+              <h3>${step.num} — ${step.title}</h3>
+              <p>${step.body}</p>
+            </li>`
+              )
+              .join('')}
+          </ol>
+        </section>
+
+        <!-- Section 08: Your Lawyer -->
+        <section id="ansprechpartner" aria-labelledby="ansprechpartner-heading">
+          <p>${c.partner.label}</p>
+          <h2 id="ansprechpartner-heading">${c.partner.heading}</h2>
+          <p><strong>${c.partner.name}</strong> · ${c.partner.role} · ${c.partner.locationLabel}</p>
+          ${c.partner.body.map((p) => `<p>${p}</p>`).join('\n          ')}
+          <p><a href="${homeBase}#konstantin">${c.partner.profileLinkLabel}</a></p>
+        </section>
+
+        <!-- Section 09: Frequently Asked Questions -->
+        <section id="haeufige-fragen" aria-labelledby="faq-heading">
+          <p>${c.faq.label}</p>
+          <h2 id="faq-heading">${c.faq.heading}</h2>
+          ${c.faq.items
+            .map(
+              (item) => `
+          <article>
+            <h3>${item.question}</h3>
+            <p>${item.answer}</p>
+          </article>`
+            )
+            .join('')}
+        </section>
+
+        <!-- Section 10: Contact -->
+        <section id="vertragspruefung-kontakt" aria-labelledby="vertragspruefung-kontakt-heading">
+          <p>${c.contact.label}</p>
+          <h2 id="vertragspruefung-kontakt-heading">${c.contact.heading}</h2>
+          <p>${c.contact.subheading}</p>
+          <p>${c.contact.body}</p>
+          <div>
+            <p><strong>${c.contact.name}</strong> · ${c.contact.role}</p>
+            <p>${c.contact.emailLabel}: <a href="mailto:${c.contact.email}">${c.contact.email}</a></p>
+            <p>${c.contact.addressLabel}: ${c.contact.addressLines.join(', ')}</p>
+          </div>
+          <p>${c.contact.closingNote}</p>
+        </section>
+      </main>
+
+      ${renderStaticFooterHtml(lang, "contract-review")}
   `.trim();
 }

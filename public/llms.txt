@@ -87,10 +87,27 @@ Dr. Konstantin Filbinger advised on major corporate and M&A transactions and str
 
 ---
 
+## Commercial Contract Review
+
+Varda Legal offers personal legal review of commercial contract drafts prepared by businesses themselves, including contracts drafted using ChatGPT, Claude, Gemini or other AI tools.
+
+The legal review is performed personally by German-qualified lawyer Dr. Konstantin Filbinger. It includes specific amendment proposals and an assessment of legal and commercial risks within the agreed scope.
+
+The service is available throughout Germany for German- and English-language contracts governed by German law.
+
+- **Fees**: €500 excluding VAT for suitable straightforward B2B contracts; Extended Review from €950 excluding VAT. Scope and fees are agreed before engagement.
+- **Contact**: info@vardalegal.com
+- **German service page**: https://vardalegal.com/vertragspruefung/
+- **English service page**: https://vardalegal.com/en/contract-review/
+
+---
+
 ## URL Architecture & Primary Navigation Anchors
  
 - German Homepage: https://vardalegal.com/
 - English Homepage: https://vardalegal.com/en/
+- German Contract Review: https://vardalegal.com/vertragspruefung/
+- English Contract Review: https://vardalegal.com/en/contract-review/
  
 ### German Version Anchors
 - Transaktion (klima&so → PYURE): https://vardalegal.com/#transaktion

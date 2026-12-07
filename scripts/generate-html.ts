@@ -1,16 +1,24 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { siteMetadata, buildJsonLdSchema, renderStaticHtmlForLanguage } from '../src/staticContent.ts';
+import {
+  siteMetadata,
+  buildJsonLdSchema,
+  renderStaticHtmlForLanguage,
+  contractReviewMetadata,
+  buildContractReviewJsonLdSchema,
+  renderContractReviewStaticHtmlForLanguage,
+  VardaPageMetadata
+} from '../src/staticContent.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const rootDir = path.resolve(path.dirname(__filename), '..');
 
-function generateHtml(lang: 'DE' | 'EN'): string {
-  const meta = siteMetadata[lang];
-  const schema = buildJsonLdSchema(lang);
-  const staticBodyHtml = renderStaticHtmlForLanguage(lang);
-
+function renderHtmlDocument(
+  meta: VardaPageMetadata,
+  schema: object,
+  staticBodyHtml: string
+): string {
   return `<!doctype html>
 <html lang="${meta.htmlLang}">
   <head>
@@ -62,24 +70,54 @@ ${JSON.stringify(schema, null, 2)}
 `;
 }
 
+function generateHtml(lang: 'DE' | 'EN'): string {
+  return renderHtmlDocument(
+    siteMetadata[lang],
+    buildJsonLdSchema(lang),
+    renderStaticHtmlForLanguage(lang)
+  );
+}
+
+function generateContractReviewHtml(lang: 'DE' | 'EN'): string {
+  return renderHtmlDocument(
+    contractReviewMetadata[lang],
+    buildContractReviewJsonLdSchema(lang),
+    renderContractReviewStaticHtmlForLanguage(lang)
+  );
+}
+
+function writeHtmlFile(relativeParts: string[], html: string, label: string) {
+  const targetPath = path.resolve(rootDir, ...relativeParts);
+  const targetDir = path.dirname(targetPath);
+  if (!fs.existsSync(targetDir)) {
+    fs.mkdirSync(targetDir, { recursive: true });
+  }
+  fs.writeFileSync(targetPath, html, 'utf-8');
+  console.log(`✓ Generated ${label} at`, targetPath);
+}
+
 function build() {
   console.log('Generating pre-rendered bilingual HTML files...');
 
   // 1. Generate German index.html (root: https://vardalegal.com/)
-  const deHtml = generateHtml('DE');
-  const rootIndexHtmlPath = path.resolve(rootDir, 'index.html');
-  fs.writeFileSync(rootIndexHtmlPath, deHtml, 'utf-8');
-  console.log('✓ Generated German index.html at', rootIndexHtmlPath);
+  writeHtmlFile(['index.html'], generateHtml('DE'), 'German index.html');
 
   // 2. Generate English en/index.html (subfolder: https://vardalegal.com/en/)
-  const enHtml = generateHtml('EN');
-  const enDirPath = path.resolve(rootDir, 'en');
-  if (!fs.existsSync(enDirPath)) {
-    fs.mkdirSync(enDirPath, { recursive: true });
-  }
-  const enIndexHtmlPath = path.resolve(enDirPath, 'index.html');
-  fs.writeFileSync(enIndexHtmlPath, enHtml, 'utf-8');
-  console.log('✓ Generated English index.html at', enIndexHtmlPath);
+  writeHtmlFile(['en', 'index.html'], generateHtml('EN'), 'English en/index.html');
+
+  // 3. Generate German vertragspruefung/index.html (https://vardalegal.com/vertragspruefung/)
+  writeHtmlFile(
+    ['vertragspruefung', 'index.html'],
+    generateContractReviewHtml('DE'),
+    'German vertragspruefung/index.html'
+  );
+
+  // 4. Generate English en/contract-review/index.html (https://vardalegal.com/en/contract-review/)
+  writeHtmlFile(
+    ['en', 'contract-review', 'index.html'],
+    generateContractReviewHtml('EN'),
+    'English en/contract-review/index.html'
+  );
 }
 
 build();
