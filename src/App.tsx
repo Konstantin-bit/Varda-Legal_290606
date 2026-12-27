@@ -3,15 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   ArrowRight, 
   Check, 
   Globe, 
   Calendar, 
-  MapPin, 
-  Mail, 
   Phone, 
   ArrowUpRight, 
   ChevronRight, 
@@ -46,778 +44,24 @@ import {
   contractReviewMetadata,
   buildContractReviewJsonLdSchema
 } from "./staticContent";
-import GruenderstrukturCheck from "./components/GruenderstrukturCheck";
 import VardaNavigator from "./components/VardaNavigator";
 import ContractReviewPage from "./components/ContractReviewPage";
 
-import contractIntelligenceImage from "./assets/images/contractintelligence2.png"
-import contractIntelligenceImageEng from "./assets/images/contractintelligence2eng.png"
-import execFigmaImage from "./assets/images/figma.png"
-
-import munichImage from "./assets/images/vardalegal_munich.png"
-
-import konstiArch from "./assets/images/konsti2024_arch.png"
-import konstiImage from "./assets/images/konsti.png"
-import konstineuImage from "./assets/images/konstineu.png"
-import konstiClarity from "./assets/images/konsticlarity.png"
-
-import coffeeImage from "./assets/images/vardalegal_coffeetable.png"
-import tokenRecoveryImage from "./assets/images/tokenrecovery.png.png"
-import tokenRecoveryImageEng from "./assets/images/tokenrecoveryeng.png"
-import unternehmensverkaufImage from "./assets/images/unternehmensverkauf.png"
-import unternehmensverkaufImageEng from "./assets/images/unternehmensverkaufeng.png"
-import vertraegeImage from "./assets/images/vertraege.png"
-import vertraegeImageEng from "./assets/images/vertraegeeng-1.png"
-import vertragsanalyseImage from "./assets/images/vertragsanalyse.png"
-import vertragsanalyseImageEng from "./assets/images/vertragsanalyseeng-1.png"
+import vardaHeroConversationImage from "./assets/images/varda-hero-conversation.png"
+import vardaHeroConversation640 from "./assets/images/optimized/varda-hero-conversation-640w.webp"
+import vardaHeroConversation1122 from "./assets/images/optimized/varda-hero-conversation-1122w.webp"
+import vardaWorkingMethodImage from "./assets/images/varda-working-method.png"
+import vardaWorkingMethod640 from "./assets/images/optimized/varda-working-method-640w.webp"
+import vardaWorkingMethod1122 from "./assets/images/optimized/varda-working-method-1122w.webp"
+import vardaFounderPortraitImage from "./assets/images/varda-founder-portrait.png"
+import vardaFounderPortrait640 from "./assets/images/optimized/varda-founder-portrait-640w.webp"
+import vardaFounderPortrait1122 from "./assets/images/optimized/varda-founder-portrait-1122w.webp"
+import vardaContactCashmereImage from "./assets/images/varda-contact-cashmere.png"
+import vardaContactCashmere640 from "./assets/images/optimized/varda-contact-cashmere-640w.webp"
+import vardaContactCashmere1122 from "./assets/images/optimized/varda-contact-cashmere-1122w.webp"
 
 // Dedicated environment/variable configuration for recipient email
 const CONTACT_FORM_RECIPIENT = import.meta.env.VITE_CONTACT_FORM_RECIPIENT || "info@vardalegal.com";
-
-function DecisionArchitectureBlueprint({ lang }: { lang: Language }) {
-  const [activeInput, setActiveInput] = useState<number | null>(null);
-
-  const isDe = lang === "DE";
-
-  const altText = isDe
-    ? "Varda bewertet das wirtschaftliche Ziel, die Rechtslage, die wirtschaftlichen Folgen und die realistischen Optionen und leitet daraus eine klare Empfehlung und den nächsten Schritt ab."
-    : "Varda assesses the business objective, legal position, commercial consequences and realistic options before providing a clear recommendation and next step.";
-
-  const inputs = isDe
-    ? [
-        "Wirtschaftliches Ziel",
-        "Rechtslage",
-        "Wirtschaftliche Folgen",
-        "Realistische Optionen"
-      ]
-    : [
-        "Business objective",
-        "Legal position",
-        "Commercial consequences",
-        "Realistic options"
-      ];
-
-  const outputs = isDe
-    ? ["Klare Empfehlung", "Nächster Schritt"]
-    : ["Clear recommendation", "Next step"];
-
-  return (
-    <div 
-      className="relative w-full h-full bg-[#FAF8F4] border border-charcoal/15 p-6 md:p-8 select-none flex flex-col justify-between group shadow-2xs min-h-[380px]"
-      aria-label={altText}
-      role="img"
-    >
-      {/* Background blueprint grid overlay */}
-      <div className="absolute inset-0 bg-[#FAF8F4]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(28,27,25,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(28,27,25,0.03)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
-      
-      {/* Blueprint Header */}
-      <div className="relative z-10 flex justify-between items-center pb-4 border-b border-charcoal/10 font-mono text-[9px] text-charcoal/50 uppercase tracking-widest font-semibold">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-[#C0823E]" />
-          <span>{isDe ? "VARDA ENTSCHEIDUNGSMETHODIK" : "VARDA ADVISORY METHODOLOGY"}</span>
-        </div>
-        <div className="text-[#C0823E] font-bold">
-          {isDe ? "4 ELEMENTE → 1 ERGEBNIS" : "4 INPUTS → 1 OUTPUT"}
-        </div>
-      </div>
-
-      {/* Blueprint SVG Canvas */}
-      <div className="relative z-10 my-auto py-4 flex items-center justify-center">
-        <svg className="w-full h-auto overflow-visible max-w-[560px]" viewBox="0 0 540 220" fill="none">
-          {/* LEFT INPUT NODES */}
-          {inputs.map((label, idx) => {
-            const y = 35 + idx * 48;
-            const isActive = activeInput === idx;
-            return (
-              <g
-                key={idx}
-                className="cursor-pointer"
-                onMouseEnter={() => setActiveInput(idx)}
-                onMouseLeave={() => setActiveInput(null)}
-              >
-                {/* Connecting Line to Center Focal Hub (250, 107) */}
-                <path
-                  d={`M 165 ${y} C 210 ${y}, 215 107, 250 107`}
-                  stroke={isActive ? "#C0823E" : "rgba(44, 44, 44, 0.2)"}
-                  strokeWidth={isActive ? "1.8" : "1"}
-                  strokeDasharray={isActive ? "none" : "3 3"}
-                  className="transition-all duration-300"
-                  fill="none"
-                />
-                
-                {/* Input Rect Container */}
-                <rect
-                  x="10"
-                  y={y - 15}
-                  width="155"
-                  height="30"
-                  rx="2"
-                  fill="#FAF8F4"
-                  stroke={isActive ? "#C0823E" : "rgba(44, 44, 44, 0.25)"}
-                  strokeWidth={isActive ? "1.5" : "1"}
-                  className="transition-all duration-300"
-                />
-                <circle cx="22" cy={y} r="2.5" fill={isActive ? "#C0823E" : "rgba(44,44,44,0.4)"} />
-                <text
-                  x="32"
-                  y={y + 3.5}
-                  className={`font-sans text-[11px] font-medium transition-colors ${
-                    isActive ? "fill-[#C0823E] font-semibold" : "fill-charcoal/85"
-                  }`}
-                >
-                  {label}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* CENTER DISTILLATION HUB (250, 107) */}
-          <g transform="translate(250, 107)">
-            <circle cx="0" cy="0" r="22" fill="#FAF8F4" stroke="#C0823E" strokeWidth="1.2" />
-            <circle cx="0" cy="0" r="14" fill="#FAF8F4" stroke="rgba(44,44,44,0.2)" strokeWidth="0.8" strokeDasharray="3 2" />
-            <circle cx="0" cy="0" r="4" fill="#1B2A4A" />
-            <text x="0" y="3.5" textAnchor="middle" className="font-mono text-[10px] fill-charcoal/70 font-bold">
-              ↓
-            </text>
-          </g>
-
-          {/* RIGHT VECTOR TO FOCAL OUTPUT */}
-          <path
-            d="M 272 107 L 360 107"
-            stroke="#1B2A4A"
-            strokeWidth="2"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <polygon points="360,103 368,107 360,111" fill="#1B2A4A" />
-
-          {/* RIGHT OUTPUT NODES (Clear recommendation & Next step) */}
-          {outputs.map((label, idx) => {
-            const y = 80 + idx * 54;
-            const isRec = idx === 0;
-            return (
-              <g key={idx}>
-                {/* Branch from focal point (368, 107) to output node */}
-                <path
-                  d={`M 368 107 C 390 107, 395 ${y}, 410 ${y}`}
-                  stroke="#1B2A4A"
-                  strokeWidth="1.2"
-                  fill="none"
-                />
-                <rect
-                  x="410"
-                  y={y - 18}
-                  width="125"
-                  height="36"
-                  rx="2"
-                  fill={isRec ? "#1B2A4A" : "#FAF8F4"}
-                  stroke={isRec ? "#1B2A4A" : "#C0823E"}
-                  strokeWidth="1.2"
-                />
-                <text
-                  x="472"
-                  y={y + 3.5}
-                  textAnchor="middle"
-                  className={`font-sans text-[11px] font-semibold tracking-tight ${
-                    isRec ? "fill-white" : "fill-charcoal"
-                  }`}
-                >
-                  {label}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      {/* Blueprint Footnote / Accessible Summary Line */}
-      <div className="relative z-10 border-t border-charcoal/10 pt-3 flex justify-between items-center font-mono text-[9px] text-charcoal/50">
-        <div>{isDe ? "ERGEBNIS: KLARHEIT & UMSETZUNG" : "RESULT: CLARITY & EXECUTION"}</div>
-        <div className="text-[#C0823E] font-semibold">{isDe ? "Varda Legal Analyse" : "Varda Legal Analysis"}</div>
-      </div>
-    </div>
-  );
-}
-
-function MnaDecisionArchitecture({ lang }: { lang: Language }) {
-  const [activeNode, setActiveNode] = useState<string | null>(null);
-
-  const t = (de: string, en: string) => (lang === "DE" ? de : en);
-
-  // Define static data with type safety
-  const nodes = {
-    s1: {
-      id: "s1",
-      title: t("Umsatz ist stabil", "Revenue is stable"),
-      desc: t("Jährliche Umsätze belegt durch lückenlose betriebswirtschaftliche Auswertungen (BWA) und geprüfte Jahresabschlüsse.", "Annual revenues proven by complete business assessments (BWA) and audited annual accounts."),
-      status: "verified"
-    },
-    s2: {
-      id: "s2",
-      title: t("Kunden bleiben", "Customers will stay"),
-      desc: t("Kundenbasis ist loyal, Verträge wurden in der Vergangenheit jedoch nur mündlich verlängert. Die Werthaltigkeit ist für den Käufer mangels Dokumentation nicht nachweisbar.", "Customer base is loyal, but contracts have historically only been extended verbally. Retention is unprovable to the buyer due to a lack of documentation."),
-      status: "broken",
-      breakLabel: t("LÜCKENHAFTE BELEGE", "INCOMPLETE RECORDS"),
-      breakReason: t("Unterbrochen: Mündliche Absprachen schaffen kein verifizierbares Vertrauen.", "Interrupted: Verbal agreements do not create verifiable trust.")
-    },
-    s3: {
-      id: "s3",
-      title: t("IP gehört der Gesellschaft", "IP belongs to the company"),
-      desc: t("Software wurde zum Teil durch Freelancer entwickelt, ohne dass die Rechteübertragung jemals schriftlich dokumentiert oder gegengezeichnet wurde.", "Software was partly developed by freelancers without the transfer of rights ever being documented in writing or counter-signed."),
-      status: "broken",
-      breakLabel: t("UNKLARHEIT RECHTSKETTE", "UNRESOLVED RIGHTS"),
-      breakReason: t("Unterbrochen: Dokumentär unklare Rechtekette entwertet das Technologie-Asset.", "Interrupted: Documentarily unclear chain of rights devalues the tech asset.")
-    },
-    s4: {
-      id: "s4",
-      title: t("Schlüsselpersonen bleiben", "Key personnel will stay"),
-      desc: t("Sämtliche Schlüsselmitarbeiter haben schriftliche, für den Käufer verifizierbare Lock-Up- und Retention-Agreements unterzeichnet.", "All key personnel have signed written lock-up and retention agreements that are verifiable for the buyer."),
-      status: "verified"
-    },
-    t1: {
-      id: "t1",
-      title: t("weniger Rückfragen", "fewer inquiries"),
-      desc: t("Präzise, sofort zugängliche Dokumentation im Datenraum eliminiert zeitaufwendige Q&A-Loops.", "Precise, immediately accessible data room documentation eliminates time-consuming Q&A loops.")
-    },
-    t2: {
-      id: "t2",
-      title: t("höhere Transaktionssicherheit", "higher transaction security"),
-      desc: t("Vollständig belegbare Behauptungen verringern die Wahrscheinlichkeit eines Deal-Abbruchs im späten Prozessstadium.", "Fully verifiable assertions decrease the probability of transaction termination in late process stages.")
-    },
-    t3: {
-      id: "t3",
-      title: t("bessere Verhandlungsposition", "better negotiation position"),
-      desc: t("Beseitigung von Unklarheiten verhindert nachträgliche Risikoabschläge oder Kaufpreiseinbehalte durch den Käufer.", "Elimination of ambiguities prevents retroactive risk discounts or purchase price holdbacks by the buyer.")
-    },
-    t4: {
-      id: "t4",
-      title: t("schnellerer Prozess", "faster process"),
-      desc: t("Eine strukturierte und geprüfte Vorbereitung verkürzt die Due Diligence Phase um wertvolle Wochen.", "Structured and pre-audited preparation shortens the due diligence phase by valuable weeks.")
-    }
-  };
-
-  return (
-    <div className="relative w-full bg-[#FAF8F4] border border-charcoal/10 rounded-sm p-8 select-none flex flex-col justify-between group shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-      {/* Background blueprint grid overlay for a warm draft-paper feeling */}
-      <div className="absolute inset-0 bg-[#FAF8F4]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,17,21,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,17,21,0.015)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
-      
-      {/* Top Editorial Labeling & Title */}
-      <div className="relative z-10 flex flex-col space-y-2 pb-6 border-b border-charcoal/[0.06] mb-8">
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#947444] font-semibold">
-          {t("VARDA DECISION ARCHITECTURE NO. 02", "VARDA DECISION ARCHITECTURE NO. 02")}
-        </span>
-        <h4 className="font-serif text-2xl text-charcoal font-medium tracking-tight">
-          {t("Der Unternehmensverkauf", "The Company Sale")}
-        </h4>
-        <p className="font-sans text-[11px] sm:text-[12px] italic text-charcoal/60 font-light max-w-2xl">
-          {t("Ein Unternehmenskauf beginnt mit Dokumenten. Er endet mit Vertrauen. Das Modell visualisiert die weichenstellende Funktion der Verifizierbarkeit.",
-              "A company sale begins with documents. It ends with trust. The model visualizes the path-defining role of verifiability.")}
-        </p>
-      </div>
-
-      {/* Main Diagram Canvas Area (Responsive Swipe Container for Mobile UX) */}
-      <div className="relative z-10 w-full overflow-x-auto scrollbar-thin">
-        <div className="min-w-[760px] relative px-2 py-4">
-          
-          {/* Section Headers for LHS/RHS Columns */}
-          <div className="flex justify-between px-4 mb-4">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-charcoal/50 font-semibold select-text">
-              01 / {t("Aussagen", "Statements")}
-            </span>
-            <span className="font-mono text-[9px] uppercase tracking-widest text-[#947444] font-semibold select-text">
-              02 / {t("Zentrum des Vertrauens", "Core of Trust")}
-            </span>
-            <span className="font-mono text-[9px] uppercase tracking-widest text-charcoal/50 font-semibold select-text">
-              03 / {t("Vertrauen", "Trust Outcomes")}
-            </span>
-          </div>
-
-          <svg className="w-full h-[360px] overflow-visible" viewBox="0 0 800 360" fill="none">
-            <defs>
-              <filter id="subtleGlowHub" x="-15%" y="-15%" width="130%" height="130%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
-
-            {/* --- PATHS SECTION (LHS -> HUB -> RHS) --- */}
-            
-            {/* Path 1: s1 -> Hub (Verified, Solid) */}
-            <path
-              d="M 230 70 C 310 70, 340 180, 400 180"
-              stroke={activeNode === "s1" || activeNode === "center" ? "#947444" : "rgba(17,17,21,0.14)"}
-              strokeWidth={activeNode === "s1" ? "1.8" : "1"}
-              className="transition-all duration-300"
-              fill="none"
-            />
-            {/* Animated Flow Dot for Path 1 */}
-            {(activeNode === "s1" || activeNode === "center") && (
-              <circle r="3" fill="#947444">
-                <animateMotion
-                  dur="2s"
-                  repeatCount="indefinite"
-                  path="M 230 70 C 310 70, 340 180, 400 180"
-                />
-              </circle>
-            )}
-
-            {/* Path 2: s2 -> Hub (Broken - Intended portion) */}
-            <path
-              d="M 230 140 H 290"
-              stroke={activeNode === "s2" ? "#C0823E" : "rgba(17,17,21,0.14)"}
-              strokeWidth={activeNode === "s2" ? "1.8" : "1"}
-              className="transition-all duration-300"
-              fill="none"
-            />
-            {/* Path 2: Dashed remainder (faded, broken) */}
-            <path
-              d="M 290 140 C 330 140, 350 180, 400 180"
-              stroke="rgba(17,17,21,0.06)"
-              strokeWidth="0.8"
-              strokeDasharray="3 3"
-              fill="none"
-            />
-            {/* Break Indicator Lines (Double Slash) at x=290 */}
-            <line x1="288" y1="135" x2="292" y2="145" stroke="#C0823E" strokeWidth="1.2" />
-            <line x1="292" y1="135" x2="296" y2="145" stroke="#C0823E" strokeWidth="1.2" />
-            
-            {/* Label for break 2 */}
-            <text x="304" y="137" className="font-mono text-[8px] fill-charcoal/40 tracking-wider">
-              {nodes.s2.breakLabel}
-            </text>
-
-
-            {/* Path 3: s3 -> Hub (Broken - Intended portion) */}
-            <path
-              d="M 230 220 H 290"
-              stroke={activeNode === "s3" ? "#C0823E" : "rgba(17,17,21,0.14)"}
-              strokeWidth={activeNode === "s3" ? "1.8" : "1"}
-              className="transition-all duration-300"
-              fill="none"
-            />
-            {/* Path 3: Dashed remainder (faded, broken) */}
-            <path
-              d="M 290 220 C 330 220, 350 180, 400 180"
-              stroke="rgba(17,17,21,0.06)"
-              strokeWidth="0.8"
-              strokeDasharray="3 3"
-              fill="none"
-            />
-            {/* Break Indicator Lines (Double Slash) at x=290 */}
-            <line x1="288" y1="215" x2="292" y2="225" stroke="#C0823E" strokeWidth="1.2" />
-            <line x1="292" y1="215" x2="296" y2="225" stroke="#C0823E" strokeWidth="1.2" />
-            
-            {/* Label for break 3 */}
-            <text x="304" y="217" className="font-mono text-[8px] fill-charcoal/40 tracking-wider">
-              {nodes.s3.breakLabel}
-            </text>
-
-
-            {/* Path 4: s4 -> Hub (Verified, Solid) */}
-            <path
-              d="M 230 290 C 310 290, 340 180, 400 180"
-              stroke={activeNode === "s4" || activeNode === "center" ? "#947444" : "rgba(17,17,21,0.14)"}
-              strokeWidth={activeNode === "s4" ? "1.8" : "1"}
-              className="transition-all duration-300"
-              fill="none"
-            />
-            {/* Animated Flow Dot for Path 4 */}
-            {(activeNode === "s4" || activeNode === "center") && (
-              <circle r="3" fill="#947444">
-                <animateMotion
-                  dur="2s"
-                  repeatCount="indefinite"
-                  path="M 230 290 C 310 290, 340 180, 400 180"
-                />
-              </circle>
-            )}
-
-
-            {/* --- Hub OUTWARD Paths (Center -> Trust Outcomes) --- */}
-            
-            {/* Path Hub -> t1 */}
-            <path
-              d="M 400 180 C 460 180, 500 70, 570 70"
-              stroke={activeNode === "t1" || activeNode === "center" || activeNode === "s1" || activeNode === "s4" ? "#947444" : "rgba(17,17,21,0.14)"}
-              strokeWidth={activeNode === "t1" ? "1.8" : "1"}
-              className="transition-all duration-300"
-              fill="none"
-            />
-            {(activeNode === "center" || activeNode === "s1" || activeNode === "s4") && (
-              <circle r="2.5" fill="#947444" opacity="0.8">
-                <animateMotion
-                  dur="2.5s"
-                  begin="0.5s"
-                  repeatCount="indefinite"
-                  path="M 400 180 C 460 180, 500 70, 570 70"
-                />
-              </circle>
-            )}
-
-            {/* Path Hub -> t2 */}
-            <path
-              d="M 400 180 C 460 180, 500 140, 570 140"
-              stroke={activeNode === "t2" || activeNode === "center" || activeNode === "s1" || activeNode === "s4" ? "#947444" : "rgba(17,17,21,0.14)"}
-              strokeWidth={activeNode === "t2" ? "1.8" : "1"}
-              className="transition-all duration-300"
-              fill="none"
-            />
-            {(activeNode === "center" || activeNode === "s1" || activeNode === "s4") && (
-              <circle r="2.5" fill="#947444" opacity="0.8">
-                <animateMotion
-                  dur="2.5s"
-                  begin="0.2s"
-                  repeatCount="indefinite"
-                  path="M 400 180 C 460 180, 500 140, 570 140"
-                />
-              </circle>
-            )}
-
-            {/* Path Hub -> t3 */}
-            <path
-              d="M 400 180 C 460 180, 500 220, 570 220"
-              stroke={activeNode === "t3" || activeNode === "center" || activeNode === "s1" || activeNode === "s4" ? "#947444" : "rgba(17,17,21,0.14)"}
-              strokeWidth={activeNode === "t3" ? "1.8" : "1"}
-              className="transition-all duration-300"
-              fill="none"
-            />
-            {(activeNode === "center" || activeNode === "s1" || activeNode === "s4") && (
-              <circle r="2.5" fill="#947444" opacity="0.8">
-                <animateMotion
-                  dur="2.5s"
-                  begin="0.7s"
-                  repeatCount="indefinite"
-                  path="M 400 180 C 460 180, 500 220, 570 220"
-                />
-              </circle>
-            )}
-
-            {/* Path Hub -> t4 */}
-            <path
-              d="M 400 180 C 460 180, 500 290, 570 290"
-              stroke={activeNode === "t4" || activeNode === "center" || activeNode === "s1" || activeNode === "s4" ? "#947444" : "rgba(17,17,21,0.14)"}
-              strokeWidth={activeNode === "t4" ? "1.8" : "1"}
-              className="transition-all duration-300"
-              fill="none"
-            />
-            {(activeNode === "center" || activeNode === "s1" || activeNode === "s4") && (
-              <circle r="2.5" fill="#947444" opacity="0.8">
-                <animateMotion
-                  dur="2.5s"
-                  begin="0s"
-                  repeatCount="indefinite"
-                  path="M 400 180 C 460 180, 500 290, 570 290"
-                />
-              </circle>
-            )}
-
-
-            {/* --- NODES (LEFT ZONE: STATEMENTS) --- */}
-            
-            {/* Left Node 1: Umsatz ist stabil */}
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("s1")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              <rect
-                x="30"
-                y="48"
-                width="200"
-                height="44"
-                rx="2"
-                fill="#FAF8F4"
-                stroke={activeNode === "s1" ? "#947444" : "rgba(17,17,21,0.12)"}
-                strokeWidth={activeNode === "s1" ? "1.5" : "1"}
-                className="transition-all duration-200"
-              />
-              <text x="45" y="74" className="font-serif text-[12px] fill-charcoal/90 font-medium">
-                {nodes.s1.title}
-              </text>
-              {/* Verification status dot */}
-              <circle cx="218" cy="70" r="4.5" fill="#FAF8F4" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
-              <circle cx="218" cy="70" r="2" fill="#10b981" />
-            </g>
-
-            {/* Left Node 2: Kunden bleiben */}
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("s2")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              <rect
-                x="30"
-                y="118"
-                width="200"
-                height="44"
-                rx="2"
-                fill="#FAF8F4"
-                stroke={activeNode === "s2" ? "#C0823E" : "rgba(17,17,21,0.12)"}
-                strokeWidth={activeNode === "s2" ? "1.5" : "1"}
-                className="transition-all duration-200"
-              />
-              <text x="45" y="144" className="font-serif text-[12px] fill-charcoal/90 font-medium">
-                {nodes.s2.title}
-              </text>
-              {/* Interruption status dot */}
-              <circle cx="218" cy="140" r="4.5" fill="#FAF8F4" stroke="rgba(192,130,62,0.3)" strokeWidth="1" />
-              <circle cx="218" cy="140" r="2" fill="#C0823E" />
-            </g>
-
-            {/* Left Node 3: IP gehört der Gesellschaft */}
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("s3")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              <rect
-                x="30"
-                y="198"
-                width="200"
-                height="44"
-                rx="2"
-                fill="#FAF8F4"
-                stroke={activeNode === "s3" ? "#C0823E" : "rgba(17,17,21,0.12)"}
-                strokeWidth={activeNode === "s3" ? "1.5" : "1"}
-                className="transition-all duration-200"
-              />
-              <text x="45" y="224" className="font-serif text-[12px] fill-charcoal/90 font-medium">
-                {nodes.s3.title}
-              </text>
-              {/* Interruption status dot */}
-              <circle cx="218" cy="220" r="4.5" fill="#FAF8F4" stroke="rgba(192,130,62,0.3)" strokeWidth="1" />
-              <circle cx="218" cy="220" r="2" fill="#C0823E" />
-            </g>
-
-            {/* Left Node 4: Schlüsselpersonen bleiben */}
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("s4")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              <rect
-                x="30"
-                y="268"
-                width="200"
-                height="44"
-                rx="2"
-                fill="#FAF8F4"
-                stroke={activeNode === "s4" ? "#947444" : "rgba(17,17,21,0.12)"}
-                strokeWidth={activeNode === "s4" ? "1.5" : "1"}
-                className="transition-all duration-200"
-              />
-              <text x="45" y="294" className="font-serif text-[12px] fill-charcoal/90 font-medium">
-                {nodes.s4.title}
-              </text>
-              {/* Verification status dot */}
-              <circle cx="218" cy="290" r="4.5" fill="#FAF8F4" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
-              <circle cx="218" cy="290" r="2" fill="#10b981" />
-            </g>
-
-
-            {/* --- CENTER HUB: VERIFIZIERBARKEIT --- */}
-            
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("center")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              {/* Exterior fine rotating reference circle */}
-              <circle
-                cx="400"
-                cy="180"
-                r="64"
-                fill="none"
-                stroke="rgba(148,116,68,0.15)"
-                strokeWidth="0.8"
-                strokeDasharray="4 4"
-                className="animate-[spin_45s_linear_infinite]"
-              />
-              {/* Inner physical node core */}
-              <circle
-                cx="400"
-                cy="180"
-                r="56"
-                fill="#FAF8F4"
-                stroke={activeNode === "center" ? "#947444" : "rgba(17,17,21,0.22)"}
-                strokeWidth={activeNode === "center" ? "2" : "1.2"}
-                filter={activeNode === "center" ? "url(#subtleGlowHub)" : undefined}
-                className="transition-all duration-300"
-              />
-              {/* Grid marks on hub for technical/precision blueprint style */}
-              <line x1="400" y1="116" x2="400" y2="122" stroke="rgba(17,17,21,0.2)" strokeWidth="1" />
-              <line x1="400" y1="238" x2="400" y2="244" stroke="rgba(17,17,21,0.2)" strokeWidth="1" />
-              <line x1="336" y1="180" x2="342" y2="180" stroke="rgba(17,17,21,0.2)" strokeWidth="1" />
-              <line x1="458" y1="180" x2="464" y2="180" stroke="rgba(17,17,21,0.2)" strokeWidth="1" />
-
-              {/* Inscriptions */}
-              <text x="400" y="171" textAnchor="middle" className="font-sans text-[10px] font-bold tracking-[0.16em] fill-charcoal">
-                {t("VERIFIZIERBARKEIT", "VERIFIABILITY")}
-              </text>
-              <text x="400" y="196" textAnchor="middle" className="font-serif text-[9px] italic fill-charcoal/50 leading-tight">
-                {t("Kann die Aussage", "Can the statement")}
-              </text>
-              <text x="400" y="206" textAnchor="middle" className="font-serif text-[9px] italic fill-charcoal/50 leading-tight">
-                {t("belegt werden?", "be verified?")}
-              </text>
-            </g>
-
-
-            {/* --- NODES (RIGHT ZONE: TRUST OUTCOMES) --- */}
-            
-            {/* Right Node 1: weniger Rückfragen */}
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("t1")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              <rect
-                x="570"
-                y="48"
-                width="200"
-                height="44"
-                rx="2"
-                fill="#FAF8F4"
-                stroke={activeNode === "t1" ? "#947444" : "rgba(17,17,21,0.12)"}
-                strokeWidth={activeNode === "t1" ? "1.5" : "1"}
-                className="transition-all duration-200"
-              />
-              <text x="585" y="74" className="font-mono text-[10px] uppercase tracking-wider fill-charcoal/95 font-medium">
-                {nodes.t1.title}
-              </text>
-            </g>
-
-            {/* Right Node 2: höhere Transaktionssicherheit */}
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("t2")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              <rect
-                x="570"
-                y="118"
-                width="200"
-                height="44"
-                rx="2"
-                fill="#FAF8F4"
-                stroke={activeNode === "t2" ? "#947444" : "rgba(17,17,21,0.12)"}
-                strokeWidth={activeNode === "t2" ? "1.5" : "1"}
-                className="transition-all duration-200"
-              />
-              <text x="585" y="144" className="font-mono text-[10px] uppercase tracking-wider fill-charcoal/95 font-medium">
-                {nodes.t2.title}
-              </text>
-            </g>
-
-            {/* Right Node 3: bessere Verhandlungsposition */}
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("t3")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              <rect
-                x="570"
-                y="198"
-                width="200"
-                height="44"
-                rx="2"
-                fill="#FAF8F4"
-                stroke={activeNode === "t3" ? "#947444" : "rgba(17,17,21,0.12)"}
-                strokeWidth={activeNode === "t3" ? "1.5" : "1"}
-                className="transition-all duration-200"
-              />
-              <text x="585" y="224" className="font-mono text-[10px] uppercase tracking-wider fill-charcoal/95 font-medium">
-                {nodes.t3.title}
-              </text>
-            </g>
-
-            {/* Right Node 4: schnellerer Prozess */}
-            <g
-              className="cursor-pointer"
-              onMouseEnter={() => setActiveNode("t4")}
-              onMouseLeave={() => setActiveNode(null)}
-            >
-              <rect
-                x="570"
-                y="268"
-                width="200"
-                height="44"
-                rx="2"
-                fill="#FAF8F4"
-                stroke={activeNode === "t4" ? "#947444" : "rgba(17,17,21,0.12)"}
-                strokeWidth={activeNode === "t4" ? "1.5" : "1"}
-                className="transition-all duration-200"
-              />
-              <text x="585" y="294" className="font-mono text-[10px] uppercase tracking-wider fill-charcoal/95 font-medium">
-                {nodes.t4.title}
-              </text>
-            </g>
-
-          </svg>
-        </div>
-      </div>
-
-      {/* Interactive Tooltip Card at the Bottom of the Widget to provide strategy-firm depth */}
-      <div className="relative z-10 mt-6 p-5 bg-[#FAF8F4] border border-charcoal/10 rounded-sm min-h-[100px] flex flex-col justify-center transition-all duration-300">
-        {activeNode ? (
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#947444] font-semibold">
-                {activeNode.startsWith("s") 
-                  ? t("Aussage / Verifikation", "Statement / Verification State") 
-                  : activeNode === "center" 
-                    ? t("Zentrale Verifikation", "Central Verification Hub") 
-                    : t("Effekt auf den Prozess", "Impact on Process")}
-              </span>
-              
-              {activeNode.startsWith("s") && (
-                <span className={`px-2 py-0.5 rounded-full font-mono text-[8px] uppercase font-bold tracking-wider ${
-                  activeNode === "s1" || activeNode === "s4"
-                    ? "bg-emerald-50 text-emerald-800 border border-emerald-100/50" 
-                    : "bg-amber-50 text-amber-800 border border-amber-100/50"
-                }`}>
-                  {activeNode === "s1" || activeNode === "s4"
-                    ? t("Belegbar / Solide", "Verifiable / Sound") 
-                    : t("Unterbrochen / Risiko", "Interrupted / Risk Factor")}
-                </span>
-              )}
-
-              {activeNode.startsWith("t") && (
-                <span className="px-2 py-0.5 rounded-full font-mono text-[8px] uppercase font-bold tracking-wider bg-blue-50 text-blue-800 border border-blue-100/50">
-                  {t("Resultierender Wert", "Resulting Value")}
-                </span>
-              )}
-            </div>
-
-            <h5 className="font-serif text-sm font-bold text-charcoal">
-              {activeNode === "center" ? t("Der Filter der Due Diligence", "The Due Diligence Grid") : (nodes as any)[activeNode]?.title}
-            </h5>
-
-            <p className="font-sans text-[12px] text-charcoal/70 leading-relaxed font-light">
-              {activeNode === "center" 
-                ? t("Das verifiziert vorliegende Dokumentenwerk bildet das unerschütterliche Fundament. Behauptungen, die hier mangels Unterlagen scheitern, zerstören das Vertrauen, bevor Verträge entstehen können.", 
-                    "The factual, audited documentation forms an unshakable foundation. Statements that fail here due to lack of records dissolve trust before agreements can be finalized.")
-                : activeNode === "s2" 
-                  ? t("Die Aussage 'Kunden bleiben' ist dealkritisch, bricht jedoch ab. Ohne schriftlich fixierte, übertragbare Verträge wertet der Käufer die Kundenbasis als ungesichertes Risiko und fordert massive Abschläge auf den Kaufpreis.", 
-                      "The assertion 'Customers will stay' is critical, but fails here. Without written, transferable customer agreements, the buyer reviews the revenues as unsecured risk and demands substantial discounts.")
-                  : activeNode === "s3"
-                    ? t("Software-Assets ohne saubere, ununterbrochene Rechtekette durch schriftliche Vereinbarungen mit allen Freelancern und Entwicklern stellen eine existenzielle Rechtsunsicherheit dar. Die Verifikation bricht ab.", 
-                        "Software assets without a clear, unbroken chain of title by written agreements with all freelancers and developers pose an existential legal liability. Verification fails.")
-                    : (nodes as any)[activeNode]?.desc}
-            </p>
-          </div>
-        ) : (
-          <div className="text-center py-2 text-charcoal/40 italic font-serif text-[12px]">
-            {t("Bewegen Sie den Cursor über ein Architekturelement, um die verfahrensrechtlichen Zusammenhänge zu analysieren.", 
-               "Hover over any architectural node to analyze the strategic and structural outcomes.")}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
 export default function App() {
   const [lang, setLang] = useState<Language>(() => {
@@ -845,123 +89,86 @@ export default function App() {
   });
   const [activeSection, setActiveSection] = useState("home");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
-  const [isKompendiumOpen, setIsKompendiumOpen] = useState(false);
-  
-  // Interactive Simulator State
-  const [preMoney, setPreMoney] = useState<number>(3000000);
-  const [newInvestment, setNewInvestment] = useState<number>(500000);
-  const [optionPool, setOptionPool] = useState<number>(10); // in %
 
-  
   const handleNavigateToConsult = (_msg: string) => {
     document.getElementById("letsgo")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // Unique layout states requested by USER
+  // Menu and legal modal state
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [heroSlide, setHeroSlide] = useState(0);
   const [activeLegalModal, setActiveLegalModal] = useState<"impressum" | "datenschutz" | null>(null);
-  const [showShortProfile, setShowShortProfile] = useState(false);
-  const [activeClause, setActiveClause] = useState<string | null>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement>(null);
+  const wasMenuOpenRef = useRef(false);
 
-  // Simulated ProRes Living Video state
-  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
-  const [videoTime, setVideoTime] = useState(2.4);
-  const [isVideoMuted, setIsVideoMuted] = useState(true);
-  const [showMetadataHud, setShowMetadataHud] = useState(true);
-
-  // Interactive Typewriter state under the Fokus (Expertise) section
-  const [fokusCodeText, setFokusCodeText] = useState("");
-  const [fokusSuccessVisible, setFokusSuccessVisible] = useState(false);
-  const targetCodeString = "company sale: structure founder exit & lock-up phase";
-
+  // Close drawer or legal modal on Escape key, trap focus inside drawer, and lock background scroll while open
   useEffect(() => {
-    let typeIndex = 0;
-    let timer: any;
-    
-    const runTypingLoop = () => {
-      setFokusSuccessVisible(false);
-      setFokusCodeText("");
-      typeIndex = 0;
-      
-      const typeNextChar = () => {
-        if (typeIndex < targetCodeString.length) {
-          setFokusCodeText(targetCodeString.slice(0, typeIndex + 1));
-          typeIndex++;
-          timer = setTimeout(typeNextChar, 70); 
-        } else {
-          timer = setTimeout(() => {
-            setFokusSuccessVisible(true);
-          }, 800);
-          
-          timer = setTimeout(runTypingLoop, 14000); // loops every 14s
-        }
-      };
-      
-      timer = setTimeout(typeNextChar, 1200);
-    };
-
-    runTypingLoop();
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Dynamic ticker for the Simulated Video progress playhead (Loops over 12 seconds)
-  useEffect(() => {
-    let animationFrameId: number;
-    let lastTime = performance.now();
-
-    const updatePlayhead = () => {
-      const now = performance.now();
-      if (isVideoPlaying) {
-        const delta = (now - lastTime) / 1000;
-        setVideoTime((prevTime) => {
-          let nextTime = prevTime + delta;
-          if (nextTime >= 12.0) {
-            return 0.0; // Loop exactly after 12 seconds
-          }
-          return nextTime;
-        });
+    if (!isMenuOpen && !activeLegalModal) {
+      if (wasMenuOpenRef.current) {
+        wasMenuOpenRef.current = false;
+        menuTriggerRef.current?.focus({ preventScroll: true });
       }
-      lastTime = now;
-      animationFrameId = requestAnimationFrame(updatePlayhead);
-    };
+      return;
+    }
 
-    animationFrameId = requestAnimationFrame(updatePlayhead);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isVideoPlaying]);
+    if (isMenuOpen) {
+      wasMenuOpenRef.current = true;
+    } else if (activeLegalModal) {
+      // Transitioned to a legal modal; skip restoring focus to the menu trigger
+      wasMenuOpenRef.current = false;
+    }
 
-  // Animation state for the 17-second custom structural video under Firm Follows Function
-  const [fffAnimTime, setFffAnimTime] = useState(0);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-  useEffect(() => {
-    let animationFrameId: number;
-    let lastTime = performance.now();
-    
-    const updateFffPlayhead = () => {
-      const now = performance.now();
-      const delta = (now - lastTime) / 1000;
-      setFffAnimTime((prevTime) => {
-        let nextTime = prevTime + delta;
-        if (nextTime >= 17.0) {
-          return 0.0; // Loop exactly after 17 seconds
-        }
-        return nextTime;
+    let focusRaf: number | undefined;
+    if (isMenuOpen && !activeLegalModal) {
+      focusRaf = requestAnimationFrame(() => {
+        drawerCloseRef.current?.focus();
       });
-      lastTime = now;
-      animationFrameId = requestAnimationFrame(updateFffPlayhead);
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (activeLegalModal) {
+          setActiveLegalModal(null);
+        } else if (isMenuOpen) {
+          setIsMenuOpen(false);
+        }
+        return;
+      }
+
+      if (e.key === "Tab" && isMenuOpen && !activeLegalModal && drawerRef.current) {
+        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey) {
+          if (!active || active === first || !drawerRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (!active || active === last || !drawerRef.current.contains(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     };
 
-    animationFrameId = requestAnimationFrame(updateFffPlayhead);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, []);
-
-  // Automatic transition for text Carousel on Left (6 seconds interval)
-  useEffect(() => {
-    const carouselTimer = setInterval(() => {
-      setHeroSlide((prev) => (prev + 1) % 3);
-    }, 6000);
-    return () => clearInterval(carouselTimer);
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      if (focusRaf !== undefined) cancelAnimationFrame(focusRaf);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMenuOpen, activeLegalModal]);
 
   // Language switcher that switches between / and /en/ (or /vertragspruefung and /en/contract-review) cleanly with window history
   const switchLanguage = (newLang: Language) => {
@@ -1143,7 +350,8 @@ export default function App() {
 
     let pageTitle = activeMeta.title;
     let pageDescription = activeMeta.description;
-    let pageImage = `${origin}${execFigmaImage}`;
+    const pageImage = activeMeta.ogImageUrl;
+    const pageImageAlt = activeMeta.ogImageAlt;
     let pageType = "website";
 
     if (currentView === "navigator") {
@@ -1151,7 +359,6 @@ export default function App() {
       pageDescription = lang === "DE"
         ? "Unser interaktives Kanzlei-Prüfungs-Toolkit bietet unmittelbare Orientierung für Corporate- und Handelsrecht. Executive Checks für Gesellschaftsstrukturen und Commercial-Risk-Faktoren."
         : "Our interactive legal assessment toolkit brings immediate governance precision to your browser. Checks for share structures, corporate compliance and commercial contracts.";
-      pageImage = `${origin}${execFigmaImage}`;
     } else if (selectedArticle && currentView === "website") {
       pageTitle = `${selectedArticle.title} | Varda Legal`;
       pageDescription = selectedArticle.abstract || selectedArticle.excerpt || pageDescription;
@@ -1201,6 +408,9 @@ export default function App() {
     updateMetaTag("property", "og:title", pageTitle);
     updateMetaTag("property", "og:description", pageDescription);
     updateMetaTag("property", "og:image", pageImage);
+    updateMetaTag("property", "og:image:width", String(activeMeta.ogImageWidth));
+    updateMetaTag("property", "og:image:height", String(activeMeta.ogImageHeight));
+    updateMetaTag("property", "og:image:alt", pageImageAlt);
     updateMetaTag("property", "og:url", canonicalUrl);
     updateMetaTag("property", "og:type", pageType);
     updateMetaTag("property", "og:site_name", "Varda Legal");
@@ -1209,6 +419,8 @@ export default function App() {
     updateMetaTag("name", "twitter:card", "summary_large_image");
     updateMetaTag("name", "twitter:title", pageTitle);
     updateMetaTag("name", "twitter:description", pageDescription);
+    updateMetaTag("name", "twitter:image", pageImage);
+    updateMetaTag("name", "twitter:image:alt", pageImageAlt);
 
     // 5. Build structured JSON-LD data from single source of truth
     const baseSchema = (
@@ -1334,12 +546,6 @@ export default function App() {
     };
   }, [lang, currentView, selectedArticle]);
 
-  // Calculate simulated cap table percentages
-  const postMoney = preMoney + newInvestment;
-  const investorShare = (newInvestment / postMoney) * 100;
-  const optionPoolShare = optionPool;
-  const founderShare = 100 - investorShare - optionPoolShare;
-
   // Active section spy on scroll
   useEffect(() => {
     const handleScroll = () => {
@@ -1364,122 +570,10 @@ export default function App() {
   }, []);
 
   const d = content[lang];
-
-  // Luxury Wendelstein Editorial slide definitions (Language aware)
-  const heroSlides = [
-    {
-      index: "01",
-      tag: lang === "DE" ? "EXECUTION EXCELLENCE" : "EXECUTION EXCELLENCE",
-      headline: lang === "DE" 
-        ? "Ausgezeichnete Beratung, Mut zu klaren Aussagen. Persönlich. Präzise. Pragmatisch." 
-        : "Excellent advice, courage to speak clearly. Personal. Precise. Pragmatic.",
-      paragraph: lang === "DE" 
-        ? "Mut zu Klarheit. Short and simple statt long and complicated. Risikobewertung und konkrete Handlungsempfehlung statt langen Texten ohne Aussage."
-        : "Courage to be clear. Short and simple instead of long and complicated. Risk assessment and concrete recommended action instead of long texts with no substance."
-    },
-    {
-      index: "02",
-      tag: lang === "DE" ? "UNTERNEHMERISCHES VERSTÄNDNIS" : "ENTREPRENEURIAL INSIGHT",
-      headline: lang === "DE" 
-        ? "Leidenschaft und radikale Entschlossenheit. Für unsere Mandanten." 
-        : "Passion and radical determination. For our clients.",
-      paragraph: lang === "DE" 
-        ? "Wachstum braucht sichere Leitplanken statt starrer juristischer Hindernisse. Wir analysieren rechtliche Risiken im echten ökonomischen Kontext und liefern einen gangbaren Weg zu Ihrem Ziel."
-        : "Scaling mandates durable protections, not bureaucratic speedbumps. We evaluate legal risks relative to micro-economic opportunities and deliver an executable path directly to your next milestone."
-    },
-    {
-      index: "03",
-      tag: lang === "DE" ? "FORM FOLLOWS FUNCTION" : "FORM FOLLOWS FUNCTION",
-      headline: lang === "DE" 
-        ? "Vollständig integrierte Beratung. Ihre agile Rechtsabteilung." 
-        : "Radically streamlined delivery. Your outsourced general counsel.",
-      paragraph: lang === "DE" 
-        ? "Wir arbeiten digital auf Ihren Kanälen, passen uns Ihren Entwicklungs-Zyklen nahtlos an und bieten transparente Flat-Pauschalen ohne versteckte Honorarfallen."
-        : "We operate digitally within your own communication toolchains, seamlessly integrated into funding rounds, with clear upfront modules."
-    }
-  ];
-
-  // Over-the-shoulder watchmaking simulation coordinates
-  // Phase 1 (0.0s to 5.5s): Hand sets the chunkier bronze gear
-  // Phase 2 (5.5s to 11.0s): Hand sets the tiny silver gear with tweezers
-  // Phase 3 (11.0s to 12.0s): System spins harmoniously together
-
-  // Chunky gear: target place is (330, 315), starting at hover (190, 150)
-  let chunkyX = 190;
-  let chunkyY = 150;
-  let chunkyOpacity = 0.2;
-  let handChunkyX = 120;
-  let handChunkyY = 100;
-  let chunkyScale = 0.85;
-
-  if (videoTime < 5.0) {
-    const t = videoTime / 5.0; // normalized 0 to 1
-    const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    chunkyX = 190 + (330 - 190) * ease;
-    chunkyY = 150 + (315 - 150) * ease;
-    chunkyOpacity = 1.0;
-    chunkyScale = 0.85 + (0.15 * ease); // scales up as it goes into focal range
-    handChunkyX = chunkyX - 45;
-    handChunkyY = chunkyY - 55;
-  } else {
-    chunkyX = 330;
-    chunkyY = 315;
-    chunkyOpacity = 1.0;
-    chunkyScale = 1.0;
-    // hand withdraws gracefully
-    const t2 = Math.min(1.0, (videoTime - 5.0) / 1.5);
-    const ease2 = t2 * t2;
-    handChunkyX = (330 - 45) - (200 * ease2);
-    handChunkyY = (315 - 55) - (180 * ease2);
-  }
-
-  // Tiny gear: target place is (387, 345), starting at hover (440, 210)
-  let tinyX = 440;
-  let tinyY = 210;
-  let tinyOpacity = 0.0;
-  let tweezersX = 500;
-  let tweezersY = 120;
-  let tweezersRot = -20;
-
-  if (videoTime >= 5.5 && videoTime < 10.5) {
-    const t = (videoTime - 5.5) / 5.0; // normalized 0 to 1
-    const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    tinyX = 440 + (387 - 440) * ease;
-    tinyY = 210 + (345 - 210) * ease;
-    tinyOpacity = 1.0;
-    tweezersX = tinyX;
-    tweezersY = tinyY;
-    tweezersRot = -20 + (10 * ease); // straightens slightly as it aims
-  } else if (videoTime >= 10.5) {
-    tinyX = 387;
-    tinyY = 345;
-    tinyOpacity = 1.0;
-    // tweezers withdraw gracefully
-    const t2 = Math.min(1.0, (videoTime - 10.5) / 1.5);
-    const ease2 = t2 * t2;
-    tweezersX = 387 + (220 * ease2);
-    tweezersY = 345 - (200 * ease2);
-    tweezersRot = -10 + (15 * ease2);
-  }
-
-  // Speed and Rotation angles of all gears in the clockwork engine
-  let bigGearRotation = 0;
-  let chunkyGearRotation = 0;
-  let tinyGearRotation = 0;
-  let secondaryGear1Rotation = 0;
-  let secondaryGear2Rotation = 0;
-
-  if (videoTime >= 11.0) {
-    const rotTime = videoTime - 11.0;
-    bigGearRotation = rotTime * 360; // spins
-    chunkyGearRotation = -rotTime * 480; // interlocks and spins fast opposite direction
-    tinyGearRotation = rotTime * 960; // interlocks and spins super fast
-    secondaryGear1Rotation = rotTime * 720;
-    secondaryGear2Rotation = -rotTime * 640;
-  }
+  const sc = staticContentData[lang];
 
   return (
-    <div className="relative min-h-screen bg-paper-light text-charcoal selection:bg-brand-red selection:text-white">
+    <div className="relative min-h-screen bg-paper-light text-charcoal selection:bg-[#8F5E27] selection:text-white">
       {/* Structural Varda Grid Lines - Background overlay (Subtle margins/columns mimic) */}
       <div className="pointer-events-none fixed inset-y-0 left-1/4 z-0 w-[1px] bg-charcoal/5 hidden md:block" />
       <div className="pointer-events-none fixed inset-y-0 left-2/4 z-0 w-[1px] bg-charcoal/5 hidden md:block" />
@@ -1487,36 +581,43 @@ export default function App() {
 
       {/* HEADER NAVIGATION */}
       <header className="sticky top-0 z-40 w-full border-b border-charcoal/10 bg-paper-light/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 md:px-8">
-          {/* Logo Stacked in Premium Sans-Serif */}
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-4 px-4 py-3 sm:py-3.5 md:px-8">
+          {/* Logo Stacked */}
           <a 
             href={homeBasePath}
             onClick={(e) => navigateToWebsite(e, "#home")}
-            className="flex flex-col select-none leading-none group shrink-0"
+            className="flex flex-col justify-center min-h-[44px] sm:min-h-0 select-none leading-none group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-4 focus-visible:ring-offset-paper-light"
           >
             <span className="font-display text-lg font-bold tracking-[0.22em] text-charcoal leading-none">VARDA</span>
             <span className="font-sans text-[10px] font-semibold tracking-[0.42em] text-charcoal/70 leading-none mt-1">LEGAL</span>
           </a>
 
           {/* Desktop Visible Editorial Navigation Links */}
-          <nav className="hidden xl:flex items-center space-x-5 font-mono text-xs uppercase tracking-wider text-charcoal/80 whitespace-nowrap">
+          <nav
+            aria-label={sc.navAriaLabel}
+            className="hidden xl:flex items-center gap-6 font-sans text-[13px] font-medium tracking-[0.01em] text-[#3A3A40] whitespace-nowrap"
+          >
             {staticContentData[lang].navLinks.map((navItem) => {
               const isContractReviewLink =
                 navItem.href.includes("vertragspruefung") || navItem.href.includes("contract-review");
               const hashIndex = navItem.href.indexOf("#");
               const targetHash = hashIndex >= 0 ? navItem.href.slice(hashIndex) : "#home";
+              const isActive = isContractReviewLink && currentView === "vertragspruefung";
 
               return (
                 <a
                   key={navItem.href}
                   href={navItem.href}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={(e) =>
                     isContractReviewLink
                       ? navigateToContractReview(e)
                       : navigateToWebsite(e, targetHash)
                   }
-                  className={`hover:text-[#C0823E] transition-colors py-1 font-semibold ${
-                    isContractReviewLink && currentView === "vertragspruefung" ? "text-[#C0823E]" : ""
+                  className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-4 focus-visible:ring-offset-paper-light ${
+                    isActive
+                      ? "text-[#8F5E27] border-[#8F5E27]"
+                      : "border-transparent hover:text-charcoal hover:border-charcoal/35"
                   }`}
                 >
                   {navItem.label}
@@ -1525,169 +626,194 @@ export default function App() {
             })}
           </nav>
 
-          {/* Top Right Controls (Language Switch, Primary CTA, Circular Menu Button) */}
-          <div className="flex items-center space-x-3 sm:space-x-4 shrink-0">
+          {/* Top Right Controls (Language Switch, Desktop/Tablet CTA, Circular Menu Button) */}
+          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
             {/* Language Switch */}
-            <div className="flex items-center border border-charcoal/15 px-2.5 py-1 font-mono text-[10px] tracking-wider bg-white/60 shadow-2xs">
+            <div
+              role="group"
+              aria-label={lang === "DE" ? "Sprachauswahl" : "Language switcher"}
+              className="flex items-center border border-charcoal/15 p-0.5 sm:p-1 font-sans text-[11px] font-medium tracking-[0.04em] bg-white/70"
+            >
               <button
                 id="lang-de-btn"
+                type="button"
+                aria-pressed={lang === "DE"}
                 onClick={() => switchLanguage("DE")}
-                className={`px-1.5 py-0.5 rounded transition-all cursor-pointer ${
-                  lang === "DE" ? "bg-charcoal text-paper-light font-bold" : "text-charcoal/60 hover:text-charcoal"
+                className={`px-2 py-1 min-h-[38px] min-w-[34px] sm:min-h-[28px] sm:min-w-[30px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-inset ${
+                  lang === "DE" ? "bg-charcoal text-paper-light" : "text-[#525259] hover:text-charcoal"
                 }`}
               >
                 DE
               </button>
-              <span className="text-charcoal/25 px-1 select-none">|</span>
+              <span aria-hidden="true" className="text-charcoal/20 select-none px-0.5 sm:px-0">|</span>
               <button
                 id="lang-en-btn"
+                type="button"
+                aria-pressed={lang === "EN"}
                 onClick={() => switchLanguage("EN")}
-                className={`px-1.5 py-0.5 rounded transition-all cursor-pointer ${
-                  lang === "EN" ? "bg-charcoal text-paper-light font-bold" : "text-charcoal/60 hover:text-charcoal"
+                className={`px-2 py-1 min-h-[38px] min-w-[34px] sm:min-h-[28px] sm:min-w-[30px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-inset ${
+                  lang === "EN" ? "bg-charcoal text-paper-light" : "text-[#525259] hover:text-charcoal"
                 }`}
               >
                 EN
               </button>
             </div>
 
-            {/* Primary CTA Button */}
+            {/* Primary CTA Button (Tablet & Desktop only; available in drawer on narrow mobile) */}
             <a
               href={`${homeBasePath}#letsgo`}
               onClick={(e) => navigateToWebsite(e, "#letsgo")}
-              className="bg-charcoal text-white hover:bg-[#C0823E] text-[11px] font-mono uppercase tracking-wider px-3.5 py-2 sm:px-4 sm:py-2.5 transition-colors duration-300 font-bold shrink-0 inline-flex items-center"
+              className="hidden sm:inline-flex bg-charcoal text-paper-light hover:bg-[#8F5E27] text-[12.5px] font-sans font-medium tracking-[0.02em] px-4 py-2 sm:px-4.5 min-h-[40px] transition-colors duration-200 shrink-0 items-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
             >
               {d.nav.cta}
             </a>
 
-            {/* Circular Editorial Menu Trigger */}
+            {/* Circular Editorial Menu Trigger (>= 44x44px touch target on mobile/tablet) */}
             <button
+              ref={menuTriggerRef}
+              type="button"
               onClick={() => setIsMenuOpen(true)}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-charcoal/25 hover:border-charcoal flex flex-col items-center justify-center gap-1 hover:bg-charcoal hover:text-white transition-all duration-300 focus:outline-none shrink-0 cursor-pointer"
-              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="varda-nav-drawer"
+              className="w-11 h-11 lg:w-10 lg:h-10 rounded-full border border-charcoal/25 hover:border-charcoal flex flex-col items-center justify-center gap-1.5 hover:bg-charcoal hover:text-paper-light transition-colors duration-200 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
+              aria-label={lang === "DE" ? "Menü öffnen" : "Open menu"}
             >
-              <span className="h-[1.5px] w-4 bg-current block" />
-              <span className="h-[1.5px] w-4 bg-current block" />
+              <span aria-hidden="true" className="h-[1.5px] w-4 bg-current block" />
+              <span aria-hidden="true" className="h-[1.5px] w-4 bg-current block" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* LUXURIOUS SLIDE-DOWN DRAWER OVERLAY MENU (Inspired by premium European boutique law firms & blueprint aesthetics) */}
+      {/* EDITORIAL FULL-SCREEN NAVIGATION DRAWER */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            ref={drawerRef}
+            id="varda-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lang === "DE" ? "Navigationsmenü" : "Navigation menu"}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="fixed inset-0 z-50 bg-[#FAF8F4] text-charcoal flex flex-col overflow-y-auto border-b border-charcoal/15"
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed inset-0 z-50 bg-[#FAF8F4] text-charcoal flex flex-col overflow-y-auto"
           >
-            {/* Elegant micro-grid & abstract strategic legal blueprint overlay in background + Fine Archival Paper Grain Filter */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-[0.22] transition-opacity duration-1000 z-0">
-              <svg width="100%" height="100%" className="absolute inset-0" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <filter id="varda-paper-grain">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.08 0" />
-                  </filter>
-                  <pattern id="menu-grid-arch" width="60" height="60" patternUnits="userSpaceOnUse">
-                    <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#2C2C2C" strokeWidth="0.4" strokeOpacity="0.08" />
-                  </pattern>
-                </defs>
-                {/* Apply Tactile Paper Grain Noise */}
-                <rect width="100%" height="100%" filter="url(#varda-paper-grain)" />
-                {/* Blueprint Elements styled in matching Ivory/Charcoal hue */}
-                <rect width="100%" height="100%" fill="url(#menu-grid-arch)" />
-                <circle cx="75%" cy="45%" r="280" stroke="#2C2C2C" strokeWidth="0.75" fill="none" strokeDasharray="4 8" strokeOpacity="0.05" />
-                <circle cx="75%" cy="45%" r="180" stroke="#2C2C2C" strokeWidth="0.5" fill="none" strokeOpacity="0.04" />
-                <circle cx="75%" cy="45%" r="80" stroke="#2C2C2C" strokeWidth="0.75" fill="none" strokeOpacity="0.07" />
-                <path d="M 120 220 L 420 220 L 520 320 L 920 320" stroke="#2C2C2C" strokeWidth="0.75" fill="none" strokeDasharray="3 3" strokeOpacity="0.05" />
-                <path d="M 320 120 L 320 570" stroke="#2C2C2C" strokeWidth="0.5" fill="none" strokeOpacity="0.03" />
-                <path d="M 520 270 L 520 720" stroke="#2C2C2C" strokeWidth="0.5" fill="none" strokeOpacity="0.03" />
-                <text x="140" y="200" fill="#2C2C2C" fillOpacity="0.07" className="font-mono text-[9px] tracking-[0.2em]">STRATEGIC CAPITAL STRUCTURE LAYER_A</text>
-                <text x="540" y="300" fill="#2C2C2C" fillOpacity="0.07" className="font-mono text-[9px] tracking-[0.2em]">CORPORATE ENTITY REORGANIZATION PROTOCOL : V.L_GEN_04</text>
-                <text x="740" y="405" fill="#2C2C2C" fillOpacity="0.07" className="font-mono text-[9px] tracking-[0.2em]">MUC_HQ / 48.1351 N | 11.5820 E</text>
-                <path d="M 30 30 L 60 30 M 30 30 L 30 60" stroke="#2C2C2C" strokeWidth="1.5" fill="none" strokeOpacity="0.1" />
-                <path d="M 97% 30 L 94% 30 M 97% 30 L 97% 60" stroke="#2C2C2C" strokeWidth="1.5" fill="none" strokeOpacity="0.1" />
-              </svg>
-            </div>
-
-            {/* Inner frame containing elegant alignments */}
-            <div className="mx-auto w-full max-w-7xl px-6 py-12 md:px-12 flex-1 flex flex-col justify-between relative z-10">
+            <div className="mx-auto w-full max-w-7xl px-5 py-6 sm:px-8 sm:py-8 md:px-12 flex-1 flex flex-col justify-between">
               
-              {/* Header inside the dropdown */}
-              <div className="flex justify-between items-center pb-8 border-b border-charcoal/10">
-                <a href={homeBasePath} onClick={(e) => navigateToWebsite(e, "#home")} className="flex items-center space-x-2 font-display text-lg font-bold tracking-widest text-[#2C2C2C]">
-                  <span>VARDA</span>
-                  <span className="text-brand-red font-sans text-xl font-black">•</span>
-                  <span className="font-serif italic font-normal tracking-normal text-base text-charcoal/85">Legal</span>
+              {/* Drawer Header */}
+              <div className="flex justify-between items-center pb-6 border-b border-charcoal/12">
+                <a
+                  href={homeBasePath}
+                  onClick={(e) => navigateToWebsite(e, "#home")}
+                  className="flex flex-col justify-center min-h-[44px] sm:min-h-0 select-none leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F4]"
+                >
+                  <span className="font-display text-lg font-bold tracking-[0.22em] text-charcoal leading-none">VARDA</span>
+                  <span className="font-sans text-[10px] font-semibold tracking-[0.42em] text-charcoal/70 leading-none mt-1">LEGAL</span>
                 </a>
 
                 <button
+                  ref={drawerCloseRef}
+                  type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  className="group inline-flex items-center space-x-3 text-charcoal/60 hover:text-[#C0823E] font-mono text-xs uppercase tracking-widest cursor-pointer transition-all duration-300"
+                  aria-label={lang === "DE" ? "Menü schließen" : "Close menu"}
+                  className="group inline-flex items-center gap-3 text-[#525259] hover:text-charcoal font-sans text-[12px] font-medium tracking-[0.06em] uppercase cursor-pointer transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
                 >
-                  <span className="font-mono font-medium">{lang === "DE" ? "SCHLIESSEN" : "CLOSE"}</span>
-                  <div className="w-8 h-8 rounded-full border border-charcoal/15 flex items-center justify-center bg-transparent group-hover:border-[#C0823E] transition-all duration-300">
-                    <X className="h-3.5 w-3.5 text-charcoal/70 group-hover:text-[#C0823E] transition-colors duration-300" />
-                  </div>
+                  <span>{lang === "DE" ? "Schließen" : "Close"}</span>
+                  <span className="w-11 h-11 lg:w-10 lg:h-10 rounded-full border border-charcoal/20 flex items-center justify-center group-hover:border-[#8F5E27] group-hover:text-[#8F5E27] transition-colors">
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </button>
               </div>
 
-              {/* Menu content - Architectural layout splits (Left Column Directory Index | Right Column Core Strategic Navigation) */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 py-12 md:py-16 flex-1 items-center">
+              {/* Drawer Main Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-10 md:py-14 flex-1 items-start lg:items-center">
                 
-                {/* Left Column: Premium Bureau Directory Archive Index */}
-                <div className="lg:col-span-4 lg:border-r border-charcoal/10 lg:pr-12 flex flex-col justify-between h-auto lg:h-[480px]">
-                  <div className="space-y-6">
-                    <div className="space-y-2">
-                      <div className="font-mono text-[9px] tracking-widest text-[#C0823E] uppercase">[ INTEGRATED COUNSEL ]</div>
-                      <h4 className="font-serif text-2xl font-light text-charcoal tracking-tight leading-snug">
-                        {lang === "DE" ? "Präzision & Diskrete Kompetenz." : "Precision & Pure Discretion."}
-                      </h4>
-                    </div>
-                    <p className="text-charcoal/70 font-sans text-xs md:text-sm leading-relaxed max-w-sm">
-                      {lang === "DE" 
-                        ? "Varda Legal steht für die Synthese von intellektuellem Anspruch, unternehmerischem Pragmatismus und zeitloser Unabhängigkeit."
-                        : "Varda Legal stands for the ultimate synthesis of intellectual rigour, entrepreneurial pragmatism, and timeless independence."}
+                {/* Left Column: Direct Contact & Firm Summary */}
+                <div className="lg:col-span-4 lg:border-r lg:border-charcoal/12 lg:pr-10 space-y-8 order-2 lg:order-1">
+                  <div className="space-y-3">
+                    <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+                      {lang === "DE" ? "Direkter Kontakt" : "Direct Contact"}
+                    </p>
+                    <p className="font-serif text-[1.5rem] font-normal text-charcoal leading-snug">
+                      Dr. Konstantin Filbinger
+                    </p>
+                    <p className="font-sans text-[13.5px] text-[#525259] leading-relaxed">
+                      Auenstraße 21 · 80469 {lang === "DE" ? "München" : "Munich"}
                     </p>
                   </div>
 
-                  <div className="space-y-4 pt-8 border-t border-charcoal/10 font-mono text-[9px] text-charcoal/50 uppercase tracking-widest mt-8 lg:mt-0">
-                    <div className="flex justify-between py-1">
-                      <span className="text-charcoal/40">[ GRÜNDER / PARTNER ]</span>
-                      <span className="text-charcoal/85 text-right font-medium">Dr. Konstantin Filbinger</span>
+                  <dl className="space-y-4 pt-6 border-t border-charcoal/12 font-sans">
+                    <div className="space-y-0.5">
+                      <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#63636B]">
+                        {sc.contactEmailLabel}
+                      </dt>
+                      <dd>
+                        <a
+                          href="mailto:info@vardalegal.com"
+                          className="inline-flex items-baseline gap-1.5 text-[15px] font-medium text-charcoal hover:text-[#8F5E27] transition-colors min-h-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
+                        >
+                          <span>info[at]vardalegal.com</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-charcoal/45" aria-hidden="true" />
+                        </a>
+                      </dd>
                     </div>
-                    <div className="flex justify-between py-1">
-                      <span className="text-charcoal/40">[ HAUPTSITZ / HQ ]</span>
-                      <span className="text-charcoal/85 text-right font-medium">München • Germany</span>
+                    <div className="space-y-0.5">
+                      <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#63636B]">
+                        {sc.contactPhoneLabel}
+                      </dt>
+                      <dd>
+                        <a
+                          href={sc.contactPhoneHref}
+                          className="inline-flex items-baseline text-[15px] font-medium text-charcoal hover:text-[#8F5E27] transition-colors tabular-nums min-h-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
+                        >
+                          {sc.contactPhoneDisplay}
+                        </a>
+                      </dd>
                     </div>
-                    <div className="flex justify-between py-1">
-                      <span className="text-charcoal/40">[ SPEZIALISIERUNG ]</span>
-                      <span className="text-charcoal/85 text-right font-medium">{lang === "DE" ? "Transaktionen • Strategische Verträge • Governance" : "Transactions • Strategic Contracts • Governance"}</span>
+                    <div className="space-y-0.5">
+                      <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#63636B]">
+                        {sc.contactWhatsappLabel}
+                      </dt>
+                      <dd className="space-y-1.5">
+                        <a
+                          href={sc.contactWhatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-baseline gap-1.5 text-[15px] font-medium text-charcoal hover:text-[#8F5E27] transition-colors tabular-nums min-h-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
+                        >
+                          <span>{sc.contactWhatsappDisplay}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-charcoal/45" aria-hidden="true" />
+                        </a>
+                        <p className="text-[11.5px] leading-[1.55] text-[#525259] max-w-[34ch]">
+                          {sc.contactWhatsappNotice}
+                        </p>
+                      </dd>
                     </div>
-                    <div className="flex justify-between py-1">
-                      <span className="text-[#C0823E]/70">[ BERATUNGSSTIL ]</span>
-                      <span className="text-charcoal/85 text-right font-medium">{lang === "DE" ? "Entscheidungsorientiert • Radikal Funktional" : "Decision-led • Radically Functional"}</span>
-                    </div>
-                  </div>
+                  </dl>
+
+                  <p className="pt-4 border-t border-charcoal/10 font-sans text-[12.5px] text-[#525259] leading-[1.6]">
+                    {sc.contactConfidentialityNote}
+                  </p>
                 </div>
 
-                {/* Right Column: Architectural, calm and understated navigation anchors */}
-                <div className="lg:col-span-8 flex flex-col justify-center w-full">
-                  <div className="space-y-3 md:space-y-4 w-full">
+                {/* Right Column: Primary Navigation Links */}
+                <nav
+                  aria-label={sc.navAriaLabel}
+                  className="lg:col-span-8 flex flex-col justify-center w-full order-1 lg:order-2"
+                >
+                  <div className="border-t border-charcoal/12 divide-y divide-charcoal/12 border-b border-b-charcoal/12 w-full">
                     {[
                       { 
                         label: "M&A", 
                         target: "#ma", 
-                        subtitle: lang === "DE" ? "01 / Transaktionen" : "01 / Transactions",
                         sec: "01",
                         desc: lang === "DE" ? "Unternehmensverkauf & M&A-Transaktionen" : "Company sales & M&A transactions"
                       },
                       { 
                         label: lang === "DE" ? "Startups & Scale-ups" : "Startups & Scale-ups", 
                         target: "#startups-scaleups", 
-                        subtitle: lang === "DE" ? "02 / Mandate" : "02 / Mandates",
                         sec: "02",
                         desc: lang === "DE" ? "Gründung, Wachstum & operative Verträge" : "Formation, growth & commercial agreements"
                       },
@@ -1695,109 +821,121 @@ export default function App() {
                         label: lang === "DE" ? "Vertragsprüfung" : "Contract Review",
                         href: contractReviewPath,
                         isContractReview: true,
-                        subtitle: lang === "DE" ? "03 / Vertragsprüfung" : "03 / Contract Review",
                         sec: "03",
                         desc: lang === "DE" ? "Anwaltliche Prüfung von Vertragsentwürfen" : "Lawyer-reviewed commercial contract drafts"
                       },
                       { 
                         label: lang === "DE" ? "So arbeitet Varda" : "How Varda Works", 
                         target: "#so-arbeitet-varda", 
-                        subtitle: lang === "DE" ? "04 / Methode" : "04 / Methodology",
                         sec: "04",
                         desc: lang === "DE" ? "Vier-Schritte-Methode & klare Handlungsempfehlung" : "Four-step methodology & actionable recommendations"
                       },
                       { 
                         label: "Konstantin", 
                         target: "#konstantin", 
-                        subtitle: lang === "DE" ? "05 / Profil" : "05 / Profile",
                         sec: "05",
                         desc: lang === "DE" ? "Dr. Konstantin Filbinger · Hintergrund & Prinzipien" : "Dr. Konstantin Filbinger · Background & principles"
                       },
                       { 
                         label: lang === "DE" ? "Kontakt" : "Contact", 
                         target: "#letsgo", 
-                        subtitle: lang === "DE" ? "06 / Erstgespräch" : "06 / Consultation",
                         sec: "06",
-                        desc: lang === "DE" ? "Direkter Kontakt & Terminvereinbarung" : "Direct contact & consultation"
+                        desc: lang === "DE" ? "Direkter Kontakt & Erstgespräch" : "Direct contact & consultation"
                       }
-                    ].map((menuItem, idx) => (
-                      <motion.div 
-                        key={idx}
-                        whileHover={{ x: 6 }}
-                        className="border-b border-charcoal/10 pb-2.5 group transition-all duration-300"
+                    ].map((menuItem) => (
+                      <a
+                        key={menuItem.sec}
+                        href={menuItem.href ?? `${homeBasePath}${menuItem.target}`}
+                        onClick={(e) => {
+                          if (menuItem.isContractReview) {
+                            navigateToContractReview(e);
+                          } else {
+                            navigateToWebsite(e, menuItem.target);
+                          }
+                        }}
+                        className="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-4 sm:py-5 gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
                       >
-                        <a
-                          href={menuItem.href ?? `${homeBasePath}${menuItem.target}`}
-                          onClick={(e) => {
-                            if (menuItem.isContractReview) {
-                              navigateToContractReview(e);
-                            } else if (menuItem.target && menuItem.target.includes("navigator")) {
-                              e.preventDefault();
-                              setIsMenuOpen(false);
-                              setCurrentView("navigator");
-                              window.scrollTo({ top: 0, behavior: "smooth" });
-                            } else {
-                              navigateToWebsite(e, menuItem.target);
-                            }
-                          }}
-                          className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-1"
-                        >
-                          <div className="flex items-center space-x-3.5">
-                            <span className="font-mono text-[10px] text-charcoal/40 tracking-wider select-none font-medium">
-                              {menuItem.sec}
-                            </span>
-                            <span className="font-sans text-lg sm:text-xl md:text-2xl font-semibold tracking-tight text-charcoal/90 group-hover:text-[#C0823E] transition-colors duration-200">
-                              {menuItem.label}
-                            </span>
-                          </div>
-                          <div className="flex flex-col items-start sm:items-end pt-0.5 sm:pt-0">
-                            <span className="font-mono text-[9px] uppercase tracking-widest text-[#C0823E] group-hover:text-charcoal font-bold transition-colors">
-                              {menuItem.subtitle}
-                            </span>
-                            <span className="text-[10px] text-charcoal/50 font-sans mt-0.5 group-hover:text-charcoal/70 transition-colors hidden sm:block">
-                              {menuItem.desc}
-                            </span>
-                          </div>
-                        </a>
-                      </motion.div>
+                        <div className="flex items-baseline gap-4">
+                          <span className="font-sans text-[11px] font-medium text-[#8F5E27] tracking-[0.1em] tabular-nums select-none">
+                            {menuItem.sec}
+                          </span>
+                          <span className="font-serif text-[1.6rem] sm:text-[2rem] font-normal tracking-[-0.01em] text-charcoal group-hover:text-[#8F5E27] transition-colors">
+                            {menuItem.label}
+                          </span>
+                        </div>
+                        <span className="text-[13px] text-[#525259] font-sans pl-8 sm:pl-0 sm:text-right group-hover:text-charcoal transition-colors">
+                          {menuItem.desc}
+                        </span>
+                      </a>
                     ))}
                   </div>
-                </div>
 
+                  {/* Primary Consultation CTA & Secondary Tool Link */}
+                  <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <a
+                      href={`${homeBasePath}#letsgo`}
+                      onClick={(e) => navigateToWebsite(e, "#letsgo")}
+                      className="inline-flex items-center justify-center gap-2.5 bg-charcoal text-paper-light hover:bg-[#8F5E27] text-[13px] font-sans font-medium tracking-[0.03em] px-6 py-3 min-h-[44px] w-full sm:w-auto transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
+                    >
+                      <span>{d.nav.cta}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={lang === "DE" ? "/#navigator" : "/en/#en/navigator"}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const navUrl = lang === "DE" ? "/#navigator" : "/en/#en/navigator";
+                        window.history.pushState(null, "", navUrl);
+                        setIsMenuOpen(false);
+                        setCurrentView("navigator");
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      className="group inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[#8F5E27] hover:text-charcoal transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
+                    >
+                      <span>Varda Legal Navigator</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </nav>
               </div>
 
-              {/* Bottom footer index */}
-              <div className="pt-8 border-t border-charcoal/10 flex flex-col md:flex-row justify-between items-center text-[10px] sm:text-xs font-mono text-charcoal/40 gap-4">
-                <div className="tracking-wide">© 2026 DR. KONSTANTIN FILBINGER • VARDA LEGAL • MUNICH</div>
-                <div className="flex items-center space-x-6 text-[10px]">
-                  <div className="flex items-center space-x-2 font-mono">
+              {/* Drawer Bottom Bar */}
+              <div className="pt-6 border-t border-charcoal/12 flex flex-col sm:flex-row justify-between items-start sm:items-center text-[12px] font-sans text-[#525259] gap-4">
+                <div>© 2026 Dr. Konstantin Filbinger · Varda Legal · {lang === "DE" ? "München" : "Munich"}</div>
+                <div className="flex items-center flex-wrap gap-x-5 gap-y-2">
+                  <div className="flex items-center gap-1.5">
                     <button
+                      type="button"
                       onClick={() => { switchLanguage("DE"); setIsMenuOpen(false); }}
-                      className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${lang === "DE" ? "bg-charcoal text-paper-light font-bold" : "text-charcoal/60 hover:text-charcoal"}`}
+                      aria-pressed={lang === "DE"}
+                      className={`px-2 py-1 min-h-[32px] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] ${lang === "DE" ? "text-charcoal font-semibold border-b border-charcoal" : "text-[#525259] hover:text-charcoal"}`}
                     >
                       DE
                     </button>
-                    <span className="text-charcoal/20">|</span>
+                    <span aria-hidden="true" className="text-charcoal/25">·</span>
                     <button
+                      type="button"
                       onClick={() => { switchLanguage("EN"); setIsMenuOpen(false); }}
-                      className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${lang === "EN" ? "bg-charcoal text-paper-light font-bold" : "text-charcoal/60 hover:text-charcoal"}`}
+                      aria-pressed={lang === "EN"}
+                      className={`px-2 py-1 min-h-[32px] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] ${lang === "EN" ? "text-charcoal font-semibold border-b border-charcoal" : "text-[#525259] hover:text-charcoal"}`}
                     >
                       EN
                     </button>
                   </div>
-                  <span>•</span>
-                  <button 
-                    onClick={(e) => { e.preventDefault(); setIsMenuOpen(false); setActiveLegalModal("impressum"); }} 
-                    className="hover:text-charcoal transition-colors cursor-pointer uppercase bg-transparent border-none p-0 tracking-widest font-semibold"
+                  <span aria-hidden="true" className="text-charcoal/25">·</span>
+                  <button
+                    type="button"
+                    onClick={() => { setIsMenuOpen(false); setActiveLegalModal("impressum"); }}
+                    className="hover:text-charcoal transition-colors cursor-pointer bg-transparent border-none p-0 min-h-[32px] text-[12px] font-sans text-[#525259] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
                   >
-                    IMPRESSUM
+                    Impressum
                   </button>
-                  <span>•</span>
-                  <button 
-                    onClick={(e) => { e.preventDefault(); setIsMenuOpen(false); setActiveLegalModal("datenschutz"); }} 
-                    className="hover:text-charcoal transition-colors cursor-pointer uppercase bg-transparent border-none p-0 tracking-widest font-semibold"
+                  <button
+                    type="button"
+                    onClick={() => { setIsMenuOpen(false); setActiveLegalModal("datenschutz"); }}
+                    className="hover:text-charcoal transition-colors cursor-pointer bg-transparent border-none p-0 min-h-[32px] text-[12px] font-sans text-[#525259] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
                   >
-                    DATENSCHUTZ
+                    Datenschutz
                   </button>
                 </div>
               </div>
@@ -1832,186 +970,208 @@ export default function App() {
           <ContractReviewPage lang={lang} onNavigateHome={navigateToWebsite} />
         ) : (
           <>
-            {/* SECTION 1: HOMEPAGE (HERO REFINEMENT) */}
-            <section id="home" className="py-12 md:py-20 border-b border-charcoal/10 relative">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-                
-                {/* Left Column: Category, Headline, Supporting Copy, Direct Work, CTAs, Trust Cue */}
-                <div className="lg:col-span-7 space-y-6">
-                  {/* Category Line */}
-                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#C0823E] uppercase font-bold">
-                    <span className="w-1.5 h-1.5 bg-[#C0823E]" />
-                    <span>{d.hero.badge}</span>
-                  </div>
+            {/* SECTION 1: HOMEPAGE — STAGE 01 EDITORIAL HERO */}
+            <section
+              id="home"
+              className="scroll-mt-24 bg-paper-light pt-10 pb-14 sm:pt-12 sm:pb-16 md:pt-14 md:pb-20 lg:pt-12 lg:pb-16 xl:pt-14 xl:pb-20 border-b border-charcoal/10 relative"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] gap-10 sm:gap-12 lg:gap-12 xl:gap-16 items-stretch">
 
-                  {/* Headline (H1 Anchor) */}
-                  <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-charcoal leading-[1.08] tracking-tight select-none">
-                    {d.hero.title}
-                  </h1>
-
-                  {/* Emotional Promise / Supporting Copy */}
-                  <p className="font-serif text-xl sm:text-2xl md:text-3xl text-charcoal/85 font-normal tracking-wide">
-                    {d.hero.subtitle}
-                  </p>
-
-                  {/* Direct-work Sentence */}
-                  {d.hero.directSentence && (
-                    <p className="font-sans text-sm sm:text-base text-charcoal/70 leading-relaxed max-w-[540px] pt-1 border-t border-charcoal/10">
-                      {d.hero.directSentence}
+                {/* Left Column (~55%): Editorial Typography, Brand Statement, Context, CTAs, Trust Cue */}
+                <div className="flex flex-col lg:pr-4 xl:pr-8 lg:pt-2">
+                  <div className="space-y-0">
+                    {/* Category Line */}
+                    <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+                      {d.hero.badge}
                     </p>
-                  )}
 
-                  {/* Action CTAs */}
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-5 pt-3">
-                    <a
-                      href="#letsgo"
-                      className="inline-flex items-center justify-center bg-charcoal text-white hover:bg-[#C0823E] text-xs font-mono uppercase tracking-widest px-7 py-4 transition-colors duration-300 font-bold shadow-2xs"
-                    >
-                      <span>{d.hero.cta}</span>
-                    </a>
-                    
-                    <a
-                      href="#so-arbeitet-varda"
-                      className="inline-flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-[0.15em] font-bold text-charcoal hover:text-[#C0823E] border-b border-charcoal/40 hover:border-[#C0823E] pb-1 py-3 transition-colors"
-                    >
-                      <span>{d.hero.secCta}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
+                    {/* Headline (H1 Anchor) */}
+                    <h1 className="mt-5 sm:mt-6 lg:mt-7 font-serif text-[2.375rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[3.5rem] xl:text-[4.125rem] font-normal text-charcoal leading-[1.06] tracking-[-0.02em] text-balance">
+                      {d.hero.title}
+                    </h1>
+
+                    {/* Brand Statement */}
+                    <p className="mt-5 sm:mt-6 font-serif italic text-[1.375rem] sm:text-[1.625rem] lg:text-[1.75rem] xl:text-[1.875rem] text-charcoal/85 font-normal leading-[1.3] tracking-[-0.005em]">
+                      {d.hero.subtitle}
+                    </p>
+
+                    {/* Direct-work Sentence */}
+                    {d.hero.directSentence && (
+                      <p className="mt-7 sm:mt-8 lg:mt-9 font-sans text-[15px] sm:text-base text-[#3A3A40] leading-[1.68] max-w-[46ch]">
+                        {d.hero.directSentence}
+                      </p>
+                    )}
+
+                    {/* Action CTAs */}
+                    <div className="mt-8 sm:mt-9 lg:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-7">
+                      <a
+                        href="#letsgo"
+                        className="inline-flex items-center justify-center bg-charcoal text-paper-light hover:bg-[#8F5E27] text-[13px] font-sans font-medium tracking-[0.04em] px-7 py-3.5 min-h-[44px] transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
+                      >
+                        {d.hero.cta}
+                      </a>
+
+                      <a
+                        href="#so-arbeitet-varda"
+                        className="group inline-flex items-center justify-start gap-2 self-start sm:self-auto text-[13px] font-sans font-medium tracking-[0.02em] text-charcoal/85 hover:text-charcoal border-b border-charcoal/30 hover:border-charcoal pb-1 py-1 min-h-[44px] sm:min-h-0 transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-4 focus-visible:ring-offset-paper-light"
+                      >
+                        <span>{d.hero.secCta}</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
 
-                  {/* Discreet Trust Cue */}
+                  {/* Discreet Trust Cue — aligned to editorial baseline on desktop */}
                   {d.hero.trustCue && (
-                    <div className="pt-2">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-charcoal/60 flex items-center gap-2">
-                        <span className="w-1 h-1 rounded-full bg-[#C0823E]" />
-                        <span>{d.hero.trustCue}</span>
-                      </p>
+                    <div className="mt-9 sm:mt-10 lg:mt-auto lg:pt-10">
+                      <div className="border-t border-charcoal/10 pt-4 lg:min-h-[82px]">
+                        <p className="font-sans text-[12px] text-[#525259] leading-[1.55] tracking-[0.01em] max-w-[52ch]">
+                          {d.hero.trustCue}
+                        </p>
+                      </div>
                     </div>
                   )}
                 </div>
 
-                {/* Right Column: Konstantin Filbinger Portrait Card (Primary Trust Element) */}
-                <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                  {/* Founder / Portrait Card */}
-                  <div className="w-full max-w-sm bg-[#FAF8F4] border border-charcoal/15 p-5 sm:p-6 flex flex-col justify-between group shadow-2xs">
-                    <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-stone-100 border border-charcoal/15 overflow-hidden">
+                {/* Right Column (~45%): Unframed Editorial Portrait & Quiet Caption */}
+                <figure className="flex flex-col w-full max-w-[460px] md:max-w-[480px] lg:max-w-[475px] lg:ml-auto mx-auto lg:mx-0">
+                  <div className="w-full aspect-[4/5] bg-[#EAE6DE] overflow-hidden">
+                    <picture className="block w-full h-full">
+                      <source
+                        type="image/webp"
+                        srcSet={`${vardaHeroConversation640} 640w, ${vardaHeroConversation1122} 1122w`}
+                        sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 480px, 475px"
+                      />
                       <img
-                        src={konstineuImage}
-                        alt="Dr. Konstantin Filbinger"
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700 pointer-events-none"
+                        src={vardaHeroConversationImage}
+                        alt={
+                          lang === "DE"
+                            ? "Dr. Konstantin Filbinger im Gespräch"
+                            : "Dr Konstantin Filbinger in conversation"
+                        }
+                        width={1122}
+                        height={1402}
+                        decoding="async"
+                        fetchPriority="high"
+                        className="w-full h-full object-cover object-[50%_18%] block"
                         referrerPolicy="no-referrer"
                       />
-                    </div>
-                    <div className="pt-4 space-y-1">
-                      <div className="font-mono text-[9px] text-[#C0823E] uppercase tracking-widest font-bold">
-                        {lang === "DE" ? "GRÜNDER · RECHTSANWALT" : "FOUNDER · LAWYER"}
+                    </picture>
+                  </div>
+
+                  <figcaption className="mt-4 lg:mt-auto lg:pt-4">
+                    <div className="border-t border-charcoal/10 pt-4 lg:min-h-[82px] space-y-1.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                        <span className="font-serif text-[17px] font-normal text-charcoal leading-snug">
+                          {lang === "DE" ? "Dr. Konstantin Filbinger" : "Dr Konstantin Filbinger"}
+                        </span>
+                        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#8F5E27]">
+                          {lang === "DE" ? "GRÜNDER · RECHTSANWALT" : "FOUNDER · LAWYER"}
+                        </span>
                       </div>
-                      <div className="font-serif text-lg font-medium tracking-wide text-charcoal">
-                        {lang === "DE" ? "Dr. Konstantin Filbinger" : "Dr Konstantin Filbinger"}
-                      </div>
-                      <p className="font-sans text-xs text-charcoal/70 pt-0.5 leading-normal">
+                      <p className="font-sans text-[12px] text-[#525259] leading-[1.55]">
                         {lang === "DE"
                           ? "Direkte Beratung, wirtschaftliches Urteilsvermögen und persönliche Verantwortung."
                           : "Direct advice, commercial judgment and personal responsibility."}
                       </p>
                     </div>
-                  </div>
-                </div>
+                  </figcaption>
+                </figure>
 
               </div>
             </section>
 
         {/* =========================================================================
-            SECTION 2 — SELECTED TRANSACTION / SOCIAL PROOF
+            SECTION A — SELECTED TRANSACTION / SOCIAL PROOF
             ========================================================================= */}
-        <section id="transaktion" aria-labelledby="selected-transaction-heading" className="py-16 md:py-24 border-b border-charcoal/10 relative">
+        <section id="transaktion" aria-labelledby="selected-transaction-heading" className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-white border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FFFFFF] [clip-path:inset(0_-100vmax)]" />
           <div id="selected-deal" className="scroll-mt-24" />
           <div id="ma" className="scroll-mt-24" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            
-            {/* Left / Secondary Column (lg:col-span-5): Deal Label, Headline, Description & Facts */}
-            <div className="lg:col-span-5 space-y-6">
-              {/* Deal Label / Context */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-charcoal/40">
-                  <a href="#home" className="hover:text-charcoal transition-colors">Home</a>
-                  <span>/</span>
-                  <span className="text-[#C0823E] font-semibold">{lang === "DE" ? "Transaktion" : "Transaction"}</span>
-                </div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-                  01 / {lang === "DE" ? "AUSGEWÄHLTE TRANSAKTION" : "SELECTED TRANSACTION"}
-                </span>
-              </div>
+          {/* Editorial Case-Story Header */}
+          <div className="max-w-4xl space-y-4 pb-10 md:pb-12">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {lang === "DE" ? "Ausgewählte Transaktion" : "Selected Transaction"}
+            </p>
+            <h2 id="selected-transaction-heading" className="font-serif text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.06]">
+              klima&so <span className="text-[#8F5E27] font-sans font-light mx-1.5" aria-hidden="true">→</span> PYURE
+            </h2>
+            <p className="font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.68] max-w-[60ch]">
+              {staticContentData[lang].transactionDesc}
+            </p>
+          </div>
 
-              {/* Transaction as Headline & Concise Description */}
-              <div className="space-y-4">
-                <h2 id="selected-transaction-heading" className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]">
-                  klima&so <span className="text-[#C0823E] font-sans font-light mx-1 md:mx-2" aria-hidden="true">→</span> PYURE
-                </h2>
-                <p className="font-sans text-charcoal/85 text-base sm:text-lg leading-relaxed pt-1">
-                  {staticContentData[lang].transactionDesc}
-                </p>
-              </div>
+          {/* Lead Editorial Pull Quote — Emotional Entry Point */}
+          <figure className="border-t border-charcoal/12 py-10 md:py-12">
+            <blockquote className="max-w-[30ch] font-serif italic text-[1.625rem] sm:text-[2.125rem] lg:text-[2.5rem] font-normal text-charcoal leading-[1.24] tracking-[-0.015em] text-balance">
+              <p>
+                {lang === "DE"
+                  ? "„Ich hatte während des ganzen Prozesses nie das Gefühl, allein im Cockpit zu sitzen.“"
+                  : "“Throughout the entire process, I never felt like I was sitting alone in the cockpit.”"}
+              </p>
+            </blockquote>
+            <figcaption className="mt-5 font-sans text-[11.5px] uppercase tracking-[0.14em] text-[#525259] font-medium">
+              — {staticContentData[lang].testimonialAttribution}
+            </figcaption>
+          </figure>
 
-              {/* Editorial Deal Credential Facts */}
-              <div className="border border-charcoal/15 bg-white p-5 sm:p-6 space-y-3 shadow-2xs">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#C0823E] font-bold block">
-                  [ {lang === "DE" ? "TRANSAKTIONSDETAILS" : "TRANSACTION DETAILS"} ]
-                </span>
+          {/* Hairline-divided Details Ledger & Complete Original Client Testimonial */}
+          <div className="border-t border-charcoal/10 pt-10 md:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
-                <div className="space-y-2 pt-1 text-xs font-mono text-charcoal/75">
-                  {staticContentData[lang].transactionFacts.map((fact, fIdx) => (
-                    <div key={fIdx} className={`flex justify-between py-1.5 ${fIdx < staticContentData[lang].transactionFacts.length - 1 ? 'border-b border-charcoal/10' : ''}`}>
-                      <span className="text-charcoal/40 uppercase tracking-widest">{fact.label}</span>
-                      <span className={`font-semibold ${fact.label.toLowerCase().includes('rolle') || fact.label.toLowerCase().includes('role') ? 'text-[#C0823E]' : 'text-charcoal'}`}>{fact.value}</span>
+            {/* Left Column: Unboxed Transaction Ledger */}
+            <aside className="lg:col-span-4">
+              <dl className="divide-y divide-charcoal/10 border-b border-charcoal/10">
+                {staticContentData[lang].transactionFacts.map((fact, fIdx) => {
+                  const isRole = fact.label.toLowerCase().includes("rolle") || fact.label.toLowerCase().includes("role");
+                  return (
+                    <div key={fIdx} className="py-3.5 flex items-baseline justify-between gap-4">
+                      <dt className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#63636B] shrink-0">
+                        {fact.label}
+                      </dt>
+                      <dd className={`font-sans text-[14px] text-right leading-snug ${isRole ? "font-medium text-[#8F5E27]" : "font-medium text-charcoal"}`}>
+                        {fact.value}
+                      </dd>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+                  );
+                })}
+              </dl>
+            </aside>
 
-            {/* Right / Main Column (lg:col-span-7): Full Authentic Editorial Testimonial */}
-            <div className="lg:col-span-7 space-y-6 lg:pt-2">
-              <div className="border-l-2 border-[#C0823E] pl-6 sm:pl-8 lg:pl-10 space-y-6">
-                <blockquote className="space-y-5 sm:space-y-6 font-serif text-lg sm:text-xl lg:text-[21px] text-charcoal/90 leading-[1.65] font-normal tracking-tight max-w-2xl">
-                  {staticContentData[lang].testimonialQuotes.map((quote, qIdx) => (
-                    <p key={qIdx}>{quote}</p>
-                  ))}
-                </blockquote>
-
-                {/* Attribution Area with Structural Placeholder */}
-                <div className="pt-4 border-t border-charcoal/10 space-y-1">
-                  <cite className="not-italic font-mono text-xs uppercase tracking-widest text-charcoal/70 font-semibold block">
-                    {staticContentData[lang].testimonialAttribution}
+            {/* Right Column: Full Verbatim Client Account (Original Sequence & Wording Intact) */}
+            <div className="lg:col-span-8 lg:pl-6 xl:pl-10">
+              <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#63636B] font-medium mb-5">
+                {lang === "DE" ? "Vollständige Rückmeldung" : "Full client account"}
+              </p>
+              <blockquote className="max-w-[60ch] space-y-5 font-sans text-[15.5px] sm:text-[16px] text-[#3A3A40] leading-[1.74]">
+                {staticContentData[lang].testimonialQuotes.map((quote, qIdx) => (
+                  <p key={qIdx}>{quote}</p>
+                ))}
+                <footer className="pt-2">
+                  <cite className="not-italic font-sans text-[11.5px] uppercase tracking-[0.14em] text-[#525259] font-medium block">
+                    — {staticContentData[lang].testimonialAttribution}
                   </cite>
-                </div>
-              </div>
+                </footer>
+              </blockquote>
             </div>
 
           </div>
         </section>
 
         {/* =========================================================================
-            SECTION 2B — SELECTED EXPERIENCE / AUSGEWÄHLTE ERFAHRUNG
+            SECTION B — SELECTED PROFESSIONAL EXPERIENCE
             ========================================================================= */}
-        <section id="selected-experience" aria-labelledby="selected-experience-heading" className="py-16 md:py-24 border-b border-charcoal/10 bg-[#FAF8F4] relative">
+        <section id="selected-experience" aria-labelledby="selected-experience-heading" className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-paper-light border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FAF8F4] [clip-path:inset(0_-100vmax)]" />
           <div id="erfahrung" className="scroll-mt-24" />
           <div id="experience" className="scroll-mt-24" />
 
-          {/* Section Header */}
+          {/* Institutional Header */}
           <div className="space-y-4 mb-12 md:mb-16 max-w-4xl">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-charcoal/40">
-              <a href="#home" className="hover:text-charcoal transition-colors">Home</a>
-              <span>/</span>
-              <span className="text-[#C0823E] font-semibold">
-                {lang === "DE" ? "Ausgewählte Erfahrung" : "Selected Experience"}
-              </span>
-            </div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-              {lang === "DE" ? "02 / AUSGEWÄHLTE ERFAHRUNG" : "02 / SELECTED EXPERIENCE"}
-            </span>
-            <h2 id="selected-experience-heading" className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {lang === "DE" ? "Ausgewählte Erfahrung" : "Selected Experience"}
+            </p>
+            <h2 id="selected-experience-heading" className="font-serif text-[2rem] sm:text-[2.625rem] md:text-[3rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.1] text-balance">
               {lang === "DE" ? (
                 <>
                   Varda ist eine junge Kanzlei.
@@ -2024,34 +1184,32 @@ export default function App() {
                 </>
               )}
             </h2>
-            <p className="font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-3xl pt-1">
+            <p className="font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.68] max-w-[64ch]">
               {lang === "DE"
                 ? "Vor der Gründung von Varda hat Konstantin als Teil internationaler Kanzleiteams an komplexen M&A-Transaktionen und strategischen Technologieprojekten beraten. Die nachstehenden Mandate zeigen eine Auswahl dieser früheren Erfahrung."
                 : "Before founding Varda, Konstantin advised on complex M&A transactions and strategic technology projects as part of international law firm teams. The matters below are a selection of that prior experience."}
             </p>
           </div>
 
-          {/* 2 x 2 Editorial Grid on Desktop, Stacked Vertically on Mobile */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-10 md:gap-y-12 items-stretch">
-            
-            {/* 4 Selected Experience Cases */}
+          {/* Open 2×2 Institutional Ledger */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10 md:gap-y-12 items-stretch">
             {staticContentData[lang].experienceCases.map((c, cIdx) => (
-              <div key={cIdx} className="border-t border-charcoal/25 pt-6 sm:pt-7 flex flex-col justify-between">
+              <article key={cIdx} className="border-t border-charcoal/18 pt-6 flex flex-col justify-between gap-5">
                 <div className="space-y-3.5">
-                  <div className="flex flex-wrap items-baseline justify-between border-b border-charcoal/10 pb-3 gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#C0823E] tracking-widest uppercase">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-sans text-[11px] font-medium text-[#8F5E27] tracking-[0.14em] uppercase">
                       {c.num}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-charcoal/60 font-medium">
+                    <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#63636B]">
                       {c.category}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal leading-snug pt-0.5">
+                  <h3 className="font-serif text-[1.65rem] sm:text-[1.875rem] lg:text-[2rem] font-normal tracking-[-0.015em] text-charcoal leading-[1.18]">
                     {c.parties.includes("→") ? (
                       <>
                         {c.parties.split("→")[0].trim()}{" "}
-                        <span className="text-[#C0823E] font-sans font-light mx-1" aria-hidden="true">→</span>{" "}
+                        <span className="text-[#8F5E27] font-sans font-light mx-1" aria-hidden="true">→</span>{" "}
                         {c.parties.split("→")[1].trim()}
                       </>
                     ) : (
@@ -2059,70 +1217,62 @@ export default function App() {
                     )}
                   </h3>
 
-                  <p className="font-sans text-base text-charcoal/85 leading-relaxed">
+                  <p className="font-sans text-[15px] text-[#3A3A40] leading-[1.66] max-w-[50ch]">
                     {c.summary}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-6 border-t border-charcoal/10">
-                  <p className="font-mono text-xs text-charcoal/65 tracking-wide leading-relaxed">
-                    {c.attribution}
-                  </p>
-                </div>
-              </div>
+                <p className="font-sans text-[12px] text-[#525259] tracking-[0.01em] leading-relaxed">
+                  {c.attribution}
+                </p>
+              </article>
             ))}
-
           </div>
 
-          {/* Subtle Selection Clarification & Link to Konstantin Section */}
-          <div className="mt-12 pt-6 border-t border-charcoal/15 space-y-3">
-            <p className="font-sans text-xs sm:text-sm text-charcoal/60 leading-relaxed">
+          {/* Selection Clarification & Quiet Link */}
+          <div className="mt-12 md:mt-14 pt-6 border-t border-charcoal/12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <p className="font-sans text-[13px] text-[#525259] leading-relaxed">
               {lang === "DE"
                 ? "Ausgewählte frühere Mandatserfahrung von Dr. Konstantin Filbinger vor Gründung von Varda Legal."
                 : "Selected prior experience of Dr Konstantin Filbinger before founding Varda Legal."}
             </p>
-            <div>
-              <a
-                href="#konstantin"
-                className="font-mono text-xs uppercase tracking-[0.15em] font-bold text-charcoal hover:text-[#C0823E] border-b border-charcoal/40 hover:border-[#C0823E] pb-1 transition-colors inline-flex items-center"
-              >
-                <span>{lang === "DE" ? "MEHR ÜBER KONSTANTIN →" : "MORE ABOUT KONSTANTIN →"}</span>
-              </a>
-            </div>
+            <a
+              href="#konstantin"
+              className="group inline-flex items-center gap-2 self-start sm:self-auto shrink-0 font-sans text-[12px] uppercase tracking-[0.14em] font-medium text-charcoal hover:text-[#8F5E27] border-b border-charcoal/30 hover:border-[#8F5E27] pb-1 transition-colors whitespace-nowrap"
+            >
+              <span>{lang === "DE" ? "Mehr über Konstantin" : "More about Konstantin"}</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
           </div>
         </section>
 
         {/* =========================================================================
-            SECTION 3 — THREE MANDATE WORLDS
+            SECTION C — PRACTICE AREAS / MANDATSWELTEN
             ========================================================================= */}
-        <section id="mandate" aria-labelledby="mandate-heading" className="py-16 md:py-24 border-b border-charcoal/10 bg-[#FAF8F4] relative">
+        <section id="mandate" aria-labelledby="mandate-heading" className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-white border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FFFFFF] [clip-path:inset(0_-100vmax)]" />
           <div id="startups-scaleups" className="scroll-mt-24" />
           <div id="beratungsbereiche" className="scroll-mt-24" />
           <div id="fokus" className="scroll-mt-24" />
 
           {/* Section Header */}
-          <div className="space-y-3 mb-12 md:mb-16 max-w-4xl">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-charcoal/40">
-              <a href="#home" className="hover:text-charcoal transition-colors">Home</a>
-              <span>/</span>
-              <span className="text-[#C0823E] font-semibold">{lang === "DE" ? "Mandate" : "Mandates"}</span>
-            </div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-              03 / {lang === "DE" ? "MANDATSWELTEN" : "MANDATE WORLDS"}
-            </span>
-            <h2 id="mandate-heading" className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-charcoal leading-[1.12]">
+          <div className="space-y-4 mb-12 md:mb-16 max-w-3xl">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {lang === "DE" ? "Mandatswelten" : "Mandate Worlds"}
+            </p>
+            <h2 id="mandate-heading" className="font-serif text-[2.125rem] sm:text-[2.75rem] md:text-[3.25rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.1]">
               {lang === "DE" ? "Wobei Varda unterstützt." : "Where Varda supports."}
             </h2>
           </div>
 
-          {/* 4 Mandate Worlds 2x2 Editorial Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-12 md:gap-y-14 items-stretch">
+          {/* Open 2×2 Practice Areas Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-12 md:gap-y-14 items-stretch">
             {staticContentData[lang].mandatesList.map((mandate, mIdx) => {
               const isCore = Boolean(mandate.badge);
               return (
-                <div 
-                  key={mIdx} 
-                  className={`${isCore ? "border-t-2 border-[#C0823E] relative" : "border-t border-charcoal/25"} pt-6 sm:pt-8 flex flex-col justify-between group transition-colors`}
+                <article
+                  key={mIdx}
+                  className={`${isCore ? "border-t-2 border-[#8F5E27]" : "border-t border-charcoal/18"} pt-6 md:pt-7 flex flex-col justify-between gap-7`}
                 >
                   {isCore && (
                     <>
@@ -2132,28 +1282,29 @@ export default function App() {
                     </>
                   )}
 
-                  <div className="space-y-4">
-                    <div className={`flex items-baseline justify-between ${isCore ? "border-b border-[#C0823E]/20" : "border-b border-charcoal/10"} pb-3`}>
-                      <span className="font-mono text-xs font-bold text-[#C0823E] tracking-widest">
+                  <div className="space-y-3.5">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="font-sans text-[11px] font-medium text-[#8F5E27] tracking-[0.14em] uppercase">
                         {mandate.num}
                       </span>
-                      <span className={`font-mono text-[10px] uppercase tracking-widest ${isCore ? "text-[#C0823E] font-semibold" : "text-charcoal/40 font-medium"}`}>
-                        {mandate.badge || mandate.title}
-                      </span>
+                      {isCore && (
+                        <span className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#8F5E27] font-medium">
+                          {mandate.badge}
+                        </span>
+                      )}
                     </div>
 
-                    <h3 className={`font-serif text-2xl sm:text-3xl ${isCore ? "lg:text-[32px]" : ""} font-medium text-charcoal leading-snug`}>
+                    <h3 className="font-serif text-[1.75rem] sm:text-[2rem] font-normal tracking-[-0.015em] text-charcoal leading-[1.18]">
                       {mandate.title}
                     </h3>
 
-                    <p className={`font-sans text-base ${isCore ? "text-charcoal/90" : "text-charcoal/85"} leading-relaxed`}>
+                    <p className="font-sans text-[15px] sm:text-[16px] text-[#3A3A40] leading-[1.68] max-w-[50ch]">
                       {mandate.body}
                     </p>
                   </div>
 
-                  {/* Service Line & Optional Internal Link */}
-                  <div className={`pt-6 mt-8 space-y-4 ${isCore ? "border-t border-[#C0823E]/30" : "border-t border-charcoal/15"}`}>
-                    <p className={`font-mono text-xs ${isCore ? "text-charcoal/85 font-medium" : "text-charcoal/70"} tracking-wide leading-relaxed`}>
+                  <div className="space-y-4">
+                    <p className={`font-sans text-[13px] leading-[1.6] ${isCore ? "text-charcoal font-medium" : "text-[#525259]"}`}>
                       {mandate.services}
                     </p>
                     {mandate.linkHref && mandate.linkLabel && (
@@ -2161,309 +1312,316 @@ export default function App() {
                         <a
                           href={mandate.linkHref}
                           onClick={navigateToContractReview}
-                          className="font-mono text-xs uppercase tracking-[0.15em] font-bold text-charcoal hover:text-[#C0823E] border-b border-charcoal/40 hover:border-[#C0823E] pb-1 transition-colors inline-flex items-center"
+                          className="group inline-flex items-center gap-2 font-sans text-[12px] uppercase tracking-[0.14em] font-medium text-charcoal hover:text-[#8F5E27] border-b border-charcoal/30 hover:border-[#8F5E27] pb-1 transition-colors"
                         >
                           <span>{mandate.linkLabel}</span>
                         </a>
                       </div>
                     )}
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         </section>
 
         {/* =========================================================================
-            SECTION 4: CONSOLIDATED METHODOLOGY / SO ARBEITET VARDA
+            SECTION D — HOW VARDA WORKS / SO ARBEITET VARDA (~75% Photo Weight)
             ========================================================================= */}
-        <section id="so-arbeitet-varda" aria-labelledby="methodology-heading" className="py-16 md:py-20 border-b border-charcoal/10 bg-white relative">
+        <section id="so-arbeitet-varda" aria-labelledby="methodology-heading" className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-paper-light border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FAF8F4] [clip-path:inset(0_-100vmax)]" />
           <div id="methode" className="scroll-mt-24" />
           <div id="how-varda-works" className="scroll-mt-24" />
           <div id="arbeitsweise" className="scroll-mt-24" />
           <div id="beispiel-output" className="scroll-mt-24" />
           <div id="what-you-get" className="scroll-mt-24" />
 
-          {/* Section Header */}
-          <div className="space-y-4 mb-12 md:mb-14 max-w-4xl">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-charcoal/40">
-              <a href="#home" className="hover:text-charcoal transition-colors">Home</a>
-              <span>/</span>
-              <span className="text-[#C0823E] font-semibold">{lang === "DE" ? "Arbeitsweise" : "How Varda Works"}</span>
-            </div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-              04 / {lang === "DE" ? "SO ARBEITET VARDA" : "HOW VARDA WORKS"}
-            </span>
-            <h2 id="methodology-heading" className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]">
+          {/* Section Header spanning comfortably above the rebalanced spread */}
+          <div className="space-y-4 mb-10 md:mb-14 max-w-3xl">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {lang === "DE" ? "So arbeitet Varda" : "How Varda Works"}
+            </p>
+            <h2 id="methodology-heading" className="font-serif text-[2.125rem] sm:text-[2.75rem] lg:text-[3rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.1]">
               {lang === "DE" ? "So arbeitet Varda." : "How Varda works."}
             </h2>
-            <p className="font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-3xl pt-1">
+            <p className="font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.68] max-w-[58ch]">
               {lang === "DE"
                 ? "Klare Rechtsberatung beginnt mit dem Verständnis der unternehmerischen Entscheidung. Erst dann geht es um die Rechtslage."
                 : "Clear legal advice begins with understanding the commercial decision. Only then does it turn to the legal framework."}
             </p>
           </div>
 
-          {/* Four Steps Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-stretch">
-            {staticContentData[lang].methodSteps.map((step, idx) => (
-              <div 
-                key={idx} 
-                className="border-t border-charcoal/25 pt-6 flex flex-col justify-start space-y-3.5 group hover:border-[#C0823E] transition-colors duration-300"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#C0823E] tracking-widest uppercase">
-                    {step.num}
-                  </span>
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug">
-                  {step.title}
-                </h3>
-                <p className="font-sans text-sm sm:text-[15px] text-charcoal/80 leading-relaxed pt-1">
-                  {step.body}
+          {/* Balanced Spread: Supporting Photo Left (~75% of hero scale), Full-Width 2×2 Methodology Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,356px)_minmax(0,1fr)] gap-10 lg:gap-14 xl:gap-16 items-start">
+
+            <div className="w-full max-w-[340px] sm:max-w-[360px] lg:max-w-none mx-auto lg:mx-0">
+              <div className="w-full aspect-[4/5] bg-[#EAE6DE] overflow-hidden">
+                <picture className="block w-full h-full">
+                  <source
+                    type="image/webp"
+                    srcSet={`${vardaWorkingMethod640} 640w, ${vardaWorkingMethod1122} 1122w`}
+                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 360px, (max-width: 1279px) 320px, 356px"
+                  />
+                  <img
+                    src={vardaWorkingMethodImage}
+                    alt={
+                      lang === "DE"
+                        ? "Dr. Konstantin Filbinger am Schreibtisch"
+                        : "Dr Konstantin Filbinger at a desk"
+                    }
+                    width={1122}
+                    height={1402}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[50%_18%] block"
+                    referrerPolicy="no-referrer"
+                  />
+                </picture>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between">
+              {/* Numbered 2×2 Editorial Steps */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 lg:gap-x-12 xl:gap-x-14 gap-y-8 md:gap-y-10">
+                {staticContentData[lang].methodSteps.map((step, idx) => (
+                  <div
+                    key={idx}
+                    className="border-t border-charcoal/18 pt-5 space-y-2.5"
+                  >
+                    <span className="font-sans text-[11px] font-medium text-[#8F5E27] tracking-[0.14em] uppercase block">
+                      {step.num}
+                    </span>
+                    <h3 className="font-serif text-[1.375rem] sm:text-[1.5rem] font-normal text-charcoal leading-[1.24]">
+                      {step.title}
+                    </h3>
+                    <p className="font-sans text-[15px] text-[#3A3A40] leading-[1.64] max-w-[42ch]">
+                      {step.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Fee Statement */}
+              <div className="mt-10 md:mt-12 pt-6 border-t border-charcoal/15 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#8F5E27] font-medium shrink-0">
+                  {staticContentData[lang].feeNoteLabel}
+                </span>
+                <p className="font-serif text-[1.25rem] sm:text-[1.375rem] text-charcoal font-normal leading-snug">
+                  {staticContentData[lang].feeNoteStatement}
                 </p>
               </div>
-            ))}
-          </div>
+            </div>
 
-          {/* Editorial Footnote / Fee Statement */}
-          <div className="mt-12 md:mt-14 pt-6 border-t border-charcoal/15 flex flex-col sm:flex-row sm:items-baseline gap-2.5 sm:gap-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold shrink-0">
-              {staticContentData[lang].feeNoteLabel}
-            </span>
-            <p className="font-serif text-lg sm:text-xl text-charcoal font-medium leading-normal">
-              {staticContentData[lang].feeNoteStatement}
-            </p>
           </div>
         </section>
 
         {/* =========================================================================
-            SECTION 5: MANIFESTO / RECHT IST KEINE RAKETENWISSENSCHAFT
+            SECTION E — HALTUNG / MANIFESTO (QUIET TYPOGRAPHIC PAUSE)
             ========================================================================= */}
-        <section id="manifest" aria-labelledby="manifesto-heading" className="py-16 md:py-24 border-b border-charcoal/10 bg-white relative">
+        <section id="manifest" aria-labelledby="manifesto-heading" className="scroll-mt-24 py-20 md:py-24 lg:py-28 relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-white border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FFFFFF] [clip-path:inset(0_-100vmax)]" />
           <div id="philosophie" className="scroll-mt-24" />
           <div id="haltung" className="scroll-mt-24" />
           <div id="point-of-view" className="scroll-mt-24" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            
-            {/* Left Column: Headline & Breadcrumb / Categorization (lg:col-span-5) */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-charcoal/40">
-                <a href="#home" className="hover:text-charcoal transition-colors">Home</a>
-                <span>/</span>
-                <span className="text-[#C0823E] font-semibold">
-                  {lang === "DE" ? "Manifest" : "Manifesto"}
-                </span>
-              </div>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-                {staticContentData[lang].manifestSecNum}
-              </span>
-              <h2 id="manifesto-heading" className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.14]">
-                {lang === "DE"
-                  ? "Recht ist keine Raketenwissenschaft. Tun wir nicht so, als wäre es eine."
-                  : "Law is not rocket science. Let's not pretend it is."}
-              </h2>
-            </div>
+          <div className="max-w-3xl mx-auto">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27] mb-6">
+              {staticContentData[lang].manifestSecNum.replace(/^\d+\s*\/\s*/, "")}
+            </p>
 
-            {/* Right Column: Editorial Manifesto Text (lg:col-span-7) */}
-            <div className="lg:col-span-7 space-y-6 text-charcoal/85 font-sans text-base sm:text-lg leading-relaxed lg:pt-8">
+            <h2 id="manifesto-heading" className="font-normal">
+              <span className="block font-serif text-[2.25rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[3.875rem] font-normal tracking-[-0.022em] text-charcoal leading-[1.08] text-balance">
+                {lang === "DE"
+                  ? "Recht ist keine Raketenwissenschaft."
+                  : "Law is not rocket science."}
+              </span>
+              <span className="block mt-3 sm:mt-4 font-serif text-[1.625rem] sm:text-[2rem] md:text-[2.375rem] lg:text-[2.625rem] font-normal tracking-[-0.015em] text-charcoal/78 leading-[1.18] text-balance">
+                {lang === "DE"
+                  ? "Tun wir nicht so, als wäre es eine."
+                  : "Let's not pretend it is."}
+              </span>
+            </h2>
+
+            <div className="w-10 h-px bg-[#8F5E27]/50 my-9 md:my-11" aria-hidden="true" />
+
+            <div className="max-w-[56ch] space-y-5 font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.74] text-left">
               <p>{staticContentData[lang].manifestParagraphs[0]}</p>
               <p>{staticContentData[lang].manifestParagraphs[1]}</p>
-              <p className="pt-4 border-t border-charcoal/10 text-charcoal font-medium">
+              <p className="pt-3 font-serif text-[1.25rem] sm:text-[1.4rem] text-charcoal leading-[1.48] font-normal">
                 {staticContentData[lang].manifestParagraphs[2]}
               </p>
             </div>
-
           </div>
         </section>
 
         {/* =========================================================================
-            SECTION 6: ABOUT DR. KONSTANTIN FILBINGER
+            SECTION F — ABOUT DR. KONSTANTIN FILBINGER (~95% Photo Weight)
             ========================================================================= */}
-        <section id="konstantin" aria-labelledby="konstantin-heading" className="py-16 md:py-24 border-b border-charcoal/10 bg-white relative">
+        <section id="konstantin" aria-labelledby="konstantin-heading" className="scroll-mt-24 py-[4.5rem] md:py-24 lg:py-28 relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-paper-light border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FAF8F4] [clip-path:inset(0_-100vmax)]" />
           <div id="wir" className="scroll-mt-24" />
           <div id="uber-varda" className="scroll-mt-24" />
           <div id="about" className="scroll-mt-24" />
 
-          {/* Asymmetrical Editorial Grid: Left Portrait (lg:col-span-5), Right Content (lg:col-span-7) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            
-            {/* Left Column: Natural, approachable portrait (lg:col-span-5) */}
-            <div className="lg:col-span-5 space-y-3">
-              <div className="bg-[#FAF8F4] border border-charcoal/15 p-2 sm:p-3 overflow-hidden">
-                <div className="relative w-full aspect-[3/4] bg-stone-100 overflow-hidden">
+          {/* Asymmetric Spread: Biography & Credentials Left, Principal Sticky Portrait Right (~95% of hero scale) */}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,450px)] gap-12 lg:gap-14 xl:gap-16 items-start">
+
+            {/* Right on desktop (top on mobile): Unframed Founder Portrait */}
+            <figure className="order-1 lg:order-2 lg:sticky lg:top-28 w-full max-w-[440px] lg:max-w-none mx-auto lg:mx-0">
+              <div className="w-full aspect-[4/5] bg-[#EAE6DE] overflow-hidden">
+                <picture className="block w-full h-full">
+                  <source
+                    type="image/webp"
+                    srcSet={`${vardaFounderPortrait640} 640w, ${vardaFounderPortrait1122} 1122w`}
+                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 440px, (max-width: 1279px) 420px, 450px"
+                  />
                   <img
-                    src={konstiClarity}
+                    src={vardaFounderPortraitImage}
                     alt="Dr. Konstantin Filbinger"
-                    className="w-full h-full object-cover hover:scale-[1.01] transition-transform duration-700 pointer-events-none"
+                    width={1122}
+                    height={1402}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[50%_15%] block"
                     referrerPolicy="no-referrer"
                   />
-                </div>
+                </picture>
               </div>
-              <div className="font-mono text-[10px] uppercase tracking-widest text-charcoal/50 flex items-center justify-between pt-1 px-1">
-                <span>Dr. Konstantin Filbinger</span>
-                <span>Munich, Germany</span>
-              </div>
-            </div>
+              <figcaption className="mt-3.5 pt-3 border-t border-charcoal/12 font-sans text-[11px] uppercase tracking-[0.14em] text-[#525259]">
+                Munich, Germany
+              </figcaption>
+            </figure>
 
-            {/* Right Column: Editorial Biography & Credentials (lg:col-span-7) */}
-            <div className="lg:col-span-7 space-y-6">
-              
-              {/* Header Elements */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-charcoal/40">
-                  <a href="#home" className="hover:text-charcoal transition-colors">Home</a>
-                  <span>/</span>
-                  <span className="text-[#C0823E] font-semibold">
-                    {lang === "DE" ? "Über Konstantin" : "About Konstantin"}
-                  </span>
-                </div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-                  {staticContentData[lang].konstantinSecNum}
-                </span>
-                <h2 id="konstantin-heading" className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]">
+            {/* Left on desktop: Editorial Biography & Selected Track Record */}
+            <div className="order-2 lg:order-1 lg:pr-2 xl:pr-6">
+              <div className="space-y-4">
+                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+                  {staticContentData[lang].konstantinSecNum.replace(/^\d+\s*\/\s*/, "")}
+                </p>
+                <h2 id="konstantin-heading" className="font-serif text-[2.25rem] sm:text-[2.875rem] lg:text-[3.25rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.08]">
                   Dr. Konstantin Filbinger
                 </h2>
               </div>
 
-              {/* Exact Body Copy from single source of truth */}
-              <div className="space-y-4 font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed pt-1">
+              <div className="mt-7 space-y-5 font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.72] max-w-[60ch]">
                 {staticContentData[lang].konstantinBio.map((paragraph, pIdx) => (
                   <p key={pIdx}>{paragraph}</p>
                 ))}
               </div>
 
-              {/* Fine Divider */}
-              <div className="w-full h-[1px] bg-charcoal/10 my-4" />
-
-              {/* Selected Experience Module (Before Teaching) */}
-              <div className="space-y-6 pt-2">
-                <div className="space-y-2">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#C0823E] font-bold block">
-                    {lang === "DE" ? "AUSGEWÄHLTE ERFAHRUNG" : "SELECTED EXPERIENCE"}
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-charcoal leading-snug">
+              {/* Selected Experience Module */}
+              <div className="mt-12 pt-10 border-t border-charcoal/15 space-y-7">
+                <div className="space-y-2.5">
+                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#8F5E27]">
+                    {lang === "DE" ? "Ausgewählte Erfahrung" : "Selected Experience"}
+                  </p>
+                  <h3 className="font-serif text-[1.65rem] sm:text-[2rem] font-normal tracking-[-0.015em] text-charcoal leading-snug">
                     {lang === "DE"
                       ? "Komplexe Mandate. Vor und mit Varda."
                       : "Complex matters. Before and at Varda."}
                   </h3>
-                  <p className="font-sans text-sm sm:text-base text-charcoal/75 leading-relaxed">
+                  <p className="font-sans text-[15px] text-[#525259] leading-relaxed max-w-[56ch]">
                     {lang === "DE"
                       ? "Eine Auswahl von Transaktionen und strategischen Projekten aus der Zeit vor und nach der Gründung von Varda."
                       : "A selection of transactions and strategic projects advised on before and after founding Varda."}
                   </p>
                 </div>
 
-                {/* 2 x 2 Editorial Transaction Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 items-stretch pt-2">
-                  
-                  {/* MATTER A — CURRENT VARDA: klima&so -> PYURE */}
-                  <div className="border-t-2 border-[#C0823E] pt-4 flex flex-col justify-between space-y-3">
-                    <div className="space-y-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#C0823E] font-bold block">
-                        {lang === "DE" ? "AKTUELL / VARDA · SELL-SIDE M&A" : "CURRENT / VARDA · SELL-SIDE M&A"}
-                      </span>
-                      <h4 className="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug pt-0.5">
-                        klima&so <span className="text-[#C0823E] font-sans font-light mx-1" aria-hidden="true">→</span> PYURE
-                      </h4>
-                      <p className="font-sans text-sm font-medium text-charcoal/90 leading-snug">
-                        {lang === "DE" ? "Unternehmensverkauf" : "Company sale"}
-                      </p>
-                      <p className="font-sans text-xs sm:text-sm text-charcoal/70 leading-relaxed">
-                        {lang === "DE"
-                          ? "Federführende rechtliche Beratung der Gesellschafter."
-                          : "Lead legal counsel to the shareholders."}
-                      </p>
-                    </div>
+                {/* 2×2 Editorial Transaction Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 items-stretch">
+                  <div className="border-t-2 border-[#8F5E27] pt-4 space-y-1.5">
+                    <span className="font-sans text-[10.5px] uppercase tracking-[0.14em] text-[#8F5E27] font-medium block">
+                      {lang === "DE" ? "AKTUELL / VARDA · SELL-SIDE M&A" : "CURRENT / VARDA · SELL-SIDE M&A"}
+                    </span>
+                    <h4 className="font-serif text-[1.375rem] font-normal text-charcoal leading-snug pt-0.5">
+                      klima&so <span className="text-[#8F5E27] font-sans font-light mx-1" aria-hidden="true">→</span> PYURE
+                    </h4>
+                    <p className="font-sans text-[14px] font-medium text-charcoal/90 leading-snug">
+                      {lang === "DE" ? "Unternehmensverkauf" : "Company sale"}
+                    </p>
+                    <p className="font-sans text-[13.5px] text-[#525259] leading-relaxed">
+                      {lang === "DE"
+                        ? "Federführende rechtliche Beratung der Gesellschafter."
+                        : "Lead legal counsel to the shareholders."}
+                    </p>
                   </div>
 
-                  {/* MATTER B — PRIOR EXPERIENCE: Siemens Energy -> Triton */}
-                  <div className="border-t border-charcoal/25 pt-4 flex flex-col justify-between space-y-3">
-                    <div className="space-y-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-charcoal/55 font-semibold block">
-                        {lang === "DE" ? "FRÜHERE ERFAHRUNG · SELL-SIDE M&A" : "PRIOR EXPERIENCE · SELL-SIDE M&A"}
-                      </span>
-                      <h4 className="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug pt-0.5">
-                        Siemens Energy <span className="text-[#C0823E] font-sans font-light mx-1" aria-hidden="true">→</span> Triton
-                      </h4>
-                      <p className="font-sans text-sm font-medium text-charcoal/90 leading-snug">
-                        {lang === "DE"
-                          ? "Veräußerung des BIC- / Trench-Geschäfts"
-                          : "Sale of the BIC / Trench business"}
-                      </p>
-                      <p className="font-sans text-xs sm:text-sm text-charcoal/70 leading-relaxed">
-                        {lang === "DE"
-                          ? "Beratung als Mitglied des Corporate/M&A-Teams von Ashurst."
-                          : "Advised as part of the Ashurst Corporate/M&A team."}
-                      </p>
-                    </div>
+                  <div className="border-t border-charcoal/18 pt-4 space-y-1.5">
+                    <span className="font-sans text-[10.5px] uppercase tracking-[0.14em] text-[#63636B] font-medium block">
+                      {lang === "DE" ? "FRÜHERE ERFAHRUNG · SELL-SIDE M&A" : "PRIOR EXPERIENCE · SELL-SIDE M&A"}
+                    </span>
+                    <h4 className="font-serif text-[1.375rem] font-normal text-charcoal leading-snug pt-0.5">
+                      Siemens Energy <span className="text-[#8F5E27] font-sans font-light mx-1" aria-hidden="true">→</span> Triton
+                    </h4>
+                    <p className="font-sans text-[14px] font-medium text-charcoal/90 leading-snug">
+                      {lang === "DE"
+                        ? "Veräußerung des BIC- / Trench-Geschäfts"
+                        : "Sale of the BIC / Trench business"}
+                    </p>
+                    <p className="font-sans text-[13.5px] text-[#525259] leading-relaxed">
+                      {lang === "DE"
+                        ? "Beratung als Mitglied des Corporate/M&A-Teams von Ashurst."
+                        : "Advised as part of the Ashurst Corporate/M&A team."}
+                    </p>
                   </div>
 
-                  {/* MATTER C — PRIOR EXPERIENCE: Siemens Energy -> Mutares */}
-                  <div className="border-t border-charcoal/25 pt-4 flex flex-col justify-between space-y-3">
-                    <div className="space-y-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-charcoal/55 font-semibold block">
-                        {lang === "DE" ? "FRÜHERE ERFAHRUNG · SELL-SIDE M&A" : "PRIOR EXPERIENCE · SELL-SIDE M&A"}
-                      </span>
-                      <h4 className="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug pt-0.5">
-                        Siemens Energy <span className="text-[#C0823E] font-sans font-light mx-1" aria-hidden="true">→</span> Mutares
-                      </h4>
-                      <p className="font-sans text-sm font-medium text-charcoal/90 leading-snug">
-                        {lang === "DE"
-                          ? "Veräußerung des Geschäftsbereichs Heat Transfer Technology"
-                          : "Sale of the Heat Transfer Technology business"}
-                      </p>
-                      <p className="font-sans text-xs sm:text-sm text-charcoal/70 leading-relaxed">
-                        {lang === "DE"
-                          ? "Beratung als Mitglied des Corporate/M&A-Teams von Ashurst."
-                          : "Advised as part of the Ashurst Corporate/M&A team."}
-                      </p>
-                    </div>
+                  <div className="border-t border-charcoal/18 pt-4 space-y-1.5">
+                    <span className="font-sans text-[10.5px] uppercase tracking-[0.14em] text-[#63636B] font-medium block">
+                      {lang === "DE" ? "FRÜHERE ERFAHRUNG · SELL-SIDE M&A" : "PRIOR EXPERIENCE · SELL-SIDE M&A"}
+                    </span>
+                    <h4 className="font-serif text-[1.375rem] font-normal text-charcoal leading-snug pt-0.5">
+                      Siemens Energy <span className="text-[#8F5E27] font-sans font-light mx-1" aria-hidden="true">→</span> Mutares
+                    </h4>
+                    <p className="font-sans text-[14px] font-medium text-charcoal/90 leading-snug">
+                      {lang === "DE"
+                        ? "Veräußerung des Geschäftsbereichs Heat Transfer Technology"
+                        : "Sale of the Heat Transfer Technology business"}
+                    </p>
+                    <p className="font-sans text-[13.5px] text-[#525259] leading-relaxed">
+                      {lang === "DE"
+                        ? "Beratung als Mitglied des Corporate/M&A-Teams von Ashurst."
+                        : "Advised as part of the Ashurst Corporate/M&A team."}
+                    </p>
                   </div>
 
-                  {/* MATTER D — PRIOR EXPERIENCE: FNZ -> Fondsdepot Bank */}
-                  <div className="border-t border-charcoal/25 pt-4 flex flex-col justify-between space-y-3">
-                    <div className="space-y-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-charcoal/55 font-semibold block">
-                        {lang === "DE" ? "FRÜHERE ERFAHRUNG · BUY-SIDE M&A" : "PRIOR EXPERIENCE · BUY-SIDE M&A"}
-                      </span>
-                      <h4 className="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug pt-0.5">
-                        FNZ <span className="text-[#C0823E] font-sans font-light mx-1" aria-hidden="true">→</span> Fondsdepot Bank
-                      </h4>
-                      <p className="font-sans text-sm font-medium text-charcoal/90 leading-snug">
-                        {lang === "DE"
-                          ? "Erwerb der Fondsdepot Bank"
-                          : "Acquisition of Fondsdepot Bank"}
-                      </p>
-                      <p className="font-sans text-xs sm:text-sm text-charcoal/70 leading-relaxed">
-                        {lang === "DE"
-                          ? "Beratung als Mitglied des Corporate/M&A-Teams von Ashurst."
-                          : "Advised as part of the Ashurst Corporate/M&A team."}
-                      </p>
-                    </div>
+                  <div className="border-t border-charcoal/18 pt-4 space-y-1.5">
+                    <span className="font-sans text-[10.5px] uppercase tracking-[0.14em] text-[#63636B] font-medium block">
+                      {lang === "DE" ? "FRÜHERE ERFAHRUNG · BUY-SIDE M&A" : "PRIOR EXPERIENCE · BUY-SIDE M&A"}
+                    </span>
+                    <h4 className="font-serif text-[1.375rem] font-normal text-charcoal leading-snug pt-0.5">
+                      FNZ <span className="text-[#8F5E27] font-sans font-light mx-1" aria-hidden="true">→</span> Fondsdepot Bank
+                    </h4>
+                    <p className="font-sans text-[14px] font-medium text-charcoal/90 leading-snug">
+                      {lang === "DE"
+                        ? "Erwerb der Fondsdepot Bank"
+                        : "Acquisition of Fondsdepot Bank"}
+                    </p>
+                    <p className="font-sans text-[13.5px] text-[#525259] leading-relaxed">
+                      {lang === "DE"
+                        ? "Beratung als Mitglied des Corporate/M&A-Teams von Ashurst."
+                        : "Advised as part of the Ashurst Corporate/M&A team."}
+                    </p>
                   </div>
-
                 </div>
 
-                {/* Distinct Strategic-Project Feature: Catena-X Automotive Network */}
-                <div className="border-t border-charcoal/20 pt-5 mt-2 space-y-2">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-charcoal/55 font-semibold block">
+                {/* Strategic Project: Catena-X */}
+                <div className="border-t border-charcoal/18 pt-5 space-y-2">
+                  <span className="font-sans text-[10.5px] uppercase tracking-[0.14em] text-[#63636B] font-medium block">
                     {lang === "DE"
                       ? "FRÜHERE ERFAHRUNG · TECHNOLOGIE / GOVERNANCE"
                       : "PRIOR EXPERIENCE · TECHNOLOGY / GOVERNANCE"}
                   </span>
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                    <h4 className="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug">
+                    <h4 className="font-serif text-[1.375rem] font-normal text-charcoal leading-snug">
                       Catena-X Automotive Network
                     </h4>
-                    <span className="font-sans text-sm font-medium text-charcoal/85">
+                    <span className="font-sans text-[13.5px] font-medium text-charcoal/85">
                       {lang === "DE"
                         ? "Datenökosystem der Automobilindustrie"
                         : "Automotive data ecosystem"}
                     </span>
                   </div>
-                  <p className="font-sans text-xs sm:text-sm text-charcoal/70 leading-relaxed max-w-2xl">
+                  <p className="font-sans text-[13.5px] text-[#525259] leading-relaxed max-w-[60ch]">
                     {lang === "DE"
                       ? "Beratung zu Teilen des Governance Frameworks, Use-Case-Frameworks und der vertraglichen Architektur für den Datenaustausch als Mitglied des Ashurst-Teams."
                       : "Advised on elements of the governance framework, use-case frameworks and contractual architecture for data exchange as part of the Ashurst team."}
@@ -2471,40 +1629,37 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Fine Divider */}
-              <div className="w-full h-[1px] bg-charcoal/10 my-4" />
-
-              {/* Teaching Credential - Restrained Credibility Signal */}
-              <div className="border-l-2 border-[#C0823E] pl-4 py-2 bg-[#FAF8F4]/80 space-y-1">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#C0823E] font-bold block">
-                  [ {lang === "DE" ? "LEHRAUFTRAG" : "TEACHING"} ]
+              {/* Teaching Appointment — Quiet Editorial Line */}
+              <div className="mt-10 pt-7 border-t border-charcoal/15 space-y-2">
+                <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#8F5E27] font-medium block">
+                  {lang === "DE" ? "Lehrauftrag" : "Teaching"}
                 </span>
-                <p className="font-sans text-xs sm:text-sm text-charcoal/85 leading-relaxed font-medium">
+                <p className="font-sans text-[15px] text-[#3A3A40] leading-[1.66] max-w-[58ch]">
                   {lang === "DE"
                     ? "Ich unterrichte am Berlin College of Business and Technology International Corporate and Tax Law und Private Law."
                     : "I teach International Corporate and Tax Law and Private Law at the Berlin College of Business and Technology."}
                 </p>
               </div>
 
-              {/* Compact Core Credentials */}
-              <div className="space-y-2 pt-2">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-charcoal/40 font-bold block">
-                  [ {lang === "DE" ? "FOKUS & QUALIFIKATION" : "FOCUS & CREDENTIALS"} ]
+              {/* Core Credentials */}
+              <div className="mt-8 space-y-2">
+                <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#63636B] font-medium block">
+                  {lang === "DE" ? "Fokus & Qualifikation" : "Focus & Credentials"}
                 </span>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-charcoal/75 uppercase tracking-wider">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-sans text-[13px] text-[#525259]">
                   <span>Rechtsanwalt (Germany)</span>
-                  <span className="text-charcoal/30">•</span>
+                  <span className="text-charcoal/25" aria-hidden="true">·</span>
                   <span>Founder, Varda Legal</span>
-                  <span className="text-charcoal/30">•</span>
+                  <span className="text-charcoal/25" aria-hidden="true">·</span>
                   <span>Corporate & M&A</span>
-                  <span className="text-charcoal/30">•</span>
+                  <span className="text-charcoal/25" aria-hidden="true">·</span>
                   <span>Based in Munich</span>
                 </div>
               </div>
 
               {/* Calm Invitation / Direct Consultation */}
-              <div className="pt-6 border-t border-charcoal/15 space-y-4">
-                <p className="font-serif text-lg sm:text-xl text-charcoal">
+              <div className="mt-10 pt-8 border-t border-charcoal/15 space-y-5">
+                <p className="font-serif text-[1.35rem] sm:text-[1.5rem] font-normal text-charcoal leading-snug max-w-[40ch]">
                   {lang === "DE"
                     ? "Wenn Sie vor einer wichtigen unternehmerischen Entscheidung stehen, lassen Sie uns darüber sprechen."
                     : "If you are facing an important business decision, let's discuss it."}
@@ -2512,92 +1667,137 @@ export default function App() {
                 <div>
                   <button
                     onClick={() => handleNavigateToConsult(lang === "DE" ? "Erstgespräch vereinbaren" : "Book a conversation")}
-                    className="px-6 py-3.5 bg-[#1C1B19] text-[#FAF8F4] font-mono text-xs uppercase tracking-widest font-bold hover:bg-[#C0823E] transition-colors cursor-pointer inline-flex items-center gap-2"
+                    className="inline-flex items-center gap-2.5 px-7 py-3.5 min-h-[44px] bg-charcoal text-paper-light font-sans text-[13px] font-medium tracking-[0.04em] hover:bg-[#8F5E27] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
                   >
                     <span>{lang === "DE" ? "Erstgespräch vereinbaren" : "Book a conversation"}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
-
             </div>
+
           </div>
         </section>
 
-        {/* SECTION 7: CONTACT */}
-        <section id="letsgo" className="py-16 md:py-24">
+        {/* =========================================================================
+            SECTION G — CONTACT / UNIFIED EDITORIAL INVITATION (~70% Photo Weight)
+            ========================================================================= */}
+        <section id="letsgo" aria-labelledby="contact-heading" className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-white [box-shadow:0_0_0_100vmax_#FFFFFF] [clip-path:inset(0_-100vmax)]" />
           <div id="kontakt" className="scroll-mt-24" />
-          <div className="space-y-4 mb-12">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">{staticContentData[lang].contactSecNum}</span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal">{d.letsgo.subtitle}</h2>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-            
-            {/* Approachable Founder Contact Card */}
-            <div className="border border-charcoal/15 bg-white p-5 md:p-6 space-y-4 group flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="relative w-full aspect-square bg-[#FAF8F4] overflow-hidden border border-charcoal/10">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,295px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,330px)_minmax(0,1fr)] gap-10 lg:gap-14 xl:gap-20 items-start">
+
+            {/* Left: Modest Unframed Contact Portrait (gazing right toward contact action) */}
+            <div className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-none mx-auto lg:mx-0">
+              <div className="w-full aspect-[4/5] bg-[#EAE6DE] overflow-hidden">
+                <picture className="block w-full h-full">
+                  <source
+                    type="image/webp"
+                    srcSet={`${vardaContactCashmere640} 640w, ${vardaContactCashmere1122} 1122w`}
+                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 320px, (max-width: 1279px) 295px, 330px"
+                  />
                   <img
-                    src={konstiImage}
-                    alt="Dr. Konstantin Filbinger - Direct Contact"
-                    className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-500 pointer-events-none"
+                    src={vardaContactCashmereImage}
+                    alt={
+                      lang === "DE"
+                        ? "Dr. Konstantin Filbinger"
+                        : "Dr Konstantin Filbinger"
+                    }
+                    width={1122}
+                    height={1402}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[50%_18%] block"
                     referrerPolicy="no-referrer"
                   />
-                </div>
-                <div className="space-y-1.5 text-left">
-                  <div className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#C0823E] font-bold">
-                    {lang === "DE" ? "DIREKTER KONTAKT" : "DIRECT DIAL"}
-                  </div>
-                  <h4 className="font-serif text-lg font-bold text-charcoal">
-                    Dr. Konstantin Filbinger
-                  </h4>
-                  <p className="font-sans text-xs text-charcoal/70 leading-relaxed">
-                    {lang === "DE" 
-                      ? "Mandatsanfragen prüfe ich immer persönlich. Lassen Sie uns unkompliziert über Ihr Vorhaben sprechen."
-                      : "I review all inbound inquiries personally. Let's arrange a straightforward call to map out the next steps for your project."}
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            {/* Munich HQ Station */}
-            <div className="border border-charcoal/15 bg-white p-6 md:p-8 space-y-4 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="flex items-center space-x-2 text-brand-red text-xs font-mono">
-                  <MapPin className="h-4" />
-                  <span className="uppercase tracking-widest">{d.letsgo.addressTitle}</span>
-                </div>
-                
-                <h4 className="font-serif text-2xl font-bold text-charcoal leading-tight">
-                  Auenstraße 21<br />
-                  80469 München<br />
-                  Deutschland
-                </h4>
+                </picture>
               </div>
             </div>
 
-            {/* Direct coordinates */}
-            <div className="border border-charcoal/15 bg-white p-6 md:p-8 space-y-4 font-mono text-xs flex flex-col justify-between">
+            {/* Right: Unified Editorial Contact Block — Email Action as Primary Functional Focus */}
+            <div className="max-w-xl">
               <div className="space-y-4">
-                <div className="flex items-center space-x-2 text-brand-red text-xs font-mono">
-                  <Mail className="h-4" />
-                  <span className="uppercase tracking-widest">{d.letsgo.emailTitle}</span>
-                </div>
-                
-                <div className="space-y-2">
-                  <a 
+                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+                  {staticContentData[lang].contactSecNum.replace(/^\d+\s*\/\s*/, "")}
+                </p>
+                <h2 id="contact-heading" className="font-serif text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.1] text-balance">
+                  {d.letsgo.subtitle}
+                </h2>
+                <p className="font-sans text-[15.5px] sm:text-[16px] text-[#3A3A40] leading-[1.68] max-w-[48ch] pt-1">
+                  {lang === "DE"
+                    ? "Mandatsanfragen prüfe ich immer persönlich. Lassen Sie uns unkompliziert über Ihr Vorhaben sprechen."
+                    : "I review all inbound inquiries personally. Let's arrange a straightforward call to map out the next steps for your project."}
+                </p>
+              </div>
+
+              {/* Primary Email Contact Action */}
+              <div className="mt-9 pt-8 border-t border-charcoal/15 space-y-2.5">
+                <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#8F5E27] font-medium block">
+                  {d.letsgo.emailTitle}
+                </span>
+                <div>
+                  <a
                     href="mailto:info@vardalegal.com"
-                    className="font-serif text-xl sm:text-2xl font-bold text-charcoal hover:text-brand-red transition-colors block break-all"
+                    className="group inline-flex items-baseline gap-2.5 font-serif text-[1.75rem] sm:text-[2.25rem] font-normal text-charcoal hover:text-[#8F5E27] border-b border-charcoal/45 hover:border-[#8F5E27] pb-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-4 break-all"
                   >
-                    info[at]vardalegal.com
+                    <span>info[at]vardalegal.com</span>
+                    <ArrowUpRight className="w-5 h-5 shrink-0 translate-y-0.5 text-charcoal/55 group-hover:text-[#8F5E27] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </a>
-                  <p className="font-sans text-xs text-charcoal/70 leading-relaxed pt-2">
-                    {lang === "DE"
-                      ? "Senden Sie uns Ihre Anfrage direkt per E-Mail. Wir antworten in der Regel innerhalb von 24 Stunden."
-                      : "Send us your inquiry directly via email. We typically respond within 24 hours."}
+                </div>
+                <p className="font-sans text-[14px] text-[#525259] leading-relaxed max-w-[46ch] pt-1">
+                  {lang === "DE"
+                    ? "Senden Sie uns Ihre Anfrage direkt per E-Mail. Wir antworten in der Regel innerhalb von 24 Stunden."
+                    : "Send us your inquiry directly via email. We typically respond within 24 hours."}
+                </p>
+              </div>
+
+              {/* Alternative Direct Contact Channels (Phone & WhatsApp) */}
+              <div className="mt-7 pt-6 border-t border-charcoal/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-1.5">
+                  <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#63636B] font-medium block">
+                    {sc.contactPhoneLabel}
+                  </span>
+                  <a
+                    href={sc.contactPhoneHref}
+                    className="inline-flex items-baseline font-sans text-[16px] font-medium text-charcoal hover:text-[#8F5E27] border-b border-charcoal/25 hover:border-[#8F5E27] pb-0.5 transition-colors tabular-nums whitespace-nowrap min-h-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-4"
+                  >
+                    {sc.contactPhoneDisplay}
+                  </a>
+                </div>
+
+                <div className="space-y-1.5">
+                  <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#63636B] font-medium block">
+                    {sc.contactWhatsappLabel}
+                  </span>
+                  <a
+                    href={sc.contactWhatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-baseline gap-1.5 font-sans text-[16px] font-medium text-charcoal hover:text-[#8F5E27] border-b border-charcoal/25 hover:border-[#8F5E27] pb-0.5 transition-colors tabular-nums whitespace-nowrap min-h-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-4"
+                  >
+                    <span>{sc.contactWhatsappDisplay}</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0 translate-y-0.5 text-charcoal/45 group-hover:text-[#8F5E27] transition-colors" aria-hidden="true" />
+                  </a>
+                  <p className="font-sans text-[12px] leading-[1.55] text-[#525259] pt-1 max-w-[36ch]">
+                    {sc.contactWhatsappNotice}
                   </p>
                 </div>
+              </div>
+
+              {/* Confidentiality Notice */}
+              <p className="mt-6 font-sans text-[13.5px] text-[#525259] leading-[1.65] max-w-[50ch]">
+                {sc.contactConfidentialityNote}
+              </p>
+
+              {/* Munich Office Address */}
+              <div className="mt-7 pt-6 border-t border-charcoal/10 space-y-1.5">
+                <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#63636B] font-medium block">
+                  {d.letsgo.addressTitle}
+                </span>
+                <address className="not-italic font-sans text-[15.5px] sm:text-[16px] text-charcoal/90 leading-[1.6]">
+                  Auenstraße 21 · 80469 München · Deutschland
+                </address>
               </div>
             </div>
 
@@ -2610,31 +1810,33 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-charcoal/15 bg-white py-12 text-charcoal/80">
-        <div className="mx-auto max-w-7xl px-4 md:px-8 space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <footer className="border-t border-charcoal/12 bg-white py-14 md:py-16 text-[#3A3A40]">
+        <div className="mx-auto max-w-7xl px-4 md:px-8 space-y-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
             
             {/* Branding col */}
-            <div className="space-y-3">
-              <div className="font-display font-bold text-sm tracking-wider uppercase text-charcoal">VARDA LEGAL</div>
-              <p className="text-xs text-charcoal/65 leading-relaxed font-sans">
-                {lang === "DE" 
-                  ? "Rechtsanwalt Dr. Konstantin Filbinger · Corporate & M&A für Gründer und Wachstumsunternehmen." 
-                  : "Dr. Konstantin Filbinger · Corporate & M&A for founders and growth companies."}
+            <div className="space-y-4">
+              <div className="font-display font-bold text-sm tracking-[0.22em] uppercase text-charcoal">VARDA LEGAL</div>
+              <p className="text-[13.5px] text-[#525259] leading-[1.65] font-sans max-w-[30ch]">
+                {sc.footerTagline}
               </p>
-              {/* Languages switch */}
-              <div className="pt-2 flex items-center space-x-3 font-mono text-xs">
-                <span className="text-charcoal/40 text-[10px] uppercase font-bold">{lang === "DE" ? "Sprache:" : "Language:"}</span>
-                <button 
+              {/* Language switch */}
+              <div className="pt-1 flex items-center gap-2 font-sans text-[12px]">
+                <span className="text-[#63636B] font-medium">{lang === "DE" ? "Sprache:" : "Language:"}</span>
+                <button
+                  type="button"
                   onClick={() => switchLanguage("DE")}
-                  className={`px-1.5 py-0.5 font-bold transition-colors cursor-pointer ${lang === "DE" ? "text-brand-red border-b border-brand-red" : "text-charcoal/50 hover:text-charcoal"}`}
+                  aria-pressed={lang === "DE"}
+                  className={`px-1.5 py-1 min-h-[32px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] ${lang === "DE" ? "text-charcoal border-b border-[#8F5E27]" : "text-[#63636B] hover:text-charcoal"}`}
                 >
                   DE
                 </button>
-                <span className="text-charcoal/20">•</span>
-                <button 
+                <span aria-hidden="true" className="text-charcoal/25">·</span>
+                <button
+                  type="button"
                   onClick={() => switchLanguage("EN")}
-                  className={`px-1.5 py-0.5 font-bold transition-colors cursor-pointer ${lang === "EN" ? "text-brand-red border-b border-brand-red" : "text-charcoal/50 hover:text-charcoal"}`}
+                  aria-pressed={lang === "EN"}
+                  className={`px-1.5 py-1 min-h-[32px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] ${lang === "EN" ? "text-charcoal border-b border-[#8F5E27]" : "text-[#63636B] hover:text-charcoal"}`}
                 >
                   EN
                 </button>
@@ -2642,11 +1844,11 @@ export default function App() {
             </div>
 
             {/* Navigation Links */}
-            <div className="space-y-3">
-              <div className="font-mono text-[10px] uppercase text-charcoal/40 font-bold tracking-widest">
+            <div className="space-y-4">
+              <div className="font-sans text-[11px] font-medium uppercase text-[#63636B] tracking-[0.16em]">
                 {lang === "DE" ? "Navigation" : "Navigation"}
               </div>
-              <ul className="space-y-2 font-sans text-xs">
+              <ul className="space-y-2.5 font-sans text-[13.5px]">
                 {staticContentData[lang].navLinks.map((navItem) => {
                   const isContractReviewLink =
                     navItem.href.includes("vertragspruefung") || navItem.href.includes("contract-review");
@@ -2662,53 +1864,109 @@ export default function App() {
                             ? navigateToContractReview(e)
                             : navigateToWebsite(e, targetHash)
                         }
-                        className="hover:text-brand-red transition-all"
+                        className="text-[#3A3A40] hover:text-[#8F5E27] transition-colors inline-block py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
                       >
                         {navItem.label}
                       </a>
                     </li>
                   );
                 })}
-                <li><a href={lang === "DE" ? "/#navigator" : "/en/#en/navigator"} onClick={(e) => { e.preventDefault(); const navUrl = lang === "DE" ? "/#navigator" : "/en/#en/navigator"; window.history.pushState(null, "", navUrl); setCurrentView("navigator"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="hover:text-brand-red transition-all font-semibold text-[#C0823E]">Navigator</a></li>
+                <li>
+                  <a
+                    href={lang === "DE" ? "/#navigator" : "/en/#en/navigator"}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const navUrl = lang === "DE" ? "/#navigator" : "/en/#en/navigator";
+                      window.history.pushState(null, "", navUrl);
+                      setCurrentView("navigator");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="text-[#8F5E27] hover:text-charcoal font-medium transition-colors inline-block py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
+                  >
+                    Navigator
+                  </a>
+                </li>
               </ul>
             </div>
 
             {/* Direct Contact */}
-            <div className="space-y-3">
-              <div className="font-mono text-[10px] uppercase text-charcoal/40 font-bold tracking-widest">
+            <div className="space-y-4">
+              <div className="font-sans text-[11px] font-medium uppercase text-[#63636B] tracking-[0.16em]">
                 {lang === "DE" ? "Kontakt" : "Contact"}
               </div>
-              <ul className="space-y-2 font-mono text-xs">
-                <li className="font-semibold text-charcoal">info[at]vardalegal.com</li>
-                <li className="text-charcoal/70">Auenstraße 21, 80469 München</li>
-              </ul>
+              <dl className="space-y-3 font-sans text-[13.5px]">
+                <div className="space-y-0.5">
+                  <dt className="text-[11px] text-[#63636B]">{sc.contactEmailLabel}</dt>
+                  <dd>
+                    <a
+                      href="mailto:info@vardalegal.com"
+                      className="font-medium text-charcoal hover:text-[#8F5E27] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
+                    >
+                      info[at]vardalegal.com
+                    </a>
+                  </dd>
+                </div>
+                <div className="space-y-0.5">
+                  <dt className="text-[11px] text-[#63636B]">{sc.contactPhoneLabel}</dt>
+                  <dd>
+                    <a
+                      href={sc.contactPhoneHref}
+                      className="font-medium text-charcoal hover:text-[#8F5E27] transition-colors tabular-nums whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
+                    >
+                      {sc.contactPhoneDisplay}
+                    </a>
+                  </dd>
+                </div>
+                <div className="space-y-0.5">
+                  <dt className="text-[11px] text-[#63636B]">{sc.contactWhatsappLabel}</dt>
+                  <dd>
+                    <a
+                      href={sc.contactWhatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-baseline gap-1 font-medium text-charcoal hover:text-[#8F5E27] transition-colors tabular-nums whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
+                    >
+                      <span>{sc.contactWhatsappDisplay}</span>
+                      <ArrowUpRight className="w-3 h-3 text-charcoal/40 group-hover:text-[#8F5E27] translate-y-0.5" aria-hidden="true" />
+                    </a>
+                  </dd>
+                </div>
+                <div className="pt-1 text-[#525259] text-[13px] leading-[1.5]">
+                  {sc.footerAddress}
+                </div>
+              </dl>
             </div>
 
-            {/* Legal pages & Disclaimer */}
-            <div className="space-y-3 text-xs text-charcoal/60 leading-relaxed font-mono">
-              <div className="font-mono text-[10px] uppercase text-charcoal/40 font-bold tracking-widest">
+            {/* Regulatory Bar Admission */}
+            <div className="space-y-4">
+              <div className="font-sans text-[11px] font-medium uppercase text-[#63636B] tracking-[0.16em]">
                 {lang === "DE" ? "Rechtliches" : "Legal"}
               </div>
-              <p className="text-[10px] text-charcoal/60">
-                {lang === "DE" 
-                  ? "Dr. Konstantin Filbinger ist als Rechtsanwalt in der Bundesrepublik Deutschland zugelassen und Mitglied der Rechtsanwaltskammer für den Oberlandesgerichtsbezirk München." 
-                  : "Dr. Konstantin Filbinger is admitted to the German bar (Rechtsanwalt, Germany) and is a member of the Munich Bar Association."}
+              <p className="font-sans text-[12.5px] text-[#525259] leading-[1.65]">
+                {sc.footerBarNote}
               </p>
             </div>
 
           </div>
 
           {/* Bottom Bar */}
-          <div className="pt-6 border-t border-charcoal/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-charcoal/50">
+          <div className="pt-6 border-t border-charcoal/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[12.5px] font-sans text-[#525259]">
             <div>
-              © 2026 Dr. Konstantin Filbinger. All Rights Reserved.
+              {sc.footerCopyright}
             </div>
-            <div className="flex items-center space-x-4">
-              <button onClick={() => setActiveLegalModal("impressum")} className="hover:text-brand-red cursor-pointer bg-transparent border-none p-0 text-xs font-mono text-charcoal/60">
+            <div className="flex items-center gap-5">
+              <button
+                type="button"
+                onClick={() => setActiveLegalModal("impressum")}
+                className="hover:text-charcoal transition-colors cursor-pointer bg-transparent border-none p-0 min-h-[32px] text-[12.5px] font-sans text-[#525259] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
+              >
                 Impressum
               </button>
-              <span>•</span>
-              <button onClick={() => setActiveLegalModal("datenschutz")} className="hover:text-brand-red cursor-pointer bg-transparent border-none p-0 text-xs font-mono text-charcoal/60">
+              <button
+                type="button"
+                onClick={() => setActiveLegalModal("datenschutz")}
+                className="hover:text-charcoal transition-colors cursor-pointer bg-transparent border-none p-0 min-h-[32px] text-[12.5px] font-sans text-[#525259] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
+              >
                 Datenschutz
               </button>
             </div>
@@ -2727,24 +1985,28 @@ export default function App() {
             onClick={() => setActiveLegalModal(null)}
           >
             <motion.div 
-              initial={{ scale: 0.95, y: 30, opacity: 0 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeLegalModal === "impressum" ? "Impressum" : lang === "DE" ? "Datenschutzerklärung" : "Privacy Policy"}
+              initial={{ scale: 0.98, y: 16, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.95, y: 30, opacity: 0 }}
-              transition={{ type: "spring", duration: 0.5 }}
+              exit={{ scale: 0.98, y: 16, opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[85vh] overflow-hidden bg-[#FAF8F4] border border-charcoal/15 shadow-2xl rounded text-charcoal flex flex-col font-sans"
+              className="relative w-full max-w-3xl max-h-[85vh] overflow-hidden bg-[#FAF8F4] border border-charcoal/15 shadow-2xl text-charcoal flex flex-col font-sans"
             >
               {/* Modal Header */}
               <div className="flex justify-between items-center px-6 py-4 border-b border-charcoal/10 bg-white">
-                <span className="font-mono text-xs uppercase tracking-widest text-brand-red font-bold">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#8F5E27]">
                   {lang === "DE" ? "Rechtliche Hinweise" : "Legal Declarations"}
                 </span>
-                <button 
+                <button
+                  type="button"
                   onClick={() => setActiveLegalModal(null)}
-                  className="p-1 text-charcoal/50 hover:text-charcoal hover:bg-charcoal/5 rounded-full transition-colors flex items-center justify-center cursor-pointer"
-                  aria-label="Close modal"
+                  className="w-9 h-9 text-[#525259] hover:text-charcoal hover:bg-charcoal/5 rounded-full transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
+                  aria-label={lang === "DE" ? "Dialog schließen" : "Close modal"}
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -2918,141 +2180,529 @@ export default function App() {
                   )
                 ) : (
                   lang === "DE" ? (
-                    // DATENSCHUTZENERKLÄRUNG DEUTSCH
-                    <div className="space-y-6">
-                      <div>
-                        <h2 className="font-serif text-3xl font-medium tracking-tight text-charcoal mb-4">Datenschutzerklärung</h2>
-                        <p className="text-xs font-mono text-charcoal/40 uppercase tracking-widest">Datenschutz & Verarbeitung personenbezogener Daten nach DSGVO</p>
-                      </div>
+                    // DATENSCHUTZERKLÄRUNG DEUTSCH
+                    <article className="space-y-8 max-w-[66ch] font-sans text-[14.5px] text-[#2C2C32] leading-[1.68]">
+                      <header className="space-y-2 pb-5 border-b border-charcoal/12">
+                        <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+                          Datenschutz &amp; DSGVO
+                        </p>
+                        <h2 className="font-serif text-[2rem] font-normal tracking-[-0.015em] text-charcoal leading-[1.15]">
+                          Datenschutzerklärung
+                        </h2>
+                      </header>
 
-                      <div className="space-y-4 text-sm text-charcoal/80 leading-relaxed border-t border-charcoal/10 pt-4">
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">1. Verantwortliche Stelle</h3>
-                          <p className="mt-1 font-serif">
-                            Dr. Konstantin Filbinger, Varda Legal, Auenstraße 21, 80469 München, E-Mail: <span className="text-brand-red font-mono font-semibold">info[at]vardalegal.com</span>.
-                          </p>
-                        </div>
+                      <section className="space-y-3">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          1. Verantwortlicher
+                        </h3>
+                        <p>
+                          Verantwortlicher für die Verarbeitung personenbezogener Daten im Zusammenhang mit dieser Website ist:
+                        </p>
+                        <address className="not-italic text-charcoal/90 leading-[1.65]">
+                          Dr. Konstantin Filbinger<br />
+                          Varda Legal<br />
+                          Auenstraße 21<br />
+                          80469 München<br />
+                          Deutschland
+                        </address>
+                        <p className="leading-[1.7]">
+                          E-Mail:{" "}
+                          <a
+                            href="mailto:info@vardalegal.com"
+                            className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                          >
+                            info[at]vardalegal.com
+                          </a>
+                          <br />
+                          Telefon:{" "}
+                          <a
+                            href={sc.contactPhoneHref}
+                            className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                          >
+                            {sc.contactPhoneDisplay}
+                          </a>
+                        </p>
+                      </section>
 
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">2. Erfassung and Speicherung personenbezogener Daten beim Besuch der Website</h3>
-                          <p className="mt-1">
-                            Beim Aufrufen unserer Website werden durch den auf Ihrem Endgerät genutzten Webbrowser automatisch Informationen an den Server unserer Website gesendet. Diese Informationen werden temporär in einem sog. Logfile gespeichert. Folgende Daten werden dabei erfasst und bis zur automatisierten Löschung gespeichert:
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          2. Bereitstellung der Website und Hosting
+                        </h3>
+                        <p>Unsere Website wird bei IONOS gehostet.</p>
+                        <p>
+                          Beim Aufruf unserer Website werden technisch erforderliche Informationen verarbeitet, um die Website bereitzustellen und ihren sicheren und zuverlässigen Betrieb zu gewährleisten.
+                        </p>
+                        <p>
+                          Hierzu können insbesondere die IP-Adresse des anfragenden Endgeräts, Datum und Uhrzeit des Zugriffs, die aufgerufene Website oder Datei, Informationen zum verwendeten Browser und Betriebssystem sowie die zuvor aufgerufene Website gehören.
+                        </p>
+                        <p>
+                          Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der sicheren, stabilen und technisch zuverlässigen Bereitstellung unserer Website.
+                        </p>
+                        <p>
+                          Bei unserem Hosting-Tarif bei IONOS (Vertragsabschluss ab dem 18. September 2025) werden IP-Adressen in den Server-Logdateien nach Angaben des Anbieters nicht anonymisiert; die Speicherdauer der Server-Logdateien beträgt grundsätzlich 7 Tage.
+                        </p>
+                      </section>
+
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          3. Technische Funktionen und Reichweitenmessung
+                        </h3>
+                        <p>
+                          Zur statistischen Auswertung der Website-Nutzung ist IONOS WebAnalytics aktiviert. Nach Angaben von IONOS arbeitet der Dienst ohne Cookies; die IP-Adresse wird unmittelbar nach der Übermittlung anonymisiert und ausschließlich ohne Personenbezug zur allgemeinen geografischen Herkunftsbestimmung genutzt. Ausgewertet werden können insbesondere die zuvor besuchte Website (Referrer), die aufgerufene Seite oder Datei, Browsertyp und -version, Betriebssystem, Gerätetyp, Zugriffszeitpunkt sowie die anonymisierte geografische Angabe. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der datensparsamen technischen Analyse und Optimierung unseres Website-Angebots.
+                        </p>
+                        <p>
+                          Diese Website bindet Schriftarten (Inter, JetBrains Mono, Playfair Display, Outfit) über Google Fonts (fonts.googleapis.com) ein. Beim Aufruf einer Seite stellt Ihr Browser eine Verbindung zu Servern von Google her, wobei insbesondere Ihre IP-Adresse und technische Abrufinformationen übermittelt werden können.
+                        </p>
+                        <p>
+                          Im Frontend-Code dieser Website werden keine eigenen Cookies, kein localStorage, kein sessionStorage, kein IndexedDB und keine weiteren Analyse- oder Tracking-Skripte eingesetzt.
+                        </p>
+                        <p>
+                          Der Varda Navigator verarbeitet Ihre Eingaben und die daraus abgeleiteten Orientierungsergebnisse ausschließlich lokal im Arbeitsspeicher Ihres Browsers. Es erfolgt keine Übermittlung an einen Server, keine dauerhafte Speicherung und keine Protokollierung. Auch das optionale Handover-Formular im Varda Navigator überträgt derzeit keine Daten an einen Server oder per E-Mail; beim Absenden wird stattdessen zum Kontaktbereich dieser Website navigiert.
+                        </p>
+                      </section>
+
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          4. Kontaktaufnahme per E-Mail, Telefon und WhatsApp
+                        </h3>
+                        <p>
+                          Wenn Sie per E-Mail, telefonisch oder über WhatsApp mit uns Kontakt aufnehmen, verarbeiten wir die von Ihnen mitgeteilten personenbezogenen Daten zur Bearbeitung Ihrer Anfrage und gegebenenfalls zur Anbahnung eines Mandats.
+                        </p>
+                        <p>
+                          Hierzu können insbesondere Ihr Name, Ihre Kontaktdaten, Unternehmensangaben sowie der Inhalt Ihrer Kommunikation gehören.
+                        </p>
+                        <p>
+                          Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, soweit sie der Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage dient oder für die Erfüllung eines Vertrags mit Ihnen erforderlich ist.
+                        </p>
+                        <p>
+                          In anderen Fällen erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der Bearbeitung geschäftlicher Anfragen und der Organisation unserer anwaltlichen Tätigkeit.
+                        </p>
+                        <p>
+                          Soweit die Verarbeitung zur Erfüllung gesetzlicher Verpflichtungen erforderlich ist, erfolgt sie auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO.
+                        </p>
+                        <p>
+                          Die Bereitstellung Ihrer Daten erfolgt grundsätzlich freiwillig. Ohne die für die Bearbeitung Ihrer Anfrage erforderlichen Informationen können wir diese gegebenenfalls nicht oder nicht vollständig bearbeiten.
+                        </p>
+                        <p>
+                          Für die anschließende Verarbeitung personenbezogener Daten im Rahmen eines Mandats können ergänzende Datenschutzinformationen zur Verfügung gestellt werden.
+                        </p>
+
+                        <div className="pt-4 space-y-3">
+                          <h4 className="font-serif text-[1.08rem] font-normal text-charcoal leading-snug">
+                            Kontaktaufnahme über WhatsApp Business
+                          </h4>
+                          <p>
+                            Für allgemeine Kontaktanfragen und Terminabstimmungen bieten wir Ihnen ergänzend die Möglichkeit der Kontaktaufnahme über WhatsApp Business an. Anbieter des Dienstes ist WhatsApp Ireland Limited.
                           </p>
-                          <ul className="mt-2 list-disc pl-5 font-mono text-xs text-charcoal/70 space-y-1">
-                            <li>IP-Adresse des anfragenden Rechners,</li>
-                            <li>Datum und Uhrzeit des Zugriffs,</li>
-                            <li>Name und URL der abgerufenen Datei,</li>
-                            <li>Verwendeter Browser und ggf. das Betriebssystem Ihres Rechners.</li>
+                          <p>
+                            Bei der Nutzung des Dienstes können insbesondere Telefonnummern, Kommunikationsdaten und technische Nutzungsdaten durch WhatsApp verarbeitet werden. WhatsApp verarbeitet personenbezogene Daten je nach Verarbeitungsvorgang sowohl in eigener Verantwortlichkeit als auch im Rahmen seiner Auftragsverarbeitungsbedingungen.
+                          </p>
+                          <p>
+                            Dabei können personenbezogene Daten auch außerhalb des Europäischen Wirtschaftsraums, insbesondere in den USA, verarbeitet werden.
+                          </p>
+                          <p>
+                            Nach den Vertrags- und Datenschutzinformationen von WhatsApp kommen hierfür insbesondere der EU-US Data Privacy Framework sowie gegebenenfalls weitere datenschutzrechtlich vorgesehene Übermittlungsmechanismen, etwa EU-Standardvertragsklauseln, zur Anwendung.
+                          </p>
+                          <p>
+                            Weitere Informationen finden Sie in den Datenschutzinformationen und Vertragsbedingungen von WhatsApp:
+                          </p>
+                          <ul className="list-disc pl-5 space-y-1.5 text-[14px]">
+                            <li>
+                              Datenschutzinformationen:{" "}
+                              <a
+                                href="https://www.whatsapp.com/legal/privacy-policy-eea"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                              >
+                                https://www.whatsapp.com/legal/privacy-policy-eea
+                              </a>
+                            </li>
+                            <li>
+                              Auftragsverarbeitungsbedingungen:{" "}
+                              <a
+                                href="https://www.whatsapp.com/legal/business-data-processing-terms"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                              >
+                                https://www.whatsapp.com/legal/business-data-processing-terms
+                              </a>
+                            </li>
+                            <li>
+                              Regelungen zu internationalen Datenübermittlungen:{" "}
+                              <a
+                                href="https://www.whatsapp.com/legal/business-data-transfer-addendum"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                              >
+                                https://www.whatsapp.com/legal/business-data-transfer-addendum
+                              </a>
+                            </li>
                           </ul>
-                          <p className="mt-2">
-                            Die Verarbeitung dieser Daten erfolgt auf Basis von Art. 6 Abs. 1 S. 1 lit. f DSGVO. Unser berechtigtes Interesse folgt aus den Zwecken der Gewährleistung eines reibungslosen Verbindungsaufbaus, der Systemsicherheit und der technischen Stabilität der Website.
+                          <p>
+                            Die Nutzung von WhatsApp ist freiwillig. Sie können uns alternativ jederzeit per E-Mail oder telefonisch kontaktieren.
+                          </p>
+                          <p>
+                            Bitte nutzen Sie WhatsApp ausschließlich für allgemeine Kontaktanfragen und Terminabstimmungen. Die Übermittlung vertraulicher Informationen oder Mandatsunterlagen stimmen Sie bitte vorab mit uns ab.
                           </p>
                         </div>
+                      </section>
 
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">3. Nutzung unseres Online-Schedulers & Kontaktformulars</h3>
-                          <p className="mt-1">
-                            Bei Anfragen über das Online-Terminbuchungssystem (Scheduler) oder das Kontaktformular erheben wir Ihren Namen, Ihre E-Mail-Adresse, den Namen Ihres Unternehmens sowie Ihre optionale Nachricht. Die Erfassung dient dazu, die Anfrage dem anfragenden Akteur zuzuordnen, Termine festzulegen und die Anbahnung einer professionellen Beratung ordnungsgemäß zu steuern.
-                          </p>
-                          <p className="mt-1 text-xs font-mono text-charcoal/60">
-                            Rechtsgrundlage der Datenverarbeitung ist Art. 6 Abs. 1 S. 1 lit. b DSGVO (vertragliche oder vorvertragliche Maßnahmen auf Anfrage der betroffenen Person).
-                          </p>
-                        </div>
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          5. Empfänger personenbezogener Daten und Drittlandübermittlungen
+                        </h3>
+                        <p>
+                          Personenbezogene Daten können an technische Dienstleister übermittelt werden, soweit dies für die Bereitstellung unserer Website, die Kommunikation oder die Bearbeitung Ihrer Anfrage erforderlich ist.
+                        </p>
+                        <p>
+                          Hierzu gehören insbesondere die Anbieter unserer Hosting- und E-Mail-Dienste sowie, bei Nutzung dieses Kontaktkanals, WhatsApp Business. Zudem erfolgt beim Laden der eingebundenen Webfonts (Abschnitt 3) ein Abruf über Google Fonts.
+                        </p>
+                        <p>
+                          Soweit Dienstleister personenbezogene Daten in unserem Auftrag verarbeiten, erfolgt dies auf Grundlage einer Vereinbarung zur Auftragsverarbeitung gemäß Art. 28 DSGVO.
+                        </p>
+                        <p>
+                          Darüber hinaus kann eine Übermittlung personenbezogener Daten erfolgen, soweit hierfür eine gesetzliche Verpflichtung oder eine andere einschlägige datenschutzrechtliche Rechtsgrundlage besteht.
+                        </p>
+                        <p>
+                          Bei der Verarbeitung personenbezogener Daten außerhalb des Europäischen Wirtschaftsraums gelten die besonderen Anforderungen der Art. 44 ff. DSGVO. Die für WhatsApp Business relevanten Informationen finden Sie in Abschnitt 4.
+                        </p>
+                      </section>
 
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">4. Weitergabe von Daten an Dritte</h3>
-                          <p className="mt-1">
-                            Eine Übermittlung Ihrer persönlichen Daten an Dritte erfolgt ausschließlich zur Erbringung unserer kanzleieigenen IT-Dienstleistungen (z.B. Hosting-Anbieter) im Rahmen einer Auftragsverarbeitungsvereinbarung (Art. 28 DSGVO) oder bei Vorliegen einer gesetzlichen Verpflichtung. Ein Verkauf oder eine unbefugte Weitergabe Ihrer Daten findet zu keinem Zeitpunkt statt.
-                          </p>
-                        </div>
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          6. Speicherdauer
+                        </h3>
+                        <p>
+                          Wir speichern personenbezogene Daten grundsätzlich nur so lange, wie dies für die jeweiligen Verarbeitungszwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.
+                        </p>
+                        <p>
+                          Daten aus Kontaktanfragen werden grundsätzlich für die Dauer der Bearbeitung der Anfrage und gegebenenfalls der anschließenden Mandatsanbahnung verarbeitet. Anfragen per E-Mail, Telefon oder WhatsApp, die nicht zu einem Mandatsverhältnis führen, werden grundsätzlich 3 Monate nach abschließender Bearbeitung gelöscht.
+                        </p>
+                        <p>
+                          Eine darüber hinausgehende Speicherung kann insbesondere zur Erfüllung gesetzlicher Pflichten oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich sein.
+                        </p>
+                        <p>
+                          Die Speicherdauer der Server-Logdateien bei IONOS beträgt grundsätzlich 7 Tage (Abschnitt 2). Die betreffenden Daten werden gelöscht, sobald der jeweilige Verarbeitungszweck entfallen ist und keine weitere Rechtsgrundlage für ihre Speicherung besteht.
+                        </p>
+                      </section>
 
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">5. Ihre Rechte als betroffene Person</h3>
-                          <p className="mt-1 border-l-2 border-brand-red pl-3 italic">
-                            Gemäß der Datenschutz-Grundverordnung stehen Ihnen umfangreiche Rechte zu:
-                          </p>
-                          <ul className="mt-2 list-disc pl-5 font-mono text-xs text-charcoal/70 space-y-1">
-                            <li><strong>Recht auf Auskunft (Art. 15 DSGVO):</strong> Sie können Auskunft über Ihre von uns verarbeiteten personenbezogenen Daten verlangen.</li>
-                            <li><strong>Recht auf Berichtigung (Art. 16 DSGVO):</strong> Sie können unverzüglich die Berichtigung unrichtiger oder Vervollständigung Ihrer Daten verlangen.</li>
-                            <li><strong>Recht auf Löschung (Art. 17 DSGVO):</strong> Sie können die Löschung Ihrer Daten verlangen, sofern dem keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</li>
-                            <li><strong>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO):</strong> Sie können die Einschränkung der Verarbeitung verlangen.</li>
-                            <li><strong>Recht auf Datenübertragbarkeit (Art. 20 DSGVO):</strong> Sie können Ihre bereitgestellten Daten in einem strukturierten, gängigen Format erhalten.</li>
-                            <li><strong>Recht auf Widerspruch (Art. 21 DSGVO):</strong> Sie können der Datenverarbeitung aus Gründen einer besonderen Situation widersprechen.</li>
-                          </ul>
-                          <p className="mt-2">
-                            Zur Ausübung dieser Rechte genügt eine einfache E-Mail an <span className="text-brand-red font-mono font-bold">info[at]vardalegal.com</span>. Sie haben zudem das Recht auf Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO).
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          7. Ihre Rechte
+                        </h3>
+                        <p>Unter den jeweiligen gesetzlichen Voraussetzungen stehen Ihnen insbesondere folgende Rechte zu:</p>
+                        <ul className="list-disc pl-5 space-y-1.5 text-[14px]">
+                          <li>Auskunft über die Verarbeitung Ihrer personenbezogenen Daten (Art. 15 DSGVO).</li>
+                          <li>Berichtigung unrichtiger und Vervollständigung unvollständiger Daten (Art. 16 DSGVO).</li>
+                          <li>Löschung Ihrer personenbezogenen Daten (Art. 17 DSGVO).</li>
+                          <li>Einschränkung der Verarbeitung (Art. 18 DSGVO).</li>
+                          <li>Datenübertragbarkeit (Art. 20 DSGVO), insbesondere bei automatisierter Verarbeitung auf Grundlage einer Einwilligung oder eines Vertrags.</li>
+                          <li>Widerspruch gegen bestimmte Verarbeitungen Ihrer personenbezogenen Daten (Art. 21 DSGVO).</li>
+                        </ul>
+                        <p>
+                          Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.
+                        </p>
+                        <p>
+                          Zur Ausübung Ihrer Rechte können Sie sich an{" "}
+                          <a
+                            href="mailto:info@vardalegal.com"
+                            className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                          >
+                            info[at]vardalegal.com
+                          </a>{" "}
+                          wenden.
+                        </p>
+                        <p>
+                          Sie haben außerdem das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren (Art. 77 DSGVO).
+                        </p>
+                      </section>
+
+                      <section
+                        aria-labelledby="widerspruchsrecht-heading"
+                        className="border-l-2 border-[#8F5E27] bg-paper-light/80 pl-5 pr-5 py-5 space-y-3"
+                      >
+                        <h3
+                          id="widerspruchsrecht-heading"
+                          className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug"
+                        >
+                          8. Gesonderter Hinweis zum Widerspruchsrecht
+                        </h3>
+                        <p className="text-charcoal/90">
+                          Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung Ihrer personenbezogenen Daten Widerspruch einzulegen, soweit diese auf Art. 6 Abs. 1 lit. e oder lit. f DSGVO beruht.
+                        </p>
+                        <p className="text-charcoal/90">
+                          Im Falle Ihres Widerspruchs werden wir die betreffenden Daten nicht mehr verarbeiten, es sei denn, es bestehen zwingende schutzwürdige Gründe, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.
+                        </p>
+                        <p className="text-charcoal/90">
+                          Soweit personenbezogene Daten zu Zwecken der Direktwerbung verarbeitet werden, können Sie dieser Verarbeitung jederzeit ohne Angabe von Gründen widersprechen.
+                        </p>
+                      </section>
+                    </article>
                   ) : (
-                    // DATENSCHUTZENERKLÄRUNG ENGLISH
-                    <div className="space-y-6">
-                      <div>
-                        <h2 className="font-serif text-3xl font-medium tracking-tight text-charcoal mb-4">Privacy Policy</h2>
-                        <p className="text-xs font-mono text-charcoal/40 uppercase tracking-widest">Data Protection & Privacy compliance under GDPR / DSGVO</p>
-                      </div>
+                    // PRIVACY POLICY ENGLISH
+                    <article className="space-y-8 max-w-[66ch] font-sans text-[14.5px] text-[#2C2C32] leading-[1.68]">
+                      <header className="space-y-2 pb-5 border-b border-charcoal/12">
+                        <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+                          Data Protection &amp; GDPR
+                        </p>
+                        <h2 className="font-serif text-[2rem] font-normal tracking-[-0.015em] text-charcoal leading-[1.15]">
+                          Privacy Policy
+                        </h2>
+                      </header>
 
-                      <div className="space-y-4 text-sm text-charcoal/80 leading-relaxed border-t border-charcoal/10 pt-4">
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">1. Responsible Entity</h3>
-                          <p className="mt-1 font-serif">
-                            Dr. Konstantin Filbinger, Varda Legal, Auenstraße 21, 80469 Munich, Germany, Email: <span className="text-brand-red font-mono font-semibold">info[at]vardalegal.com</span>.
-                          </p>
-                        </div>
+                      <section className="space-y-3">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          1. Data Controller
+                        </h3>
+                        <p>
+                          The controller responsible for the processing of personal data in connection with this website is:
+                        </p>
+                        <address className="not-italic text-charcoal/90 leading-[1.65]">
+                          Dr. Konstantin Filbinger<br />
+                          Varda Legal<br />
+                          Auenstraße 21<br />
+                          80469 Munich<br />
+                          Germany
+                        </address>
+                        <p className="leading-[1.7]">
+                          Email:{" "}
+                          <a
+                            href="mailto:info@vardalegal.com"
+                            className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                          >
+                            info[at]vardalegal.com
+                          </a>
+                          <br />
+                          Phone:{" "}
+                          <a
+                            href={sc.contactPhoneHref}
+                            className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                          >
+                            {sc.contactPhoneDisplay}
+                          </a>
+                        </p>
+                      </section>
 
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">2. Collection and Storage of Personal Data when visiting this website</h3>
-                          <p className="mt-1">
-                            When calling up our website, the web browser used on your system transmits technical connection properties to our servers. These are temporarily logged in server log files, and include:
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          2. Website Operation and Hosting
+                        </h3>
+                        <p>Our website is hosted by IONOS.</p>
+                        <p>
+                          When you visit our website, technically necessary information is processed to provide the website and ensure its secure and reliable operation.
+                        </p>
+                        <p>
+                          This may include the IP address of the requesting device, the date and time of access, the webpage or file requested, information about the browser and operating system used, and the previously visited website.
+                        </p>
+                        <p>
+                          Processing is based on Article 6(1)(f) GDPR. Our legitimate interest lies in providing a secure, stable and technically reliable website.
+                        </p>
+                        <p>
+                          Under our IONOS hosting plan (concluded from 18 September 2025 onwards), IP addresses in server log files are, according to the provider, not anonymised; server log files are generally retained for 7 days.
+                        </p>
+                      </section>
+
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          3. Technical Functions and Website Analytics
+                        </h3>
+                        <p>
+                          IONOS WebAnalytics is enabled for statistical analysis of website usage. According to IONOS, this service operates without cookies; the IP address is anonymised immediately upon transmission and used solely without personal reference to determine the general geographic region of access. Metrics evaluated may include the referrer (previously visited website), requested page or file, browser type and version, operating system, device type, time of access, and anonymised location data. Processing is based on Article 6(1)(f) GDPR; our legitimate interest lies in privacy-friendly technical analysis and optimisation of our website.
+                        </p>
+                        <p>
+                          This website loads webfonts (Inter, JetBrains Mono, Playfair Display, Outfit) via Google Fonts (fonts.googleapis.com). When you access a page, your browser establishes a connection to Google servers, which may transmit your IP address and technical request information.
+                        </p>
+                        <p>
+                          The frontend source code of this website does not set cookies, localStorage, sessionStorage or IndexedDB entries, and does not include additional analytics or tracking scripts.
+                        </p>
+                        <p>
+                          The Varda Navigator processes your inputs and resulting orientation outputs exclusively locally in your browser memory. No data is transmitted to a server, persistently stored or logged. The optional handover form in the Varda Navigator currently does not transmit data to any server or email address; submitting it navigates to the contact section of this website.
+                        </p>
+                      </section>
+
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          4. Contact by Email, Telephone and WhatsApp
+                        </h3>
+                        <p>
+                          If you contact us by email, telephone or WhatsApp, we process the personal data you provide to respond to your enquiry and, where applicable, to take steps towards establishing an engagement.
+                        </p>
+                        <p>
+                          This may include your name, contact details, company information and the content of your communications.
+                        </p>
+                        <p>
+                          Processing is based on Article 6(1)(b) GDPR where it is necessary to take pre-contractual steps at your request or to perform a contract with you.
+                        </p>
+                        <p>
+                          In other cases, processing is based on Article 6(1)(f) GDPR. Our legitimate interest lies in responding to business enquiries and organising our legal practice.
+                        </p>
+                        <p>
+                          Where processing is necessary to comply with legal obligations, it is based on Article 6(1)(c) GDPR.
+                        </p>
+                        <p>
+                          Providing your personal data is generally voluntary. Without the information necessary to process your enquiry, we may be unable to respond to it fully or at all.
+                        </p>
+                        <p>
+                          Additional privacy information may be provided for the subsequent processing of personal data in connection with a legal engagement.
+                        </p>
+
+                        <div className="pt-4 space-y-3">
+                          <h4 className="font-serif text-[1.08rem] font-normal text-charcoal leading-snug">
+                            Contact via WhatsApp Business
+                          </h4>
+                          <p>
+                            We additionally offer WhatsApp Business as a means of making general enquiries and arranging appointments. The service is provided by WhatsApp Ireland Limited.
                           </p>
-                          <ul className="mt-2 list-disc pl-5 font-mono text-xs text-charcoal/70 space-y-1">
-                            <li>IP address of the requesting terminal,</li>
-                            <li>Date and time of retrieval,</li>
-                            <li>Filename and URL of the requested web file,</li>
-                            <li>Browser type and your computer's operating system.</li>
+                          <p>
+                            When using this service, WhatsApp may process personal data, including telephone numbers, communication data and technical usage information. Depending on the relevant processing activity, WhatsApp processes personal data both as an independent controller and under its data processing terms.
+                          </p>
+                          <p>
+                            Personal data may also be processed outside the European Economic Area, particularly in the United States.
+                          </p>
+                          <p>
+                            According to WhatsApp&apos;s contractual and privacy documentation, relevant transfer mechanisms include the EU-US Data Privacy Framework and, where applicable, other legally recognised safeguards, such as the EU Standard Contractual Clauses.
+                          </p>
+                          <p>
+                            Further information is available in WhatsApp&apos;s privacy and contractual documentation:
+                          </p>
+                          <ul className="list-disc pl-5 space-y-1.5 text-[14px]">
+                            <li>
+                              Privacy Policy:{" "}
+                              <a
+                                href="https://www.whatsapp.com/legal/privacy-policy-eea"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                              >
+                                https://www.whatsapp.com/legal/privacy-policy-eea
+                              </a>
+                            </li>
+                            <li>
+                              Business Data Processing Terms:{" "}
+                              <a
+                                href="https://www.whatsapp.com/legal/business-data-processing-terms"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                              >
+                                https://www.whatsapp.com/legal/business-data-processing-terms
+                              </a>
+                            </li>
+                            <li>
+                              International Data Transfer Addendum:{" "}
+                              <a
+                                href="https://www.whatsapp.com/legal/business-data-transfer-addendum"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                              >
+                                https://www.whatsapp.com/legal/business-data-transfer-addendum
+                              </a>
+                            </li>
                           </ul>
-                          <p className="mt-2 text-xs">
-                            Legal base of this processing is Art. 6 (1) (f) GDPR. Our legitimate interest results from the goal to guarantee safe connection stability, technical system security, and correct operation.
+                          <p>
+                            The use of WhatsApp is voluntary. You may alternatively contact us by email or telephone at any time.
+                          </p>
+                          <p>
+                            Please use WhatsApp solely for general enquiries and appointment arrangements. Please contact us in advance to arrange the transmission of confidential information or engagement-related documents.
                           </p>
                         </div>
+                      </section>
 
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">3. Usage of our Contact and Meeting Scheduler System</h3>
-                          <p className="mt-1">
-                            If you schedule an appointment or submit an inquiry using our scheduling modules, we collect your name, email, company, and optional description. We do this to allocate the consultation slots correctly, coordinate transactions or projects, and steer professional communication.
-                          </p>
-                          <p className="mt-1 text-xs font-mono text-charcoal/60">
-                            Legal base for this data processing is Art. 6 (1) (b) GDPR (steps prior to entering into a contract).
-                          </p>
-                        </div>
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          5. Recipients of Personal Data and International Transfers
+                        </h3>
+                        <p>
+                          Personal data may be disclosed to technical service providers where necessary to operate our website, communicate with you or process your enquiry.
+                        </p>
+                        <p>
+                          This includes, in particular, our hosting and email service providers and, where this contact channel is used, WhatsApp Business. Webfonts embedded on this website are additionally retrieved via Google Fonts (Section 3).
+                        </p>
+                        <p>
+                          Where service providers process personal data on our behalf, they do so under a data processing agreement pursuant to Article 28 GDPR.
+                        </p>
+                        <p>
+                          Personal data may also be disclosed where required by law or where another applicable legal basis for processing exists.
+                        </p>
+                        <p>
+                          Processing of personal data outside the European Economic Area is subject to the specific requirements of Articles 44 et seq. GDPR. Relevant information concerning WhatsApp Business is provided in Section 4.
+                        </p>
+                      </section>
 
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">4. Information Sharing and Third Parties</h3>
-                          <p className="mt-1">
-                            Your personal data is solely shared with standard external hosting partners that operate under a signed Data Processing Agreement (DPA) to host this web service (Art. 28 GDPR). Your personal information is never sold, licensed, or shared with third parties for promotional purposes.
-                          </p>
-                        </div>
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          6. Data Retention
+                        </h3>
+                        <p>
+                          We generally retain personal data only for as long as necessary for the relevant processing purposes or to comply with statutory retention obligations.
+                        </p>
+                        <p>
+                          Personal data obtained through contact enquiries is generally processed for the duration of the enquiry and, where applicable, the subsequent steps towards establishing a legal engagement. Enquiries submitted by email, telephone or WhatsApp that do not lead to a legal engagement are generally deleted 3 months after final handling.
+                        </p>
+                        <p>
+                          Further retention may be necessary, particularly to comply with legal obligations or to establish, exercise or defend legal claims.
+                        </p>
+                        <p>
+                          Server log files at IONOS are generally retained for 7 days (Section 2). The relevant data is deleted once the applicable processing purpose has ceased and no further legal basis for retention exists.
+                        </p>
+                      </section>
 
-                        <div>
-                          <h3 className="font-bold text-charcoal uppercase tracking-wider text-[11px] font-mono">5. Your Data Protection Rights under GDPR</h3>
-                          <p className="mt-1 border-l-2 border-brand-red pl-3 italic">
-                            In accordance with GDPR, you hold the following rights:
-                          </p>
-                          <ul className="mt-2 list-disc pl-5 font-mono text-xs text-charcoal/70 space-y-1">
-                            <li><strong>Right of Access (Art. 15 GDPR):</strong> Request clear summaries of your stored personal details.</li>
-                            <li><strong>Right to Rectification (Art. 16 GDPR):</strong> Request prompt correction of inaccuracies.</li>
-                            <li><strong>Right to Erasure (Art. 17 GDPR):</strong> Request permanent deletion of details if no retention obligations exist.</li>
-                            <li><strong>Right to Restriction (Art. 18 GDPR):</strong> Request suspension of active computational processing.</li>
-                            <li><strong>Right to Data Portability (Art. 20 GDPR):</strong> Request export of data in portable structures.</li>
-                            <li><strong>Right to Object (Art. 21 GDPR):</strong> Object to processing based on legitimate interest under specific conditions.</li>
-                          </ul>
-                          <p className="mt-2">
-                            To execute any of these rights, simply email us at <span className="text-brand-red font-mono font-bold">info[at]vardalegal.com</span>. You also have the right to lodge a complaint with a competent regulatory supervisory authority (Art. 77 GDPR).
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                      <section className="space-y-3 pt-5 border-t border-charcoal/10">
+                        <h3 className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug">
+                          7. Your Rights
+                        </h3>
+                        <p>Subject to the applicable statutory requirements, you have the following rights:</p>
+                        <ul className="list-disc pl-5 space-y-1.5 text-[14px]">
+                          <li>Access to information concerning the processing of your personal data (Article 15 GDPR).</li>
+                          <li>Rectification of inaccurate personal data and completion of incomplete data (Article 16 GDPR).</li>
+                          <li>Erasure of your personal data (Article 17 GDPR).</li>
+                          <li>Restriction of processing (Article 18 GDPR).</li>
+                          <li>Data portability (Article 20 GDPR), particularly where automated processing is based on consent or a contract.</li>
+                          <li>Objection to certain processing of your personal data (Article 21 GDPR).</li>
+                        </ul>
+                        <p>
+                          Where processing is based on your consent, you may withdraw that consent at any time with effect for the future. This does not affect the lawfulness of processing carried out before withdrawal.
+                        </p>
+                        <p>
+                          To exercise your rights, please contact{" "}
+                          <a
+                            href="mailto:info@vardalegal.com"
+                            className="underline decoration-charcoal/35 underline-offset-4 text-charcoal hover:text-[#8F5E27] hover:decoration-[#8F5E27] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
+                          >
+                            info[at]vardalegal.com
+                          </a>
+                          .
+                        </p>
+                        <p>
+                          You also have the right to lodge a complaint with a data protection supervisory authority (Article 77 GDPR).
+                        </p>
+                      </section>
+
+                      <section
+                        aria-labelledby="right-to-object-heading"
+                        className="border-l-2 border-[#8F5E27] bg-paper-light/80 pl-5 pr-5 py-5 space-y-3"
+                      >
+                        <h3
+                          id="right-to-object-heading"
+                          className="font-serif text-[1.25rem] font-normal text-charcoal leading-snug"
+                        >
+                          8. Separate Notice Concerning Your Right to Object
+                        </h3>
+                        <p className="text-charcoal/90">
+                          You have the right to object at any time, on grounds relating to your particular situation, to the processing of your personal data where such processing is based on Article 6(1)(e) or (f) GDPR.
+                        </p>
+                        <p className="text-charcoal/90">
+                          If you object, we will no longer process the relevant personal data unless there are compelling legitimate grounds for the processing which override your interests, rights and freedoms, or the processing is necessary to establish, exercise or defend legal claims.
+                        </p>
+                        <p className="text-charcoal/90">
+                          Where personal data is processed for direct marketing purposes, you may object to such processing at any time without providing reasons.
+                        </p>
+                      </section>
+                    </article>
                   )
                 )}
               </div>

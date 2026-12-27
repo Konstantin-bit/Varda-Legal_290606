@@ -874,31 +874,30 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
   };
 
   return (
-    <div className="w-full relative py-8 space-y-12">
+    <div className="w-full relative py-10 md:py-12 space-y-12">
       
       {/* HEADER HERO AREA */}
       {!activeCheckId && (
-        <div className="space-y-6 max-w-4xl animate-fade-in">
-          <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.25em] text-[#C0823E] uppercase font-bold">
-            <span className="w-1.5 h-1.5 bg-[#C0823E]" />
-            <span>Varda Legal Navigator</span>
+        <div className="space-y-6 max-w-4xl">
+          <div className="font-sans text-[11px] font-medium tracking-[0.18em] text-[#8F5E27] uppercase">
+            Varda Legal Navigator
           </div>
           
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-charcoal leading-[1.08]">
             {lang === "DE" ? "Varda Legal Navigator" : "Varda Legal Navigator"}
-            <span className="block font-sans text-sm sm:text-base font-normal text-charcoal/60 mt-2">
+            <span className="block font-sans text-base sm:text-lg font-normal text-[#525259] mt-3 tracking-normal">
               {lang === "DE" ? "Executive Checks für unternehmerische Rechtsfragen." : "Executive checks for business legal questions."}
             </span>
           </h1>
           
-          <p className="font-sans text-charcoal/85 leading-relaxed text-sm sm:text-base max-w-3xl">
+          <p className="font-sans text-[#3A3A40] leading-[1.68] text-[15.5px] sm:text-base max-w-[62ch]">
             {lang === "DE"
               ? "Der Navigator liefert strukturierte Orientierung für typische Corporate- und Handelsrechtsthemen. Sie erhalten ein kompaktes Executive Briefing mit Signal, Entscheidungslogik, nächsten Schritten und Eskalationshinweisen."
               : "The Navigator provides structured orientation for typical corporate and commercial law topics. You receive a concise executive briefing with a decision signal, reasoning logic, next steps and escalation guidance."}
           </p>
 
-          <div className="p-4 bg-[#FAF8F4] border border-charcoal/10 font-sans text-xs text-charcoal/65 leading-relaxed max-w-3xl flex gap-3 items-start">
-            <Info className="h-4 w-4 text-[#C0823E] shrink-0 mt-0.5" />
+          <div className="p-4 sm:p-5 bg-white border border-charcoal/12 font-sans text-[13.5px] text-[#525259] leading-[1.6] max-w-[62ch] flex gap-3 items-start">
+            <Info className="h-4 w-4 text-[#8F5E27] shrink-0 mt-0.5" aria-hidden="true" />
             <p>
               {lang === "DE"
                 ? "Keine verbindliche Einzelfallprüfung. Für eine verbindliche Prüfung und Beratung können Sie den Vorgang am Ende direkt an Varda Legal übergeben."
@@ -906,13 +905,13 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
             </p>
           </div>
 
-          <div className="pt-4">
+          <div className="pt-2">
             <a
               href="#checks-list"
-              className="inline-flex items-center justify-center bg-charcoal text-white hover:bg-brand-red text-xs font-mono uppercase tracking-widest px-6 py-3.5 transition-colors font-bold cursor-pointer"
+              className="group inline-flex items-center justify-center bg-charcoal text-paper-light hover:bg-[#8F5E27] text-[13px] font-sans font-medium tracking-[0.02em] px-6 py-3.5 min-h-[44px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
             >
               <span>{lang === "DE" ? "Check auswählen" : "Select check"}</span>
-              <ArrowRight className="h-4 w-4 ml-2 animate-pulse" />
+              <ArrowRight className="h-4 w-4 ml-2 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -920,51 +919,52 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
 
       {/* CORE NAVIGATION BACK BUTTON */}
       {activeCheckId && (
-        <div className="flex justify-between items-center pb-4 border-b border-charcoal/10 print:hidden select-none">
+        <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-charcoal/12 print:hidden select-none">
           <button
+            type="button"
             onClick={() => {
               setActiveCheckId(null);
               setShowingResult(false);
               setCurrentQuestionIndex(0);
               setAnswers({});
             }}
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#C0823E] bg-transparent border-none p-0 cursor-pointer hover:text-charcoal transition-colors font-semibold"
+            className="inline-flex items-center gap-1.5 font-sans text-[12.5px] font-medium text-[#8F5E27] bg-transparent border-none p-0 min-h-[36px] cursor-pointer hover:text-charcoal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
           >
-            <ChevronRight className="h-3 w-3 rotate-180" />
+            <ChevronRight className="h-3.5 w-3.5 rotate-180" aria-hidden="true" />
             <span>{lang === "DE" ? "Zurück zur Übersicht" : "Back to overview"}</span>
           </button>
 
-          <div className="font-mono text-[9px] text-[#C0823E] uppercase tracking-widest font-bold">
-            {lang === "DE" ? "Aktiv:" : "Active:"} {activeCheck?.title[lang]}
+          <div className="font-sans text-[12px] font-medium text-[#525259]">
+            <span className="text-[#8F5E27]">{lang === "DE" ? "Aktiv:" : "Active:"}</span> {activeCheck?.title[lang]}
           </div>
         </div>
       )}
 
       {/* SECTION B: WHAT YOU RECEIVE */}
       {!activeCheckId && (
-        <div className="border-t border-b border-charcoal/10 py-10 select-none">
+        <div className="border-t border-b border-charcoal/12 py-10 select-none">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="space-y-3">
-              <div className="font-mono text-[10px] tracking-widest text-[#C0823E] uppercase font-bold">01 / Decision Signal</div>
-              <p className="font-sans text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+            <div className="space-y-2.5">
+              <div className="font-sans text-[11px] font-medium tracking-[0.14em] text-[#8F5E27] uppercase">01 / Decision Signal</div>
+              <p className="font-sans text-[14px] text-[#3A3A40] leading-[1.65]">
                 {lang === "DE"
                   ? "Grün, Gelb oder Rot — damit Sie sofort sehen, ob ein Thema standardnah, absicherungsbedürftig oder prüfungsbedürftig ist."
                   : "Green, yellow or red — so you can see whether a topic appears standard, requires safeguards or should be reviewed."}
               </p>
             </div>
             
-            <div className="space-y-3 md:border-l md:border-charcoal/10 md:pl-8">
-              <div className="font-mono text-[10px] tracking-widest text-[#C0823E] uppercase font-bold">02 / Executive Briefing</div>
-              <p className="font-sans text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+            <div className="space-y-2.5 md:border-l md:border-charcoal/12 md:pl-8">
+              <div className="font-sans text-[11px] font-medium tracking-[0.14em] text-[#8F5E27] uppercase">02 / Executive Briefing</div>
+              <p className="font-sans text-[14px] text-[#3A3A40] leading-[1.65]">
                 {lang === "DE"
                   ? "Kurzfazit, Entscheidungslogik, nächste Schritte, Grenzen und Red Flags in einem klaren Format."
                   : "Short conclusion, decision logic, next steps, limitations and red flags in a clear format."}
               </p>
             </div>
 
-            <div className="space-y-3 md:border-l md:border-charcoal/10 md:pl-8">
-              <div className="font-mono text-[10px] tracking-widest text-[#C0823E] uppercase font-bold">03 / Varda Handover</div>
-              <p className="font-sans text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+            <div className="space-y-2.5 md:border-l md:border-charcoal/12 md:pl-8">
+              <div className="font-sans text-[11px] font-medium tracking-[0.14em] text-[#8F5E27] uppercase">03 / Varda Handover</div>
+              <p className="font-sans text-[14px] text-[#3A3A40] leading-[1.65]">
                 {lang === "DE"
                   ? "Wenn eine verbindliche Prüfung sinnvoll ist, können Sie den Vorgang strukturiert an Varda Legal übergeben."
                   : "If a binding review is appropriate, you can hand over the matter to Varda Legal in a structured way."}
@@ -976,41 +976,42 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
 
       {/* SECTION C: THE CHECKS SELECTION LIST */}
       {!activeCheckId && (
-        <div id="checks-list" className="space-y-8">
-          <h3 className="font-serif text-xl sm:text-2xl font-semibold text-charcoal tracking-tight">
+        <div id="checks-list" className="scroll-mt-24 space-y-8">
+          <h2 className="font-serif text-[1.75rem] sm:text-[2rem] font-normal text-charcoal tracking-[-0.015em]">
             {lang === "DE" ? "Verfügbare Executive Checks" : "Available Executive Checks"}
-          </h3>
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {checks.map((c) => (
               <div 
                 key={c.id} 
-                className="bg-white border border-charcoal/10 hover:border-brand-red p-6 flex flex-col justify-between transition-all group duration-300 shadow-sm hover:shadow-md"
+                className="bg-white border border-charcoal/12 hover:border-[#8F5E27] p-6 sm:p-7 flex flex-col justify-between transition-colors group"
               >
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center text-mono">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-[#C0823E] font-bold">
-                      {lang === "DE" ? "Dauer: ca. 3 Min." : "Duration: approx. 3 Min."}
+                  <div className="flex justify-between items-baseline gap-4 font-sans text-[11px] text-[#63636B]">
+                    <span className="font-medium text-[#8F5E27] tracking-[0.06em]">
+                      {lang === "DE" ? "Dauer: ca. 3 Min." : "Duration: approx. 3 min."}
                     </span>
-                    <span className="bg-[#FAF8F4] px-2 py-0.5 rounded border border-charcoal/5 font-mono text-[9px] uppercase tracking-wider text-charcoal/60">
+                    <span className="tracking-[0.08em] uppercase">
                       Executive Check
                     </span>
                   </div>
-                  <h4 className="font-serif text-lg font-semibold text-charcoal group-hover:text-brand-red transition-colors">
+                  <h3 className="font-serif text-[1.35rem] font-normal text-charcoal group-hover:text-[#8F5E27] transition-colors leading-snug">
                     {c.title[lang]}
-                  </h4>
-                  <p className="font-sans text-xs text-charcoal/70 leading-relaxed font-normal">
+                  </h3>
+                  <p className="font-sans text-[14px] text-[#3A3A40] leading-[1.65]">
                     {c.description[lang]}
                   </p>
                 </div>
 
                 <div className="pt-6">
                   <button
+                    type="button"
                     onClick={() => handleSelectCheck(c.id)}
-                    className="w-full py-2.5 bg-[#FAF8F4] hover:bg-brand-red hover:text-white border border-charcoal/10 transition-all font-mono text-[10px] uppercase tracking-widest font-bold text-charcoal flex justify-between items-center px-4 cursor-pointer"
+                    className="w-full min-h-[44px] py-2.5 bg-paper-light hover:bg-charcoal hover:text-paper-light border border-charcoal/15 transition-colors font-sans text-[12.5px] font-medium tracking-[0.02em] text-charcoal flex justify-between items-center px-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
                   >
                     <span>{lang === "DE" ? "Check starten" : "Start check"}</span>
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -1021,34 +1022,35 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
 
       {/* ACTIVE QUESTION FLOW */}
       {activeCheckId && !showingResult && (
-        <div className="max-w-3xl mx-auto py-6 animate-fade-in select-none">
+        <div className="max-w-3xl mx-auto py-6 select-none">
           {/* Progress Indicator */}
-          <div className="relative w-full h-[2px] bg-charcoal/5 mb-8">
+          <div className="relative w-full h-[2px] bg-charcoal/10 mb-8" role="progressbar" aria-valuenow={currentQuestionIndex + 1} aria-valuemin={1} aria-valuemax={activeCheck.questions.length}>
             <div 
-              className="absolute left-0 top-0 h-full bg-[#C0823E] transition-all duration-300"
+              className="absolute left-0 top-0 h-full bg-[#8F5E27] transition-all duration-300"
               style={{ width: `${((currentQuestionIndex + 1) / activeCheck.questions.length) * 100}%` }}
             />
-            <div className="absolute right-0 -top-6 font-mono text-[9px] text-[#C0823E] tracking-widest uppercase font-bold">
+            <div className="absolute right-0 -top-6 font-sans text-[11.5px] font-medium text-[#8F5E27] tabular-nums">
               {lang === "DE" ? "Frage" : "Question"} {currentQuestionIndex + 1} / {activeCheck.questions.length}
             </div>
           </div>
 
           <div className="space-y-6">
-            <h3 className="font-serif text-lg sm:text-xl font-semibold text-charcoal tracking-tight leading-relaxed">
+            <h2 className="font-serif text-[1.5rem] sm:text-[1.75rem] font-normal text-charcoal tracking-[-0.015em] leading-[1.3]">
               {currentQuestion?.questionText[lang]}
-            </h3>
+            </h2>
 
             <div className="space-y-3 pt-2">
               {currentQuestion?.options.map((opt) => (
                 <button
+                  type="button"
                   key={opt.key}
                   onClick={() => handleAnswer(currentQuestion.id, opt.key)}
-                  className="w-full text-left p-4 bg-white hover:bg-[#FAF8F4] border border-charcoal/10 hover:border-[#C0823E] rounded-none transition-all duration-200 flex items-start gap-4 group cursor-pointer focus:outline-none"
+                  className="w-full text-left p-4 bg-white hover:bg-paper-light border border-charcoal/12 hover:border-[#8F5E27] min-h-[48px] transition-colors flex items-start gap-4 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
                 >
-                  <span className="w-6 h-6 rounded-full bg-stone-50 group-hover:bg-charcoal group-hover:text-white border border-charcoal/10 text-xs font-mono font-bold flex items-center justify-center transition-all shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-paper-light group-hover:bg-charcoal group-hover:text-paper-light border border-charcoal/15 text-[11px] font-sans font-semibold flex items-center justify-center transition-colors shrink-0 mt-0.5 tabular-nums">
                     {opt.key}
                   </span>
-                  <span className="text-sm font-sans text-charcoal/80 font-normal leading-relaxed group-hover:text-charcoal transition-colors">
+                  <span className="text-[14.5px] font-sans text-[#3A3A40] leading-[1.6] group-hover:text-charcoal transition-colors">
                     {opt.text[lang]}
                   </span>
                 </button>
@@ -1058,10 +1060,11 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
             {currentQuestionIndex > 0 && (
               <div className="pt-4 flex justify-start">
                 <button
+                  type="button"
                   onClick={handlePreviousQuestion}
-                  className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-charcoal/40 bg-transparent border-none p-0 cursor-pointer hover:text-charcoal transition-colors"
+                  className="inline-flex items-center gap-1.5 font-sans text-[12.5px] font-medium text-[#525259] bg-transparent border-none p-0 min-h-[36px] cursor-pointer hover:text-charcoal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
                 >
-                  <ChevronRight className="h-3 w-3 rotate-180" />
+                  <ChevronRight className="h-3.5 w-3.5 rotate-180" aria-hidden="true" />
                   <span>{lang === "DE" ? "Vorherige Frage" : "Previous question"}</span>
                 </button>
               </div>
@@ -1072,56 +1075,58 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
 
       {/* THE COMPACT EXECUTIVE BRIEFING RESULT SCREEN */}
       {activeCheckId && showingResult && rc && (
-        <div id="briefing-print-area" className="max-w-4xl mx-auto space-y-8 animate-fade-in bg-white border border-charcoal/15 p-6 sm:p-8 md:p-10 shadow-sm print:shadow-none print:border-none">
+        <div id="briefing-print-area" className="max-w-4xl mx-auto space-y-8 bg-white border border-charcoal/15 p-6 sm:p-8 md:p-10 print:shadow-none print:border-none">
           
           {/* Header area */}
-          <div className="border-b border-charcoal/10 pb-6 flex flex-col sm:flex-row justify-between items-start gap-4">
-            <div className="space-y-1">
-              <span className="font-mono text-[9px] tracking-widest text-charcoal/40 uppercase font-bold">[ VARDA LEGAL NAVIGATOR BRIEFING ]</span>
-              <h2 className="font-serif text-3xl font-medium tracking-tight text-charcoal leading-none">
+          <div className="border-b border-charcoal/12 pb-6 flex flex-col sm:flex-row justify-between items-start gap-4">
+            <div className="space-y-1.5">
+              <span className="font-sans text-[11px] font-medium tracking-[0.14em] text-[#63636B] uppercase block">Varda Legal Navigator Briefing</span>
+              <h2 className="font-serif text-[2rem] font-normal tracking-[-0.015em] text-charcoal leading-tight">
                 Executive Briefing
               </h2>
-              <div className="font-mono text-[10px] text-[#C0823E] font-bold">
+              <div className="font-sans text-[13px] text-[#8F5E27] font-medium">
                 {activeCheck?.title[lang]}
               </div>
             </div>
 
-            <div className="flex gap-2 print:hidden select-none">
+            <div className="flex flex-wrap gap-2 print:hidden select-none">
               <button
+                type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center justify-center bg-white border border-charcoal/15 hover:border-charcoal text-charcoal text-[10px] font-mono uppercase tracking-widest px-3.5 py-2 transition-all font-bold cursor-pointer"
+                className="inline-flex items-center justify-center bg-white border border-charcoal/20 hover:border-charcoal text-charcoal text-[12px] font-sans font-medium px-3.5 py-2 min-h-[40px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
               >
-                <Printer className="h-3.5 w-3.5 mr-1.5" />
+                <Printer className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
                 <span>{lang === "DE" ? "Als PDF drucken" : "Print as PDF"}</span>
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setShowingResult(false);
                   setCurrentQuestionIndex(0);
                   setAnswers({});
                   setHandoverSubmitted(false);
                 }}
-                className="inline-flex items-center justify-center bg-white border border-charcoal/15 hover:border-charcoal text-charcoal text-[10px] font-mono uppercase tracking-widest px-3.5 py-2 transition-all font-bold cursor-pointer"
+                className="inline-flex items-center justify-center bg-white border border-charcoal/20 hover:border-charcoal text-charcoal text-[12px] font-sans font-medium px-3.5 py-2 min-h-[40px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27]"
               >
-                <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
+                <RotateCcw className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
                 <span>{lang === "DE" ? "Neu starten" : "Re-evaluate"}</span>
               </button>
             </div>
           </div>
 
-          {/* Signal card */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-[#FAF8F4] border border-charcoal/10 p-5 rounded-none font-sans select-none print:bg-stone-50">
+          {/* Signal card — preserves semantic Green / Yellow / Red result signals */}
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-paper-light border border-charcoal/12 p-5 font-sans select-none print:bg-stone-50">
             <div className="space-y-1 sm:col-span-1 border-b sm:border-b-0 sm:border-r border-charcoal/10 pb-3 sm:pb-0 sm:pr-4">
-              <span className="font-mono text-[9px] uppercase tracking-wider text-charcoal/40 font-bold block">Decision Signal</span>
+              <span className="font-sans text-[11px] uppercase tracking-[0.1em] text-[#63636B] font-medium block">Decision Signal</span>
               <div className="flex items-center gap-2">
-                <span className={`inline-block w-3 h-3 rounded-full border ${
+                <span className={`inline-block w-3 h-3 rounded-full border shrink-0 ${
                   resultSignal === "GREEN" 
                     ? "bg-green-600 border-green-800" 
                     : resultSignal === "YELLOW" 
                       ? "bg-amber-500 border-amber-700" 
                       : "bg-red-600 border-red-800"
-                }`} />
-                <span className="font-mono text-sm uppercase tracking-wider font-bold">
+                }`} aria-hidden="true" />
+                <span className="font-sans text-[13.5px] font-semibold text-charcoal">
                   {resultSignal === "GREEN" ? (lang === "DE" ? "Standard" : "Standard") : 
                    resultSignal === "YELLOW" ? (lang === "DE" ? "Absicherung" : "Safeguard") : 
                    (lang === "DE" ? "Prüfungsbedarf" : "Review Required")}
@@ -1130,26 +1135,26 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
             </div>
 
             <div className="space-y-1 sm:col-span-1 border-b sm:border-b-0 sm:border-r border-charcoal/10 pb-3 sm:pb-0 sm:pl-4 sm:pr-4">
-              <span className="font-mono text-[9px] uppercase tracking-wider text-charcoal/40 font-bold block">
+              <span className="font-sans text-[11px] uppercase tracking-[0.1em] text-[#63636B] font-medium block">
                 {lang === "DE" ? "Standardnähe" : "Standard Context"}
               </span>
-              <span className="font-sans text-sm font-semibold text-charcoal">
+              <span className="font-sans text-[14px] font-semibold text-charcoal">
                 {rc.standard[lang]}
               </span>
             </div>
 
             <div className="space-y-1 sm:col-span-1 border-b sm:border-b-0 sm:border-r border-charcoal/10 pb-3 sm:pb-0 sm:pl-4 sm:pr-4">
-              <span className="font-mono text-[9px] uppercase tracking-wider text-charcoal/40 font-bold block">
+              <span className="font-sans text-[11px] uppercase tracking-[0.1em] text-[#63636B] font-medium block">
                 {lang === "DE" ? "Eskalationsbedarf" : "Escalation Level"}
               </span>
-              <span className="font-sans text-sm font-semibold text-charcoal">
+              <span className="font-sans text-[14px] font-semibold text-charcoal">
                 {rc.escalation[lang]}
               </span>
             </div>
 
             <div className="space-y-1 sm:col-span-1 sm:pl-4">
-              <span className="font-mono text-[9px] uppercase tracking-wider text-charcoal/40 font-bold block">Status</span>
-              <span className="font-mono text-[10px] text-charcoal/60 leading-relaxed font-semibold">
+              <span className="font-sans text-[11px] uppercase tracking-[0.1em] text-[#63636B] font-medium block">Status</span>
+              <span className="font-sans text-[12.5px] text-[#525259] leading-relaxed font-medium">
                 {lang === "DE" ? "Orientierung, kein Rechtsrat" : "Orientation, not advice"}
               </span>
             </div>
@@ -1157,29 +1162,29 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
 
           {/* Executive Summary */}
           <div className="space-y-3">
-            <h4 className="font-serif text-lg font-semibold text-charcoal border-b border-charcoal/10 pb-1">
+            <h3 className="font-serif text-[1.25rem] font-normal text-charcoal border-b border-charcoal/12 pb-1.5">
               {lang === "DE" ? "Zusammenfassung" : "Executive Summary"}
-            </h4>
-            <div className="font-sans text-sm sm:text-base text-charcoal/85 leading-relaxed bg-[#FAF8F4]/50 p-4 border border-charcoal/5 font-normal">
-              {rc.title[lang]} — {rc.summary[lang]}
+            </h3>
+            <div className="font-sans text-[14.5px] sm:text-[15.5px] text-[#3A3A40] leading-[1.68] bg-paper-light/70 p-4 sm:p-5 border border-charcoal/8">
+              <strong className="font-semibold text-charcoal">{rc.title[lang]}</strong> — {rc.summary[lang]}
             </div>
           </div>
 
           {/* User inputs summary */}
           <div className="space-y-3 select-none">
-            <h4 className="font-serif text-lg font-semibold text-charcoal border-b border-charcoal/10 pb-1">
+            <h3 className="font-serif text-[1.25rem] font-normal text-charcoal border-b border-charcoal/12 pb-1.5">
               {lang === "DE" ? "Ihre Angaben" : "Your inputs"}
-            </h4>
-            <div className="space-y-2 font-sans text-xs">
+            </h3>
+            <div className="space-y-1 font-sans text-[13.5px]">
               {activeCheck?.questions.map((q, idx) => {
                 const userKey = answers[q.id];
                 const matchedOption = q.options.find(o => o.key === userKey);
                 return (
-                  <div key={q.id} className="flex justify-between items-baseline gap-4 py-1.5 border-b border-stone-100 last:border-none">
-                    <span className="text-charcoal/50 pr-4">
+                  <div key={q.id} className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-4 py-2 border-b border-charcoal/8 last:border-none">
+                    <span className="text-[#525259] sm:pr-4">
                       {idx + 1}. {q.questionText[lang]}
                     </span>
-                    <span className="font-semibold text-charcoal text-right">
+                    <span className="font-medium text-charcoal sm:text-right">
                       {matchedOption?.text[lang]} ({userKey})
                     </span>
                   </div>
@@ -1190,165 +1195,170 @@ export default function VardaNavigator({ lang, onNavigateToConsult, onGoBack }: 
 
           {/* Next Steps */}
           <div className="space-y-3">
-            <h4 className="font-serif text-lg font-semibold text-charcoal border-b border-charcoal/10 pb-1">
+            <h3 className="font-serif text-[1.25rem] font-normal text-charcoal border-b border-charcoal/12 pb-1.5">
               {lang === "DE" ? "Typische nächste Schritte" : "Typical next steps"}
-            </h4>
-            <ol className="list-decimal list-inside space-y-2 font-sans text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+            </h3>
+            <ol className="list-decimal list-inside space-y-2 font-sans text-[14.5px] text-[#3A3A40] leading-[1.65]">
               {rc.steps.map((st, i) => (
-                <li key={i} className="pl-2">
-                  <span className="font-sans text-charcoal/75">{st[lang]}</span>
+                <li key={i} className="pl-1">
+                  <span>{st[lang]}</span>
                 </li>
               ))}
             </ol>
           </div>
 
           {/* Not reviewed section */}
-          <div className="space-y-3 select-none">
-            <h4 className="font-serif text-lg font-semibold text-charcoal border-b border-charcoal/10 pb-1">
+          <div className="space-y-2.5 select-none">
+            <h3 className="font-serif text-[1.25rem] font-normal text-charcoal border-b border-charcoal/12 pb-1.5">
               {lang === "DE" ? "Nicht geprüft" : "Not reviewed"}
-            </h4>
-            <p className="font-sans text-xs text-charcoal/65 leading-relaxed">
+            </h3>
+            <p className="font-sans text-[13.5px] text-[#525259] leading-[1.65]">
               {rc.exclude[lang]}
             </p>
           </div>
 
           {/* When Varda should review */}
-          <div className="space-y-3">
-            <h4 className="font-serif text-lg font-semibold text-charcoal border-b border-charcoal/10 pb-1">
+          <div className="space-y-2.5">
+            <h3 className="font-serif text-[1.25rem] font-normal text-charcoal border-b border-charcoal/12 pb-1.5">
               {lang === "DE" ? "Wann Varda prüfen sollte" : "When Varda should review"}
-            </h4>
-            <p className="font-sans text-xs sm:text-sm text-charcoal/80 leading-relaxed font-normal">
+            </h3>
+            <p className="font-sans text-[14.5px] text-[#3A3A40] leading-[1.65]">
               {rc.whenVarda[lang]}
             </p>
           </div>
 
           {/* Public Preview Disclaimer inside briefing */}
-          <div className="p-3 bg-[#FAF8F4] border border-charcoal/10 font-sans text-[10px] sm:text-xs text-charcoal/50 leading-relaxed">
+          <div className="p-3.5 bg-paper-light border border-charcoal/10 font-sans text-[12.5px] text-[#525259] leading-[1.6]">
             {lang === "DE" 
               ? "Public Preview: Der Varda Legal Navigator liefert strukturierte Orientierung anhand typischer Fallgruppen. Er ersetzt keine verbindliche anwaltliche Prüfung des Einzelfalls."
               : "Public preview: The Varda Legal Navigator provides structured orientation based on typical scenarios. It does not replace binding case-specific legal advice."}
           </div>
 
           {/* THE HANDOVER FORM */}
-          <div className="pt-10 border-t border-charcoal/15 print:hidden">
+          <div className="pt-8 border-t border-charcoal/15 print:hidden">
             {!handoverSubmitted ? (
-              <form onSubmit={handleSendHandover} className="space-y-4 max-w-2xl bg-[#FAF8F4]/50 border border-charcoal/10 p-6 sm:p-8 rounded-none">
-                <div className="space-y-1">
-                  <h4 className="font-serif text-lg font-semibold text-charcoal">
+              <form onSubmit={handleSendHandover} className="space-y-5 max-w-2xl bg-paper-light/70 border border-charcoal/12 p-6 sm:p-8">
+                <div className="space-y-1.5">
+                  <h3 className="font-serif text-[1.35rem] font-normal text-charcoal">
                     {lang === "DE" ? "Verbindliche Prüfung anfragen" : "Request binding review"}
-                  </h4>
-                  <p className="font-sans text-xs text-charcoal/65 leading-relaxed">
+                  </h3>
+                  <p className="font-sans text-[13.5px] text-[#525259] leading-[1.6]">
                     {lang === "DE"
                       ? "Nutzen Sie das strukturierte Varda-Handover, um dieses konkrete Briefing direkt an die Kanzlei zu übertragen."
                       : "Use the structured Varda Handover to send this specific briefing directly to the firm."}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 font-sans">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 font-sans">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1 font-bold">Name *</label>
+                    <label htmlFor="nav-handover-name" className="block text-[12px] font-medium text-[#3A3A40] mb-1.5">Name *</label>
                     <input 
+                      id="nav-handover-name"
                       type="text" 
                       required 
                       name="name" 
                       value={handoverForm.name} 
                       onChange={handleFormChange}
-                      className="w-full text-xs p-2.5 bg-white border border-charcoal/10 hover:border-[#C0823E] focus:outline-none focus:border-[#C0823E] rounded-none shadow-sm" 
+                      className="w-full text-[14px] px-3 py-2.5 min-h-[42px] bg-white border border-charcoal/20 hover:border-[#8F5E27] focus:outline-none focus:border-[#8F5E27] focus-visible:ring-2 focus-visible:ring-[#8F5E27]/30 transition-colors" 
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1 font-bold">
+                    <label htmlFor="nav-handover-company" className="block text-[12px] font-medium text-[#3A3A40] mb-1.5">
                       {lang === "DE" ? "Unternehmen *" : "Company *"}
                     </label>
                     <input 
+                      id="nav-handover-company"
                       type="text" 
                       required 
                       name="company" 
                       value={handoverForm.company} 
                       onChange={handleFormChange}
-                      className="w-full text-xs p-2.5 bg-white border border-charcoal/10 hover:border-[#C0823E] focus:outline-none focus:border-[#C0823E] rounded-none shadow-sm" 
+                      className="w-full text-[14px] px-3 py-2.5 min-h-[42px] bg-white border border-charcoal/20 hover:border-[#8F5E27] focus:outline-none focus:border-[#8F5E27] focus-visible:ring-2 focus-visible:ring-[#8F5E27]/30 transition-colors" 
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1 font-bold">Email *</label>
+                    <label htmlFor="nav-handover-email" className="block text-[12px] font-medium text-[#3A3A40] mb-1.5">{lang === "DE" ? "E-Mail *" : "Email *"}</label>
                     <input 
+                      id="nav-handover-email"
                       type="email" 
                       required 
                       name="email" 
                       value={handoverForm.email} 
                       onChange={handleFormChange}
-                      className="w-full text-xs p-2.5 bg-white border border-charcoal/10 hover:border-[#C0823E] focus:outline-none focus:border-[#C0823E] rounded-none shadow-sm" 
+                      className="w-full text-[14px] px-3 py-2.5 min-h-[42px] bg-white border border-charcoal/20 hover:border-[#8F5E27] focus:outline-none focus:border-[#8F5E27] focus-visible:ring-2 focus-visible:ring-[#8F5E27]/30 transition-colors" 
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1 font-bold">
+                    <label htmlFor="nav-handover-phone" className="block text-[12px] font-medium text-[#3A3A40] mb-1.5">
                       {lang === "DE" ? "Telefonnummer" : "Phone number"} ({lang === "DE" ? "optional" : "optional"})
                     </label>
                     <input 
+                      id="nav-handover-phone"
                       type="tel" 
                       name="phone" 
                       value={handoverForm.phone} 
                       onChange={handleFormChange}
-                      className="w-full text-xs p-2.5 bg-white border border-charcoal/10 hover:border-[#C0823E] focus:outline-none focus:border-[#C0823E] rounded-none shadow-sm" 
+                      className="w-full text-[14px] px-3 py-2.5 min-h-[42px] bg-white border border-charcoal/20 hover:border-[#8F5E27] focus:outline-none focus:border-[#8F5E27] focus-visible:ring-2 focus-visible:ring-[#8F5E27]/30 transition-colors" 
                     />
                   </div>
                 </div>
 
                 <div className="font-sans">
-                  <label className="block text-xs font-mono uppercase tracking-wider text-charcoal/60 mb-1 font-bold">
+                  <label htmlFor="nav-handover-note" className="block text-[12px] font-medium text-[#3A3A40] mb-1.5">
                     {lang === "DE" ? "Kurzbeschreibung / Ihre Anmerkung" : "Short note / details"}
                   </label>
                   <textarea 
+                    id="nav-handover-note"
                     name="note" 
                     rows={3} 
                     value={handoverForm.note} 
                     onChange={handleFormChange}
                     placeholder={lang === "DE" ? "Zusätzliche Angaben zur Maßnahme..." : "Additional comments or facts regarding this measure..."}
-                    className="w-full text-xs p-2.5 bg-white border border-charcoal/10 hover:border-[#C0823E] focus:outline-none focus:border-[#C0823E] rounded-none shadow-sm resize-none" 
+                    className="w-full text-[14px] px-3 py-2.5 bg-white border border-charcoal/20 hover:border-[#8F5E27] focus:outline-none focus:border-[#8F5E27] focus-visible:ring-2 focus-visible:ring-[#8F5E27]/30 resize-none transition-colors" 
                   />
                 </div>
 
-                <div className="flex items-start gap-2.5 pt-2 select-none font-sans">
+                <div className="flex items-start gap-2.5 pt-1 select-none font-sans">
                   <input 
                     type="checkbox" 
                     id="consent-agreed" 
                     required 
                     checked={handoverForm.agreed} 
                     onChange={handleCheckboxChange}
-                    className="mt-1 h-3.5 w-3.5 border-charcoal/20 focus:ring-0 text-brand-red rounded-none shadow" 
+                    className="mt-1 h-4 w-4 border-charcoal/30 accent-[#8F5E27] focus-visible:ring-2 focus-visible:ring-[#8F5E27]" 
                   />
-                  <label htmlFor="consent-agreed" className="text-xs text-charcoal/70 leading-relaxed cursor-pointer font-normal">
+                  <label htmlFor="consent-agreed" className="text-[13px] text-[#3A3A40] leading-[1.55] cursor-pointer">
                     {lang === "DE" 
                       ? "Ich möchte, dass Varda Legal diesen Vorgang für eine mögliche verbindliche Prüfung kontaktiert."
                       : "I would like Varda Legal to contact me regarding a possible binding review."}
                   </label>
                 </div>
 
-                <div className="p-3 bg-stone-50 border border-charcoal/5 font-sans text-[10px] text-charcoal/60 leading-normal">
+                <div className="p-3.5 bg-white border border-charcoal/10 font-sans text-[12px] text-[#525259] leading-[1.55]">
                   {lang === "DE"
                     ? "Durch Absenden entsteht noch kein Mandat. Varda Legal prüft zunächst, ob eine Beratung übernommen werden kann."
                     : "Submitting this form does not create an attorney-client relationship. Varda Legal will first assess whether it can take on the matter."}
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <button
                     type="submit"
-                    className="px-6 py-3 bg-brand-red text-white hover:bg-brand-red/95 font-mono text-[10px] uppercase tracking-wider font-bold transition-all shadow-md cursor-pointer rounded-none border-none"
+                    className="px-6 py-3 min-h-[44px] bg-charcoal text-paper-light hover:bg-[#8F5E27] font-sans text-[13px] font-medium tracking-[0.02em] transition-colors cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
                   >
                     {lang === "DE" ? "Verbindliche Prüfung anfragen" : "Request binding review"}
                   </button>
                 </div>
               </form>
             ) : (
-              <div className="max-w-xl bg-green-50 border border-green-200 p-6 sm:p-8 font-sans text-sm text-green-900 animate-fade-in rounded-none shadow-sm">
+              <div className="max-w-xl bg-green-50 border border-green-200 p-6 sm:p-8 font-sans text-sm text-green-900">
                 <div className="flex gap-3">
-                  <Check className="h-5 w-5 text-green-700 shrink-0 mt-0.5" />
+                  <Check className="h-5 w-5 text-green-700 shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="space-y-2">
-                    <h5 className="font-semibold">{lang === "DE" ? "Vielen Dank" : "Thank you"}</h5>
-                    <p className="text-xs sm:text-sm text-green-800 leading-relaxed font-normal">
+                    <h4 className="font-semibold">{lang === "DE" ? "Vielen Dank" : "Thank you"}</h4>
+                    <p className="text-[13.5px] sm:text-sm text-green-800 leading-[1.6]">
                       {lang === "DE"
                         ? "Vielen Dank. Wir haben Ihre Anfrage erhalten. Varda Legal meldet sich bei Ihnen, um zu klären, ob und in welchem Umfang eine verbindliche Prüfung übernommen werden kann."
                         : "Thank you. We have received your request. Varda Legal will contact you to clarify whether and to what extent a binding review can be provided."}

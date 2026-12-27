@@ -12,6 +12,10 @@ export interface VardaPageMetadata {
   hreflangDe: string;
   hreflangEn: string;
   hreflangXDefault: string;
+  ogImageUrl: string;
+  ogImageWidth: number;
+  ogImageHeight: number;
+  ogImageAlt: string;
 }
 
 export const siteMetadata: Record<Language, VardaPageMetadata> = {
@@ -25,7 +29,11 @@ export const siteMetadata: Record<Language, VardaPageMetadata> = {
     canonicalUrl: "https://vardalegal.com/",
     hreflangDe: "https://vardalegal.com/",
     hreflangEn: "https://vardalegal.com/en/",
-    hreflangXDefault: "https://vardalegal.com/"
+    hreflangXDefault: "https://vardalegal.com/",
+    ogImageUrl: "https://vardalegal.com/social/og-home-de.jpg",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: "Varda Legal – Klarheit. Sicherheit. Ruhe. Corporate & M&A, Startups und Scale-ups mit Dr. Konstantin Filbinger."
   },
   EN: {
     lang: "EN",
@@ -37,7 +45,11 @@ export const siteMetadata: Record<Language, VardaPageMetadata> = {
     canonicalUrl: "https://vardalegal.com/en/",
     hreflangDe: "https://vardalegal.com/",
     hreflangEn: "https://vardalegal.com/en/",
-    hreflangXDefault: "https://vardalegal.com/"
+    hreflangXDefault: "https://vardalegal.com/",
+    ogImageUrl: "https://vardalegal.com/social/og-home-en.jpg",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: "Varda Legal – Clarity. Confidence. Calm. Corporate & M&A, startups and scale-ups with Dr Konstantin Filbinger."
   }
 };
 
@@ -52,7 +64,11 @@ export const contractReviewMetadata: Record<Language, VardaPageMetadata> = {
     canonicalUrl: "https://vardalegal.com/vertragspruefung/",
     hreflangDe: "https://vardalegal.com/vertragspruefung/",
     hreflangEn: "https://vardalegal.com/en/contract-review/",
-    hreflangXDefault: "https://vardalegal.com/vertragspruefung/"
+    hreflangXDefault: "https://vardalegal.com/vertragspruefung/",
+    ogImageUrl: "https://vardalegal.com/social/og-contract-review-de.jpg",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: "Varda Legal Vertragsprüfung – Mit KI erstellt. Anwaltlich geprüft. Dr. Konstantin Filbinger."
   },
   EN: {
     lang: "EN",
@@ -64,7 +80,11 @@ export const contractReviewMetadata: Record<Language, VardaPageMetadata> = {
     canonicalUrl: "https://vardalegal.com/en/contract-review/",
     hreflangDe: "https://vardalegal.com/vertragspruefung/",
     hreflangEn: "https://vardalegal.com/en/contract-review/",
-    hreflangXDefault: "https://vardalegal.com/vertragspruefung/"
+    hreflangXDefault: "https://vardalegal.com/vertragspruefung/",
+    ogImageUrl: "https://vardalegal.com/social/og-contract-review-en.jpg",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: "Varda Legal Contract Review – Drafted with AI. Reviewed by a lawyer. Dr Konstantin Filbinger."
   }
 };
 
@@ -134,13 +154,32 @@ export interface StaticPageContent {
   contactAddressTitle: string;
   contactAddressLines: string[];
   contactEmailTitle: string;
+  contactEmailLabel: string;
   contactEmail: string;
   contactEmailNote: string;
+  contactPhoneLabel: string;
+  contactPhoneDisplay: string;
+  contactPhoneHref: string;
+  contactWhatsappLabel: string;
+  contactWhatsappDisplay: string;
+  contactWhatsappHref: string;
+  contactWhatsappNotice: string;
+  contactConfidentialityNote: string;
   footerTagline: string;
   footerAddress: string;
   footerBarNote: string;
   footerCopyright: string;
 }
+
+export const VARDA_CONTACT_CHANNELS = {
+  email: "info@vardalegal.com",
+  emailDisplayObfuscated: "info[at]vardalegal.com",
+  emailHref: "mailto:info@vardalegal.com",
+  phoneDisplay: "+49 155 60961182",
+  phoneHref: "tel:+4915560961182",
+  whatsappDisplay: "+49 176 51056043",
+  whatsappHref: "https://wa.me/4917651056043"
+} as const;
 
 export const staticContentData: Record<Language, StaticPageContent> = {
   DE: {
@@ -294,8 +333,17 @@ export const staticContentData: Record<Language, StaticPageContent> = {
     contactAddressTitle: "KANZLEISITZ",
     contactAddressLines: ["Auenstraße 21", "80469 München", "Deutschland"],
     contactEmailTitle: "DIREKTE E-MAIL",
+    contactEmailLabel: "E-Mail",
     contactEmail: "info@vardalegal.com",
     contactEmailNote: "Senden Sie uns Ihre Anfrage direkt per E-Mail. Wir antworten in der Regel innerhalb von 24 Stunden.",
+    contactPhoneLabel: "Telefon",
+    contactPhoneDisplay: VARDA_CONTACT_CHANNELS.phoneDisplay,
+    contactPhoneHref: VARDA_CONTACT_CHANNELS.phoneHref,
+    contactWhatsappLabel: "WhatsApp",
+    contactWhatsappDisplay: VARDA_CONTACT_CHANNELS.whatsappDisplay,
+    contactWhatsappHref: VARDA_CONTACT_CHANNELS.whatsappHref,
+    contactWhatsappNotice: "WhatsApp für allgemeine Kontaktanfragen und Terminabstimmungen. Bitte übermitteln Sie darüber keine vertraulichen Informationen oder Mandatsunterlagen.",
+    contactConfidentialityNote: "Bitte übermitteln Sie vertrauliche Vertragsunterlagen erst nach vorheriger Abstimmung.",
     footerTagline: "Rechtsanwalt Dr. Konstantin Filbinger · Corporate & M&A für Gründer und Wachstumsunternehmen.",
     footerAddress: "Auenstraße 21, 80469 München, Deutschland",
     footerBarNote: "Dr. Konstantin Filbinger ist als Rechtsanwalt in der Bundesrepublik Deutschland zugelassen und Mitglied der Rechtsanwaltskammer für den Oberlandesgerichtsbezirk München.",
@@ -452,8 +500,17 @@ export const staticContentData: Record<Language, StaticPageContent> = {
     contactAddressTitle: "OFFICE LOCATION",
     contactAddressLines: ["Auenstraße 21", "80469 Munich", "Germany"],
     contactEmailTitle: "DIRECT EMAIL",
+    contactEmailLabel: "Email",
     contactEmail: "info@vardalegal.com",
     contactEmailNote: "Send us your inquiry directly via email. We typically respond within 24 hours.",
+    contactPhoneLabel: "Phone",
+    contactPhoneDisplay: VARDA_CONTACT_CHANNELS.phoneDisplay,
+    contactPhoneHref: VARDA_CONTACT_CHANNELS.phoneHref,
+    contactWhatsappLabel: "WhatsApp",
+    contactWhatsappDisplay: VARDA_CONTACT_CHANNELS.whatsappDisplay,
+    contactWhatsappHref: VARDA_CONTACT_CHANNELS.whatsappHref,
+    contactWhatsappNotice: "WhatsApp is available for general enquiries and appointment arrangements. Please do not send confidential information or engagement-related documents through this channel.",
+    contactConfidentialityNote: "Please arrange the secure transmission of confidential contract documents with us in advance.",
     footerTagline: "Dr Konstantin Filbinger · Corporate & M&A for founders and growth companies.",
     footerAddress: "Auenstraße 21, 80469 Munich, Germany",
     footerBarNote: "Dr Konstantin Filbinger is admitted to the German bar (Rechtsanwalt, Germany) and is a member of the Munich Bar Association.",
@@ -492,7 +549,7 @@ export function buildJsonLdSchema(lang: Language): object {
           "addressRegion": "Bayern",
           "addressCountry": "DE"
         },
-        "telephone": "+49 89 21530930",
+        "telephone": VARDA_CONTACT_CHANNELS.phoneDisplay,
         "email": "info@vardalegal.com",
         "founder": {
           "@type": "Person",
@@ -584,6 +641,9 @@ function renderStaticFooterHtml(lang: Language, pageKind: "home" | "contract-rev
         </nav>
         ${renderStaticLanguageNav(lang, pageKind)}
         <p>VARDA LEGAL — ${d.footerTagline}</p>
+        <p>${d.contactEmailLabel}: <a href="mailto:${d.contactEmail}">${d.contactEmail}</a></p>
+        <p>${d.contactPhoneLabel}: <a href="${d.contactPhoneHref}">${d.contactPhoneDisplay}</a></p>
+        <p>${d.contactWhatsappLabel}: <a href="${d.contactWhatsappHref}" rel="noopener noreferrer">${d.contactWhatsappDisplay}</a></p>
         <p>${d.footerAddress}</p>
         <p>${d.footerBarNote}</p>
         <p>${d.footerCopyright}</p>
@@ -704,7 +764,11 @@ export function renderStaticHtmlForLanguage(lang: Language): string {
             <h3>${isDe ? 'Direkter Kontakt' : 'Direct Contact'}: ${d.contactDirectName}</h3>
             <p>${d.contactDirectNote}</p>
             <p>${d.contactAddressTitle}: ${d.contactAddressLines.join(', ')}</p>
-            <p>E-Mail: <a href="mailto:${d.contactEmail}">${d.contactEmail}</a></p>
+            <p>${d.contactEmailLabel}: <a href="mailto:${d.contactEmail}">${d.contactEmail}</a></p>
+            <p>${d.contactPhoneLabel}: <a href="${d.contactPhoneHref}">${d.contactPhoneDisplay}</a></p>
+            <p>${d.contactWhatsappLabel}: <a href="${d.contactWhatsappHref}" rel="noopener noreferrer">${d.contactWhatsappDisplay}</a></p>
+            <p>${d.contactWhatsappNotice}</p>
+            <p>${d.contactConfidentialityNote}</p>
           </div>
         </section>
       </main>
@@ -741,6 +805,7 @@ export function buildContractReviewJsonLdSchema(lang: Language): object {
         "description": isDe
           ? "Wirtschaftskanzlei in München. Persönliche rechtliche Beratung für Unternehmen, Gründer und Gesellschafter."
           : "Commercial law boutique based in Munich, Germany. Personal legal advice for businesses, founders and shareholders.",
+        "telephone": VARDA_CONTACT_CHANNELS.phoneDisplay,
         "email": "info@vardalegal.com",
         "address": {
           "@type": "PostalAddress",
@@ -899,18 +964,6 @@ export function renderContractReviewStaticHtmlForLanguage(lang: Language): strin
   const isDe = lang === "DE";
   const homeBase = isDe ? "/" : "/en/";
 
-  const redlineHtml = c.example.redlineSegments
-    .map((segment) => {
-      if (segment.type === "del") {
-        return `<del>${segment.content}</del>`;
-      }
-      if (segment.type === "ins") {
-        return `<ins>${segment.content}</ins>`;
-      }
-      return segment.content;
-    })
-    .join("");
-
   return `
       ${renderStaticHeaderHtml(lang, "contract-review")}
 
@@ -955,25 +1008,7 @@ export function renderContractReviewStaticHtmlForLanguage(lang: Language): strin
           </ol>
         </section>
 
-        <!-- Section 04: Example -->
-        <section id="beispiel" aria-labelledby="beispiel-heading">
-          <p>${c.example.label}</p>
-          <h2 id="beispiel-heading">${c.example.heading}</h2>
-          <p>${c.example.context}</p>
-          <div>
-            <h3>${c.example.originalLabel}</h3>
-            <p>${c.example.originalDraft}</p>
-          </div>
-          <div>
-            <h3>${c.example.redlineLabel}</h3>
-            <p>${redlineHtml}</p>
-          </div>
-          <h3>${c.example.explanationHeading}</h3>
-          ${c.example.explanationParagraphs.map((p) => `<p>${p}</p>`).join('\n          ')}
-          <p>${c.example.note}</p>
-        </section>
-
-        <!-- Section 05: Types of Contracts -->
+        <!-- Section 04: Types of Contracts -->
         <section id="vertragsarten" aria-labelledby="vertragsarten-heading">
           <p>${c.contractTypes.label}</p>
           <h2 id="vertragsarten-heading">${c.contractTypes.heading}</h2>
@@ -984,7 +1019,7 @@ export function renderContractReviewStaticHtmlForLanguage(lang: Language): strin
           <p>${c.contractTypes.closing}</p>
         </section>
 
-        <!-- Section 06: Fees -->
+        <!-- Section 05: Fees -->
         <section id="honorar" aria-labelledby="honorar-heading">
           <p>${c.fees.label}</p>
           <h2 id="honorar-heading">${c.fees.heading}</h2>
@@ -1002,7 +1037,7 @@ export function renderContractReviewStaticHtmlForLanguage(lang: Language): strin
           <p>${c.fees.closing}</p>
         </section>
 
-        <!-- Section 07: Process -->
+        <!-- Section 06: Process -->
         <section id="ablauf" aria-labelledby="ablauf-heading">
           <p>${c.process.label}</p>
           <h2 id="ablauf-heading">${c.process.heading}</h2>
@@ -1019,7 +1054,7 @@ export function renderContractReviewStaticHtmlForLanguage(lang: Language): strin
           </ol>
         </section>
 
-        <!-- Section 08: Your Lawyer -->
+        <!-- Section 07: Your Lawyer -->
         <section id="ansprechpartner" aria-labelledby="ansprechpartner-heading">
           <p>${c.partner.label}</p>
           <h2 id="ansprechpartner-heading">${c.partner.heading}</h2>
@@ -1028,7 +1063,7 @@ export function renderContractReviewStaticHtmlForLanguage(lang: Language): strin
           <p><a href="${homeBase}#konstantin">${c.partner.profileLinkLabel}</a></p>
         </section>
 
-        <!-- Section 09: Frequently Asked Questions -->
+        <!-- Section 08: Frequently Asked Questions -->
         <section id="haeufige-fragen" aria-labelledby="faq-heading">
           <p>${c.faq.label}</p>
           <h2 id="faq-heading">${c.faq.heading}</h2>
@@ -1043,7 +1078,7 @@ export function renderContractReviewStaticHtmlForLanguage(lang: Language): strin
             .join('')}
         </section>
 
-        <!-- Section 10: Contact -->
+        <!-- Section 09: Contact -->
         <section id="vertragspruefung-kontakt" aria-labelledby="vertragspruefung-kontakt-heading">
           <p>${c.contact.label}</p>
           <h2 id="vertragspruefung-kontakt-heading">${c.contact.heading}</h2>
@@ -1052,6 +1087,9 @@ export function renderContractReviewStaticHtmlForLanguage(lang: Language): strin
           <div>
             <p><strong>${c.contact.name}</strong> · ${c.contact.role}</p>
             <p>${c.contact.emailLabel}: <a href="mailto:${c.contact.email}">${c.contact.email}</a></p>
+            <p>${c.contact.phoneLabel}: <a href="${c.contact.phoneHref}">${c.contact.phoneDisplay}</a></p>
+            <p>${c.contact.whatsappLabel}: <a href="${c.contact.whatsappHref}" rel="noopener noreferrer">${c.contact.whatsappDisplay}</a></p>
+            <p>${c.contact.whatsappNotice}</p>
             <p>${c.contact.addressLabel}: ${c.contact.addressLines.join(', ')}</p>
           </div>
           <p>${c.contact.closingNote}</p>

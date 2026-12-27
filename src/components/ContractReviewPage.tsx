@@ -1,14 +1,18 @@
 import React, { useState } from "react";
 import { motion } from "motion/react";
-import { Mail, Copy, Check, ChevronDown, MapPin } from "lucide-react";
+import { Copy, Check, ChevronDown, ArrowUpRight, ArrowRight } from "lucide-react";
 import { Language } from "../types";
 import { contractReviewContent } from "../contractReviewContent";
-import konstiClarity from "../assets/images/konsticlarity.png";
+import vardaContractReviewImage from "../assets/images/varda-contract-review.png";
+import vardaContractReview640 from "../assets/images/optimized/varda-contract-review-640w.webp";
+import vardaContractReview1122 from "../assets/images/optimized/varda-contract-review-1122w.webp";
 
 interface ContractReviewPageProps {
   lang: Language;
   onNavigateHome?: (e: React.MouseEvent<HTMLAnchorElement>, hash?: string) => void;
 }
+
+const stripSectionNum = (label: string) => label.replace(/^\d+\s*\/\s*/, "");
 
 export default function ContractReviewPage({ lang, onNavigateHome }: ContractReviewPageProps) {
   const c = contractReviewContent[lang];
@@ -50,20 +54,25 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
   return (
     <div className="relative">
       {/* =========================================================================
-          SECTION 01 — HERO
+          SECTION 01 — HERO (Offer, Entry Price & Contact Immediately Visible)
           ========================================================================= */}
       <motion.section
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
         aria-labelledby="contract-review-heading"
-        className="py-12 md:py-20 border-b border-charcoal/10 relative"
+        className="scroll-mt-24 bg-paper-light pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-10 lg:pb-16 relative"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Breadcrumb (EN), Editorial Label, Heading, Subheading, Body */}
-          <div className="lg:col-span-7 space-y-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-paper-light border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FAF8F4] [clip-path:inset(0_-100vmax)]"
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-10 lg:gap-12 xl:gap-16 items-start">
+          {/* Left Column: Service Proposition, Integrated Entry Fee & Contact */}
+          <div className="flex flex-col lg:pr-2 xl:pr-6">
             {c.hero.breadcrumb && (
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-charcoal/40">
+              <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.14em] text-[#63636B]">
                 <a
                   href={lang === "EN" ? "/en/" : "/"}
                   onClick={(e) => onNavigateHome?.(e, "#home")}
@@ -71,123 +80,149 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
                 >
                   {c.hero.breadcrumb.homeLabel}
                 </a>
-                <span>/</span>
-                <span className="text-[#C0823E] font-semibold">
+                <span aria-hidden="true">/</span>
+                <span className="text-[#8F5E27] font-medium">
                   {c.hero.breadcrumb.currentLabel}
                 </span>
-              </div>
+              </nav>
             )}
 
-            <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#C0823E] uppercase font-bold">
-              <span className="w-1.5 h-1.5 bg-[#C0823E]" />
-              <span>{c.hero.label}</span>
-            </div>
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {c.hero.label}
+            </p>
 
             <h1
               id="contract-review-heading"
-              className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-charcoal leading-[1.08] tracking-tight"
+              className="mt-4 sm:mt-5 font-serif text-[2.375rem] sm:text-[3rem] lg:text-[3.5rem] xl:text-[4rem] font-normal text-charcoal leading-[1.06] tracking-[-0.02em] text-balance"
             >
               {c.hero.headingLines[0]}
               <br />
               {c.hero.headingLines[1]}
             </h1>
 
-            <p className="font-serif text-xl sm:text-2xl md:text-3xl text-charcoal/85 font-normal tracking-wide">
+            <p className="mt-4 font-serif italic text-[1.35rem] sm:text-[1.6rem] lg:text-[1.75rem] text-charcoal/85 font-normal leading-[1.3]">
               {c.hero.subheading}
             </p>
 
-            <div className="pt-6 border-t border-charcoal/10 space-y-5 font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-[600px]">
+            <div className="mt-6 space-y-3.5 font-sans text-[15px] sm:text-[16px] text-[#3A3A40] leading-[1.66] max-w-[52ch]">
               <p>{c.hero.body[0]}</p>
               <p>{c.hero.body[1]}</p>
-              <p className="text-charcoal font-medium pt-1">{c.hero.body[2]}</p>
+              <p className="text-charcoal font-medium">{c.hero.body[2]}</p>
+            </div>
+
+            {/* Integrated Commercial Strip: Entry Fee + Direct Contact */}
+            <div className="mt-8 pt-6 border-t border-charcoal/15 grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-6 sm:gap-10 items-start">
+              <div className="space-y-1.5">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#8F5E27] block">
+                  {c.hero.feeLabel}
+                </span>
+                <p className="font-serif text-[1.5rem] sm:text-[1.75rem] font-normal text-charcoal leading-tight whitespace-nowrap">
+                  {c.hero.feeValue}
+                </p>
+              </div>
+
+              <div className="sm:border-l sm:border-charcoal/12 sm:pl-10 space-y-1.5">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#8F5E27] block">
+                  {c.hero.contactLabel}
+                </span>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <a
+                    href={`mailto:${c.hero.email}`}
+                    className="group inline-flex items-baseline gap-1.5 font-serif text-[1.375rem] sm:text-[1.55rem] font-normal text-charcoal hover:text-[#8F5E27] border-b border-charcoal/35 hover:border-[#8F5E27] pb-0.5 transition-colors select-all break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
+                  >
+                    <span>{c.hero.email}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 translate-y-0.5 text-charcoal/50 group-hover:text-[#8F5E27] transition-colors" aria-hidden="true" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyEmail("hero")}
+                    aria-label={c.hero.copyAriaLabel}
+                    className="inline-flex items-center gap-1.5 border border-charcoal/20 hover:border-[#8F5E27] bg-transparent hover:bg-white px-2.5 py-1.5 min-h-[34px] font-sans text-[11px] uppercase tracking-[0.12em] font-medium text-[#525259] hover:text-[#8F5E27] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
+                  >
+                    {copiedSource === "hero" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#8F5E27]" aria-hidden="true" />
+                        <span>{c.hero.copiedLabel}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{c.hero.copyLabel}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
             </div>
 
             {c.hero.trustLine && (
-              <div className="pt-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-charcoal/60 flex items-center gap-2">
-                  <span className="w-1 h-1 rounded-full bg-[#C0823E]" />
-                  <span>{c.hero.trustLine}</span>
-                </p>
-              </div>
+              <p className="mt-6 pt-4 border-t border-charcoal/10 font-sans text-[11.5px] uppercase tracking-[0.12em] text-[#525259]">
+                {c.hero.trustLine}
+              </p>
             )}
           </div>
 
-          {/* Right Column: Fee & Direct Copyable Email */}
-          <div className="lg:col-span-5 space-y-6 lg:pt-2">
-            <div className="border border-charcoal/15 border-t-2 border-t-[#C0823E] bg-white p-6 md:p-8 space-y-3 shadow-2xs">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#C0823E] font-bold block">
-                {c.hero.feeLabel}
-              </span>
-              <p className="font-serif text-2xl sm:text-3xl font-medium text-charcoal tracking-tight">
-                {c.hero.feeValue}
-              </p>
-            </div>
-
-            <div className="border border-charcoal/15 bg-white p-6 md:p-8 space-y-4 shadow-2xs">
-              <div className="flex items-center space-x-2 text-[#C0823E] text-xs font-mono">
-                <Mail className="h-4 w-4" />
-                <span className="uppercase tracking-widest font-bold text-[10px]">
-                  {c.hero.contactLabel}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="font-serif text-xl sm:text-2xl font-bold text-charcoal select-all break-all">
-                  {c.hero.email}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => handleCopyEmail("hero")}
-                  aria-label={c.hero.copyAriaLabel}
-                  className="inline-flex items-center gap-1.5 border border-charcoal/20 hover:border-[#C0823E] bg-[#FAF8F4] hover:bg-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-charcoal/80 hover:text-[#C0823E] transition-colors cursor-pointer shrink-0"
-                >
-                  {copiedSource === "hero" ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#C0823E]" />
-                      <span>{c.hero.copiedLabel}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>{c.hero.copyLabel}</span>
-                    </>
-                  )}
-                </button>
-              </div>
+          {/* Right Column: Unframed Profile Portrait (gazing left toward offer & fee) */}
+          <div className="w-full max-w-[380px] sm:max-w-[420px] lg:max-w-[440px] xl:max-w-[460px] lg:ml-auto mx-auto lg:mx-0">
+            <div className="w-full aspect-[4/5] bg-[#EAE6DE] overflow-hidden">
+              <picture className="block w-full h-full">
+                <source
+                  type="image/webp"
+                  srcSet={`${vardaContractReview640} 640w, ${vardaContractReview1122} 1122w`}
+                  sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 420px, (max-width: 1279px) 440px, 460px"
+                />
+                <img
+                  src={vardaContractReviewImage}
+                  alt={
+                    lang === "DE"
+                      ? "Dr. Konstantin Filbinger prüft ein Dokument"
+                      : "Dr Konstantin Filbinger reviewing a document"
+                  }
+                  width={1122}
+                  height={1402}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-[50%_18%] block"
+                  referrerPolicy="no-referrer"
+                />
+              </picture>
             </div>
           </div>
         </div>
       </motion.section>
 
       {/* =========================================================================
-          SECTION 02 — APPROACH / BERATUNGSANSATZ (Manifesto Split Layout)
+          SECTION 02 — APPROACH / BERATUNGSANSATZ
           ========================================================================= */}
       <section
         id="beratungsansatz"
         aria-labelledby="beratungsansatz-heading"
-        className="py-16 md:py-24 border-b border-charcoal/10 relative"
+        className="scroll-mt-24 py-16 md:py-22 lg:py-24 relative"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-white border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FFFFFF] [clip-path:inset(0_-100vmax)]"
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Label & Heading */}
           <div className="lg:col-span-5 space-y-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-              {c.approach.label}
-            </span>
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {stripSectionNum(c.approach.label)}
+            </p>
             <h2
               id="beratungsansatz-heading"
-              className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.14]"
+              className="font-serif text-[2rem] sm:text-[2.5rem] lg:text-[2.875rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.12] text-balance"
             >
               {c.approach.heading}
             </h2>
           </div>
 
-          {/* Right Column: Editorial Copy & Emphasised Closing Statement */}
-          <div className="lg:col-span-7 space-y-6 text-charcoal/85 font-sans text-base sm:text-lg leading-relaxed lg:pt-8 max-w-2xl">
+          <div className="lg:col-span-7 space-y-5 font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.72] max-w-[58ch] lg:pt-7">
             {c.approach.body.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
-            <p className="pt-5 border-t border-charcoal/10 text-charcoal font-medium">
+            <p className="pt-5 border-t border-charcoal/12 font-serif text-[1.25rem] sm:text-[1.4rem] text-charcoal leading-[1.45] font-normal">
               {c.approach.closingStatement}
             </p>
           </div>
@@ -195,182 +230,93 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
       </section>
 
       {/* =========================================================================
-          SECTION 03 — SCOPE / LEISTUNGSUMFANG (Numbered "So arbeitet Varda" Layout)
+          SECTION 03 — SCOPE / LEISTUNGSUMFANG
           ========================================================================= */}
       <section
         id="leistungsumfang"
         aria-labelledby="leistungsumfang-heading"
-        className="py-16 md:py-20 border-b border-charcoal/10 relative"
+        className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative"
       >
-        <div className="space-y-4 mb-12 md:mb-14 max-w-4xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-            {c.scope.label}
-          </span>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-paper-light border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FAF8F4] [clip-path:inset(0_-100vmax)]"
+        />
+
+        <div className="space-y-4 mb-12 md:mb-14 max-w-3xl">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+            {stripSectionNum(c.scope.label)}
+          </p>
           <h2
             id="leistungsumfang-heading"
-            className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]"
+            className="font-serif text-[2rem] sm:text-[2.625rem] lg:text-[3rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.1]"
           >
             {c.scope.heading}
           </h2>
-          <p className="font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-3xl pt-1">
+          <p className="font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.68] max-w-[60ch]">
             {c.scope.intro}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10 md:gap-y-12 items-stretch">
           {c.scope.items.map((item) => (
-            <div
+            <article
               key={item.num}
-              className="border-t border-charcoal/25 pt-6 flex flex-col justify-start space-y-3.5 group hover:border-[#C0823E] transition-colors duration-300"
+              className="border-t border-charcoal/18 pt-6 space-y-3"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-[#C0823E] tracking-widest uppercase">
-                  {item.num}
-                </span>
-              </div>
-              <h3 className="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug">
+              <span className="font-sans text-[11px] font-medium text-[#8F5E27] tracking-[0.14em] uppercase block">
+                {item.num}
+              </span>
+              <h3 className="font-serif text-[1.5rem] sm:text-[1.75rem] font-normal text-charcoal leading-[1.2]">
                 {item.title}
               </h3>
-              <p className="font-sans text-sm sm:text-[15px] text-charcoal/80 leading-relaxed pt-1">
+              <p className="font-sans text-[15px] sm:text-[15.5px] text-[#3A3A40] leading-[1.68] max-w-[48ch]">
                 {item.body}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 04 — EXAMPLE / BEISPIEL (Rectangular Excerpt & Semantic Redline)
-          ========================================================================= */}
-      <section
-        id="beispiel"
-        aria-labelledby="beispiel-heading"
-        className="py-16 md:py-24 border-b border-charcoal/10 relative"
-      >
-        <div className="space-y-4 mb-10 md:mb-14 max-w-4xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-            {c.example.label}
-          </span>
-          <h2
-            id="beispiel-heading"
-            className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]"
-          >
-            {c.example.heading}
-          </h2>
-          <p className="font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-3xl pt-1">
-            {c.example.context}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column (lg:col-span-7): Understated Rectangular Contract Excerpt Panel */}
-          <div className="lg:col-span-7 border border-charcoal/15 bg-[#FAF8F4] divide-y divide-charcoal/15 shadow-2xs">
-            {/* Original Draft */}
-            <div className="p-6 sm:p-8 space-y-3">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-charcoal/55 font-bold block">
-                {c.example.originalLabel}
-              </span>
-              <p className="font-serif text-base sm:text-lg text-charcoal/80 leading-relaxed">
-                {c.example.originalDraft}
-              </p>
-            </div>
-
-            {/* Illustrative Legal Redline */}
-            <div className="p-6 sm:p-8 space-y-3 bg-white border-t-2 border-t-[#C0823E]">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#C0823E] font-bold block">
-                {c.example.redlineLabel}
-              </span>
-              <p className="font-serif text-base sm:text-lg text-charcoal leading-relaxed">
-                {c.example.redlineSegments.map((segment, idx) => {
-                  if (segment.type === "del") {
-                    return (
-                      <del
-                        key={idx}
-                        className="text-[#8F3A3A] bg-[#8F3A3A]/8 line-through decoration-[#8F3A3A]/75 px-0.5"
-                      >
-                        {segment.content}
-                      </del>
-                    );
-                  }
-                  if (segment.type === "ins") {
-                    return (
-                      <ins
-                        key={idx}
-                        className="text-[#2D5F43] bg-[#2D5F43]/8 underline decoration-[#2D5F43]/75 underline-offset-4 px-0.5"
-                      >
-                        {segment.content}
-                      </ins>
-                    );
-                  }
-                  return <React.Fragment key={idx}>{segment.content}</React.Fragment>;
-                })}
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column (lg:col-span-5): Explanation & Disclaimer Note */}
-          <div className="lg:col-span-5 space-y-5 lg:pt-1">
-            <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal leading-snug">
-              {c.example.explanationHeading}
-            </h3>
-
-            <div className="space-y-4 font-sans text-base text-charcoal/85 leading-relaxed">
-              {c.example.explanationParagraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-
-            <div className="pt-4 border-t border-charcoal/15">
-              <p className="font-mono text-xs text-charcoal/60 leading-relaxed">
-                {c.example.note}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 05 — TYPES OF CONTRACTS / VERTRAGSARTEN (Editorial List)
+          SECTION 04 — TYPES OF CONTRACTS / VERTRAGSARTEN
           ========================================================================= */}
       <section
         id="vertragsarten"
         aria-labelledby="vertragsarten-heading"
-        className="py-16 md:py-24 border-b border-charcoal/10 relative"
+        className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-white border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FFFFFF] [clip-path:inset(0_-100vmax)]"
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Label, Heading, Intro & Closing */}
-          <div className="lg:col-span-5 space-y-5">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-              {c.contractTypes.label}
-            </span>
+          <div className="lg:col-span-5 space-y-4">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {stripSectionNum(c.contractTypes.label)}
+            </p>
             <h2
               id="vertragsarten-heading"
-              className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]"
+              className="font-serif text-[2rem] sm:text-[2.5rem] lg:text-[2.875rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.12] text-balance"
             >
               {c.contractTypes.heading}
             </h2>
-            <p className="font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed pt-1">
+            <p className="font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.68] max-w-[46ch]">
               {c.contractTypes.intro}
             </p>
-            <p className="font-sans text-sm sm:text-base text-charcoal/70 leading-relaxed pt-4 border-t border-charcoal/10">
+            <p className="font-sans text-[14.5px] text-[#525259] leading-[1.65] pt-4 border-t border-charcoal/12 max-w-[46ch]">
               {c.contractTypes.closing}
             </p>
           </div>
 
-          {/* Right Column: Restrained Editorial List with Fine Dividing Lines */}
-          <div className="lg:col-span-7 lg:pt-2">
-            <ul className="border-t border-charcoal/20 divide-y divide-charcoal/15">
-              {c.contractTypes.categories.map((category, idx) => (
+          <div className="lg:col-span-7 lg:pt-7">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 border-t border-charcoal/18">
+              {c.contractTypes.categories.map((category) => (
                 <li
                   key={category}
-                  className="py-4 sm:py-4.5 flex items-baseline justify-between gap-4"
+                  className="py-4 pr-6 border-b border-charcoal/12 font-serif text-[1.175rem] sm:text-[1.25rem] text-charcoal font-normal leading-snug"
                 >
-                  <span className="font-serif text-lg sm:text-xl text-charcoal font-normal">
-                    {category}
-                  </span>
-                  <span className="font-mono text-[10px] tracking-widest text-[#C0823E] font-bold shrink-0">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+                  {category}
                 </li>
               ))}
             </ul>
@@ -379,24 +325,29 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
       </section>
 
       {/* =========================================================================
-          SECTION 06 — FEES / HONORAR (Editorial Fee Schedule)
+          SECTION 05 — FEES / HONORAR
           ========================================================================= */}
       <section
         id="honorar"
         aria-labelledby="honorar-heading"
-        className="py-16 md:py-24 border-b border-charcoal/10 relative"
+        className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative"
       >
-        <div className="space-y-4 mb-12 md:mb-14 max-w-4xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-            {c.fees.label}
-          </span>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-paper-light border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FAF8F4] [clip-path:inset(0_-100vmax)]"
+        />
+
+        <div className="space-y-4 mb-12 md:mb-14 max-w-3xl">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+            {stripSectionNum(c.fees.label)}
+          </p>
           <h2
             id="honorar-heading"
-            className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]"
+            className="font-serif text-[2rem] sm:text-[2.625rem] lg:text-[3rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.1]"
           >
             {c.fees.heading}
           </h2>
-          <p className="font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-3xl pt-1">
+          <p className="font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.68] max-w-[58ch]">
             {c.fees.intro}
           </p>
         </div>
@@ -405,22 +356,22 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
           {c.fees.tiers.map((tier) => (
             <div
               key={tier.code}
-              className="py-8 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline"
+              className="py-8 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-baseline"
             >
-              <div className="lg:col-span-8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
+              <div className="lg:col-span-8 space-y-2.5">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#8F5E27] block">
                   {tier.code}
                 </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal leading-snug">
+                <h3 className="font-serif text-[1.5rem] sm:text-[1.875rem] font-normal text-charcoal leading-snug">
                   {tier.title}
                 </h3>
-                <p className="font-sans text-base text-charcoal/80 leading-relaxed max-w-2xl pt-1">
+                <p className="font-sans text-[15px] sm:text-[16px] text-[#3A3A40] leading-[1.68] max-w-[58ch] pt-1">
                   {tier.description}
                 </p>
               </div>
 
               <div className="lg:col-span-4 lg:text-right">
-                <p className="font-serif text-2xl sm:text-3xl md:text-4xl font-medium text-charcoal tracking-tight">
+                <p className="font-serif text-[1.75rem] sm:text-[2.125rem] font-normal text-charcoal tracking-[-0.015em] whitespace-nowrap">
                   {tier.fee}
                 </p>
               </div>
@@ -428,48 +379,51 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
           ))}
         </div>
 
-        <div className="pt-8 border-t border-charcoal/20">
-          <p className="font-sans text-sm sm:text-base text-charcoal/75 leading-relaxed max-w-3xl">
+        <div className="pt-7 border-t border-charcoal/15">
+          <p className="font-sans text-[14.5px] sm:text-[15px] text-[#525259] leading-[1.68] max-w-[66ch]">
             {c.fees.closing}
           </p>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 07 — PROCESS / ABLAUF (Numbered "So arbeitet Varda" Layout)
+          SECTION 06 — PROCESS / ABLAUF
           ========================================================================= */}
       <section
         id="ablauf"
         aria-labelledby="ablauf-heading"
-        className="py-16 md:py-20 border-b border-charcoal/10 relative"
+        className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative"
       >
-        <div className="space-y-4 mb-12 md:mb-14 max-w-4xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-            {c.process.label}
-          </span>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-white border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FFFFFF] [clip-path:inset(0_-100vmax)]"
+        />
+
+        <div className="space-y-4 mb-12 md:mb-14 max-w-3xl">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+            {stripSectionNum(c.process.label)}
+          </p>
           <h2
             id="ablauf-heading"
-            className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]"
+            className="font-serif text-[2rem] sm:text-[2.625rem] lg:text-[3rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.1]"
           >
             {c.process.heading}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-10 gap-y-10 items-stretch">
           {c.process.steps.map((step) => (
             <div
               key={step.num}
-              className="border-t border-charcoal/25 pt-6 flex flex-col justify-start space-y-3.5 group hover:border-[#C0823E] transition-colors duration-300"
+              className="border-t border-charcoal/18 pt-6 space-y-3"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-[#C0823E] tracking-widest uppercase">
-                  {step.num}
-                </span>
-              </div>
-              <h3 className="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-snug">
+              <span className="font-sans text-[11px] font-medium text-[#8F5E27] tracking-[0.14em] uppercase block">
+                {step.num}
+              </span>
+              <h3 className="font-serif text-[1.35rem] sm:text-[1.45rem] font-normal text-charcoal leading-[1.24]">
                 {step.title}
               </h3>
-              <p className="font-sans text-sm sm:text-[15px] text-charcoal/80 leading-relaxed pt-1">
+              <p className="font-sans text-[14.5px] sm:text-[15px] text-[#3A3A40] leading-[1.64]">
                 {step.body}
               </p>
             </div>
@@ -478,68 +432,52 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
       </section>
 
       {/* =========================================================================
-          SECTION 08 — YOUR LAWYER / IHR ANSPRECHPARTNER (Existing Portrait)
+          SECTION 07 — YOUR LAWYER / IHR ANSPRECHPARTNER (Typography-Led, No Duplicate Photo)
           ========================================================================= */}
       <section
         id="ansprechpartner"
         aria-labelledby="ansprechpartner-heading"
-        className="py-16 md:py-24 border-b border-charcoal/10 relative"
+        className="scroll-mt-24 py-16 md:py-22 lg:py-24 relative"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-paper-light border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FAF8F4] [clip-path:inset(0_-100vmax)]"
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Existing Approved Portrait */}
-          <div className="lg:col-span-5 space-y-3">
-            <div className="bg-white border border-charcoal/15 p-2 sm:p-3 overflow-hidden shadow-2xs">
-              <div className="relative w-full aspect-[3/4] bg-stone-100 overflow-hidden">
-                <img
-                  src={konstiClarity}
-                  alt={c.partner.name}
-                  className="w-full h-full object-cover pointer-events-none"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-            </div>
-            <div className="font-mono text-[10px] uppercase tracking-widest text-charcoal/50 flex items-center justify-between pt-1 px-1">
-              <span>{c.partner.name}</span>
-              <span>{c.partner.locationLabel}</span>
+          <div className="lg:col-span-5 space-y-5">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {stripSectionNum(c.partner.label)}
+            </p>
+            <h2
+              id="ansprechpartner-heading"
+              className="font-serif text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.12] text-balance"
+            >
+              {c.partner.heading}
+            </h2>
+            <div className="pt-4 border-t border-charcoal/12 space-y-1">
+              <p className="font-serif text-[1.25rem] font-normal text-charcoal">
+                {c.partner.name}
+              </p>
+              <p className="font-sans text-[12px] uppercase tracking-[0.12em] text-[#525259]">
+                {c.partner.role} · {c.partner.locationLabel}
+              </p>
             </div>
           </div>
 
-          {/* Right Column: Editorial Biography Summary & Link */}
-          <div className="lg:col-span-7 space-y-6 max-w-2xl">
-            <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-                {c.partner.label}
-              </span>
-              <h2
-                id="ansprechpartner-heading"
-                className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]"
-              >
-                {c.partner.heading}
-              </h2>
-            </div>
+          <div className="lg:col-span-7 space-y-5 font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.72] max-w-[58ch] lg:pt-7">
+            {c.partner.body.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
 
-            <div className="pt-2 border-t border-charcoal/10 space-y-1">
-              <p className="font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                {c.partner.name}
-              </p>
-              <p className="font-mono text-xs uppercase tracking-widest text-charcoal/65">
-                {c.partner.role}
-              </p>
-            </div>
-
-            <div className="space-y-4 font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed pt-1">
-              {c.partner.body.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-
-            <div className="pt-4 border-t border-charcoal/10">
+            <div className="pt-5 border-t border-charcoal/12">
               <a
                 href={c.partner.profileLinkHref}
                 onClick={(e) => onNavigateHome?.(e, "#konstantin")}
-                className="font-mono text-xs uppercase tracking-[0.15em] font-bold text-charcoal hover:text-[#C0823E] border-b border-charcoal/40 hover:border-[#C0823E] pb-1 transition-colors inline-flex items-center"
+                className="group inline-flex items-center gap-2 font-sans text-[12px] uppercase tracking-[0.14em] font-medium text-charcoal hover:text-[#8F5E27] border-b border-charcoal/30 hover:border-[#8F5E27] pb-1 transition-colors"
               >
-                <span>{c.partner.profileLinkLabel}</span>
+                <span>{c.partner.profileLinkLabel.replace(/\s*→\s*$/, "")}</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -547,28 +485,33 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
       </section>
 
       {/* =========================================================================
-          SECTION 09 — FAQ / HÄUFIGE FRAGEN (Accessible Disclosure, All in DOM)
+          SECTION 08 — FAQ / HÄUFIGE FRAGEN (Accessible Disclosure, All in DOM)
           ========================================================================= */}
       <section
         id="haeufige-fragen"
         aria-labelledby="faq-heading"
-        className="py-16 md:py-24 border-b border-charcoal/10 relative"
+        className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-white border-b border-charcoal/10 [box-shadow:0_0_0_100vmax_#FFFFFF] [clip-path:inset(0_-100vmax)]"
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-4 space-y-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-              {c.faq.label}
-            </span>
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {stripSectionNum(c.faq.label)}
+            </p>
             <h2
               id="faq-heading"
-              className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]"
+              className="font-serif text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.12] text-balance"
             >
               {c.faq.heading}
             </h2>
           </div>
 
           <div className="lg:col-span-8">
-            <div className="border-t border-charcoal/20 divide-y divide-charcoal/15 border-b border-b-charcoal/20">
+            <div className="border-t border-charcoal/18 divide-y divide-charcoal/12 border-b border-b-charcoal/18">
               {c.faq.items.map((item, idx) => {
                 const isOpen = Boolean(openFaqIndices[idx]);
                 const buttonId = `contract-review-faq-btn-${idx}`;
@@ -583,15 +526,15 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => toggleFaq(idx)}
-                        className="w-full py-5 sm:py-6 flex items-start justify-between gap-6 text-left cursor-pointer group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C0823E]"
+                        className="w-full py-5 sm:py-6 flex items-start justify-between gap-6 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2"
                       >
-                        <span className="font-serif text-lg sm:text-xl font-medium text-charcoal group-hover:text-[#C0823E] transition-colors leading-snug">
+                        <span className="font-serif text-[1.15rem] sm:text-[1.275rem] font-normal text-charcoal group-hover:text-[#8F5E27] transition-colors leading-snug">
                           {item.question}
                         </span>
                         <ChevronDown
                           aria-hidden="true"
-                          className={`h-5 w-5 text-charcoal/50 group-hover:text-[#C0823E] shrink-0 mt-1 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-[#C0823E]" : ""
+                          className={`h-4 w-4 text-[#63636B] group-hover:text-[#8F5E27] shrink-0 mt-1.5 transition-transform duration-200 ${
+                            isOpen ? "rotate-180 text-[#8F5E27]" : ""
                           }`}
                         />
                       </button>
@@ -603,7 +546,7 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
                       hidden={!isOpen}
                       className="pb-6 pr-2 sm:pr-8"
                     >
-                      <p className="font-sans text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      <p className="font-sans text-[15px] sm:text-[15.5px] text-[#3A3A40] leading-[1.72] max-w-[64ch]">
                         {item.answer}
                       </p>
                     </div>
@@ -616,75 +559,77 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
       </section>
 
       {/* =========================================================================
-          SECTION 10 — CONTACT / KONTAKT (No Buttons / Forms / Upload / Booking)
+          SECTION 09 — FINAL CONTACT / KONTAKT
           ========================================================================= */}
       <section
         id="vertragspruefung-kontakt"
         aria-labelledby="vertragspruefung-kontakt-heading"
-        className="py-16 md:py-24 relative"
+        className="scroll-mt-24 py-16 md:py-20 lg:py-24 relative"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-paper-light [box-shadow:0_0_0_100vmax_#FAF8F4] [clip-path:inset(0_-100vmax)]"
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Heading, Subheading, Body & Closing Note */}
-          <div className="lg:col-span-7 space-y-5">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0823E] font-bold block">
-              {c.contact.label}
-            </span>
+          <div className="lg:col-span-7 space-y-4">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#8F5E27]">
+              {stripSectionNum(c.contact.label)}
+            </p>
             <h2
               id="vertragspruefung-kontakt-heading"
-              className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-charcoal leading-[1.12]"
+              className="font-serif text-[2rem] sm:text-[2.625rem] lg:text-[3rem] font-normal tracking-[-0.02em] text-charcoal leading-[1.1] text-balance"
             >
               {c.contact.heading}
             </h2>
-            <p className="font-serif text-xl sm:text-2xl text-charcoal/85 font-normal tracking-wide">
+            <p className="font-serif italic text-[1.35rem] sm:text-[1.6rem] text-charcoal/85 font-normal leading-[1.3]">
               {c.contact.subheading}
             </p>
-            <p className="font-sans text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-2xl pt-2">
+            <p className="font-sans text-[16px] sm:text-[17px] text-[#3A3A40] leading-[1.7] max-w-[54ch] pt-2">
               {c.contact.body}
             </p>
-            <p className="font-sans text-sm sm:text-base text-charcoal/70 leading-relaxed max-w-2xl pt-4 border-t border-charcoal/10">
+            <p className="font-sans text-[14px] sm:text-[14.5px] text-[#525259] leading-[1.65] max-w-[54ch] pt-4 border-t border-charcoal/12">
               {c.contact.closingNote}
             </p>
           </div>
 
-          {/* Right Column: Rectangular Contact Details Panel */}
-          <div className="lg:col-span-5 border border-charcoal/15 border-t-2 border-t-[#C0823E] bg-white p-6 md:p-8 space-y-6 shadow-2xs">
-            <div className="space-y-1 pb-4 border-b border-charcoal/10">
-              <p className="font-serif text-xl sm:text-2xl font-medium text-charcoal">
+          <div className="lg:col-span-5 lg:border-l lg:border-charcoal/12 lg:pl-10 xl:pl-14 space-y-8 lg:pt-7">
+            <div className="space-y-1">
+              <p className="font-serif text-[1.35rem] font-normal text-charcoal">
                 {c.contact.name}
               </p>
-              <p className="font-mono text-xs uppercase tracking-widest text-charcoal/65">
+              <p className="font-sans text-[12px] uppercase tracking-[0.12em] text-[#525259]">
                 {c.contact.role}
               </p>
             </div>
 
-            <div className="space-y-2.5">
-              <div className="flex items-center space-x-2 text-[#C0823E] text-xs font-mono">
-                <Mail className="h-4 w-4" />
-                <span className="uppercase tracking-widest font-bold text-[10px]">
-                  {c.contact.emailLabel}
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-6 border-t border-charcoal/12 space-y-3">
+              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#8F5E27] block">
+                {c.contact.emailLabel}
+              </span>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
                 <a
                   href={`mailto:${c.contact.email}`}
-                  className="font-serif text-xl sm:text-2xl font-bold text-charcoal hover:text-[#C0823E] transition-colors select-all break-all"
+                  className="group inline-flex items-baseline gap-2 font-serif text-[1.6rem] sm:text-[1.9rem] font-normal text-charcoal hover:text-[#8F5E27] border-b border-charcoal/40 hover:border-[#8F5E27] pb-0.5 transition-colors select-all break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
                 >
-                  {c.contact.email}
+                  <span>{c.contact.email}</span>
+                  <ArrowUpRight className="h-4.5 w-4.5 shrink-0 translate-y-0.5 text-charcoal/50 group-hover:text-[#8F5E27] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </a>
+
                 <button
                   type="button"
                   onClick={() => handleCopyEmail("contact")}
                   aria-label={c.hero.copyAriaLabel}
-                  className="inline-flex items-center gap-1.5 border border-charcoal/20 hover:border-[#C0823E] bg-[#FAF8F4] hover:bg-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-charcoal/80 hover:text-[#C0823E] transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 border border-charcoal/20 hover:border-[#8F5E27] bg-transparent hover:bg-white px-2.5 py-1.5 min-h-[34px] font-sans text-[11px] uppercase tracking-[0.12em] font-medium text-[#525259] hover:text-[#8F5E27] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
                 >
                   {copiedSource === "contact" ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#C0823E]" />
+                      <Check className="h-3.5 w-3.5 text-[#8F5E27]" aria-hidden="true" />
                       <span>{c.hero.copiedLabel}</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{c.hero.copyLabel}</span>
                     </>
                   )}
@@ -692,14 +637,43 @@ export default function ContractReviewPage({ lang, onNavigateHome }: ContractRev
               </div>
             </div>
 
-            <div className="space-y-2 pt-4 border-t border-charcoal/10">
-              <div className="flex items-center space-x-2 text-[#C0823E] text-xs font-mono">
-                <MapPin className="h-4 w-4" />
-                <span className="uppercase tracking-widest font-bold text-[10px]">
-                  {c.contact.addressLabel}
+            <div className="pt-6 border-t border-charcoal/12 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="space-y-1.5">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#63636B] block">
+                  {c.contact.phoneLabel}
                 </span>
+                <a
+                  href={c.contact.phoneHref}
+                  className="inline-flex items-baseline font-sans text-[15.5px] font-medium text-charcoal hover:text-[#8F5E27] border-b border-charcoal/25 hover:border-[#8F5E27] pb-0.5 transition-colors tabular-nums whitespace-nowrap min-h-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
+                >
+                  {c.contact.phoneDisplay}
+                </a>
               </div>
-              <address className="not-italic font-serif text-lg text-charcoal leading-snug">
+
+              <div className="space-y-1.5">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#63636B] block">
+                  {c.contact.whatsappLabel}
+                </span>
+                <a
+                  href={c.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-baseline gap-1.5 font-sans text-[15.5px] font-medium text-charcoal hover:text-[#8F5E27] border-b border-charcoal/25 hover:border-[#8F5E27] pb-0.5 transition-colors tabular-nums whitespace-nowrap min-h-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F5E27] focus-visible:ring-offset-2 focus-visible:ring-offset-paper-light"
+                >
+                  <span>{c.contact.whatsappDisplay}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-charcoal/45 group-hover:text-[#8F5E27] transition-colors" aria-hidden="true" />
+                </a>
+                <p className="font-sans text-[12px] leading-[1.55] text-[#525259] pt-1 max-w-[36ch]">
+                  {c.contact.whatsappNotice}
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-6 border-t border-charcoal/12 space-y-1.5">
+              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#63636B] block">
+                {c.contact.addressLabel}
+              </span>
+              <address className="not-italic font-sans text-[15.5px] text-charcoal/90 leading-[1.6]">
                 {c.contact.addressLines[0]}
                 <br />
                 {c.contact.addressLines[1]}

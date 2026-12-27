@@ -3,10 +3,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   staticContentData,
+  siteMetadata,
   renderStaticHtmlForLanguage,
+  buildJsonLdSchema,
   contractReviewMetadata,
   buildContractReviewJsonLdSchema,
-  renderContractReviewStaticHtmlForLanguage
+  renderContractReviewStaticHtmlForLanguage,
+  VARDA_CONTACT_CHANNELS
 } from '../src/staticContent.ts';
 import { contractReviewContent } from '../src/contractReviewContent.ts';
 
@@ -164,7 +167,7 @@ async function runRegressionTest() {
     console.log('✓ PASS: English static HTML does not contain obsolete standalone pricing section or anchor');
   }
 
-  // Verify Contract Review DE & EN static HTML completeness (all 10 sections, fees, example, all 11 FAQs, email, footer)
+  // Verify Contract Review DE & EN static HTML completeness (all 9 sections, fees, all 11 FAQs, email, footer) and confirm removed example is absent
   const checkContractReviewHtml = (html: string, lang: 'DE' | 'EN') => {
     const c = contractReviewContent[lang];
     const d = staticContentData[lang];
@@ -174,24 +177,24 @@ async function runRegressionTest() {
       { label: 'Contact email', ok: html.includes(c.hero.email) },
       { label: 'Section 02 Approach', ok: html.includes(c.approach.closingStatement) },
       { label: 'Section 03 Scope', ok: c.scope.items.every((i) => html.includes(i.title) && html.includes(i.body)) },
-      { label: 'Section 04 Example + redline', ok: html.includes(c.example.originalDraft) && html.includes('<del>') && html.includes('<ins>') },
-      { label: 'Section 05 Contract types', ok: c.contractTypes.categories.every((cat) => html.includes(cat)) },
-      { label: 'Section 06 Fees tiers', ok: c.fees.tiers.every((t) => html.includes(t.fee) && html.includes(t.description)) },
-      { label: 'Section 07 Process steps', ok: c.process.steps.every((s) => html.includes(s.title) && html.includes(s.body)) },
-      { label: 'Section 08 Partner bio', ok: c.partner.body.every((p) => html.includes(p)) },
-      { label: `Section 09 All ${c.faq.items.length} FAQs`, ok: c.faq.items.every((f) => html.includes(f.question) && html.includes(f.answer)) },
-      { label: 'Section 10 Contact note', ok: html.includes(c.contact.closingNote) },
+      { label: 'Removed illustrative example absent', ok: !html.includes('id="beispiel"') && !html.includes('Was anwaltliche Prüfung konkret verändert') && !html.includes('What a legal review changes in practice') && !html.includes('<del>') && !html.includes('<ins>') },
+      { label: 'Section 04 Contract types', ok: c.contractTypes.categories.every((cat) => html.includes(cat)) },
+      { label: 'Section 05 Fees tiers', ok: c.fees.tiers.every((t) => html.includes(t.fee) && html.includes(t.description)) },
+      { label: 'Section 06 Process steps', ok: c.process.steps.every((s) => html.includes(s.title) && html.includes(s.body)) },
+      { label: 'Section 07 Partner bio', ok: c.partner.body.every((p) => html.includes(p)) },
+      { label: `Section 08 All ${c.faq.items.length} FAQs`, ok: c.faq.items.every((f) => html.includes(f.question) && html.includes(f.answer)) },
+      { label: 'Section 09 Contact note', ok: html.includes(c.contact.closingNote) },
       { label: 'Header/Footer Navigation & Language links', ok: d.navLinks.every((n) => html.includes(n.label) && html.includes(`href="${n.href}"`)) && html.includes('href="/vertragspruefung/"') && html.includes('href="/en/contract-review/"') && html.includes(d.footerBarNote) }
     ];
 
     for (const check of checks) {
       if (!check.ok) {
-        console.error(`❌ FAIL [${lang} Contract Review]: Missing ${check.label}`);
+        console.error(`❌ FAIL [${lang} Contract Review]: Failed ${check.label}`);
         failed = true;
       }
     }
     if (checks.every((chk) => chk.ok)) {
-      console.log(`✓ PASS: ${lang} Contract Review static HTML contains all 10 sections, fees, redline, ${c.faq.items.length} FAQs, nav, language links, email & footer`);
+      console.log(`✓ PASS: ${lang} Contract Review static HTML contains all 9 sections, fees, ${c.faq.items.length} FAQs, nav, language links, email & footer (illustrative example removed)`);
     }
   };
 
@@ -275,15 +278,28 @@ async function runRegressionTest() {
 
   const buildHomeChecks = (lang: 'DE' | 'EN') => {
     const d = staticContentData[lang];
+    const meta = siteMetadata[lang];
     const crMandate = d.mandatesList[3];
     const expectedHref = lang === 'DE' ? '/vertragspruefung/' : '/en/contract-review/';
     return [
+      `<meta property="og:image" content="${meta.ogImageUrl}" />`,
+      `<meta property="og:image:width" content="${meta.ogImageWidth}" />`,
+      `<meta property="og:image:height" content="${meta.ogImageHeight}" />`,
+      `<meta property="og:image:alt" content="${meta.ogImageAlt}" />`,
+      `<meta name="twitter:card" content="summary_large_image" />`,
+      `<meta name="twitter:image" content="${meta.ogImageUrl}" />`,
+      `<meta name="twitter:image:alt" content="${meta.ogImageAlt}" />`,
       d.transactionDesc,
       crMandate.title,
       crMandate.body,
       `href="${expectedHref}"`,
       'href="/"',
       'href="/en/"',
+      VARDA_CONTACT_CHANNELS.phoneDisplay,
+      `href="${VARDA_CONTACT_CHANNELS.phoneHref}"`,
+      VARDA_CONTACT_CHANNELS.whatsappDisplay,
+      `href="${VARDA_CONTACT_CHANNELS.whatsappHref}"`,
+      d.contactConfidentialityNote,
       ...d.navLinks.map((n) => n.label)
     ];
   };
@@ -315,17 +331,27 @@ async function runRegressionTest() {
       `<meta property="og:description" content="${meta.description}" />`,
       `<meta property="og:type" content="website" />`,
       `<meta property="og:url" content="${meta.canonicalUrl}" />`,
+      `<meta property="og:image" content="${meta.ogImageUrl}" />`,
+      `<meta property="og:image:width" content="${meta.ogImageWidth}" />`,
+      `<meta property="og:image:height" content="${meta.ogImageHeight}" />`,
+      `<meta property="og:image:alt" content="${meta.ogImageAlt}" />`,
       `<meta property="og:locale" content="${meta.ogLocale}" />`,
       `<meta property="og:locale:alternate" content="${meta.ogLocaleAlternate}" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
       `<meta name="twitter:title" content="${meta.title}" />`,
       `<meta name="twitter:description" content="${meta.description}" />`,
+      `<meta name="twitter:image" content="${meta.ogImageUrl}" />`,
+      `<meta name="twitter:image:alt" content="${meta.ogImageAlt}" />`,
       c.hero.headingLines[0],
       c.fees.tiers[0].fee,
       c.faq.items[10].answer,
       'href="/vertragspruefung/"',
       'href="/en/contract-review/"',
-      'info@vardalegal.com'
+      'info@vardalegal.com',
+      VARDA_CONTACT_CHANNELS.phoneDisplay,
+      `href="${VARDA_CONTACT_CHANNELS.phoneHref}"`,
+      VARDA_CONTACT_CHANNELS.whatsappDisplay,
+      `href="${VARDA_CONTACT_CHANNELS.whatsappHref}"`
     ];
   };
 
@@ -336,6 +362,25 @@ async function runRegressionTest() {
   verifyHtmlFile('en/contract-review/index.html', enCrExpected, false);
   verifyHtmlFile('dist/vertragspruefung/index.html', deCrExpected, false);
   verifyHtmlFile('dist/en/contract-review/index.html', enCrExpected, false);
+
+  const socialAssets = [
+    'og-home-de.jpg',
+    'og-home-en.jpg',
+    'og-contract-review-de.jpg',
+    'og-contract-review-en.jpg'
+  ];
+  for (const filename of socialAssets) {
+    for (const dir of ['public/social', 'dist/social']) {
+      const assetPath = path.resolve(rootDir, dir, filename);
+      if (!fs.existsSync(assetPath)) {
+        console.error(`❌ FAIL: Missing social sharing image ${dir}/${filename}`);
+        failed = true;
+      }
+    }
+  }
+  if (!failed) {
+    console.log('✓ PASS: All 4 social sharing JPEG files verified in public/social/ and dist/social/');
+  }
 
   // 5. Verify Contract Review Schema.org structured data & public/sitemap.xml
   console.log('\n5. Verifying Schema.org entities and public/sitemap.xml...');
@@ -364,11 +409,19 @@ async function runRegressionTest() {
           faqNode.mainEntity[idx].acceptedAnswer?.text === item.answer
       );
 
-    if (!hasRequiredTypes || !legalServiceNode || !personNode || !offersOk || !faqMatchOk) {
-      console.error(`❌ FAIL [${l} JSON-LD]: Schema validation failed`);
+    const homeSchema = buildJsonLdSchema(l) as { '@graph': any[] };
+    const homeLegalService = homeSchema['@graph'].find((n) => n['@id'] === 'https://vardalegal.com/#legalservice');
+    const phoneOk =
+      homeLegalService?.telephone === VARDA_CONTACT_CHANNELS.phoneDisplay &&
+      legalServiceNode?.telephone === VARDA_CONTACT_CHANNELS.phoneDisplay &&
+      !JSON.stringify(homeSchema).includes('+49 89 21530930') &&
+      !JSON.stringify(schema).includes('+49 89 21530930');
+
+    if (!hasRequiredTypes || !legalServiceNode || !personNode || !offersOk || !faqMatchOk || !phoneOk) {
+      console.error(`❌ FAIL [${l} JSON-LD]: Schema validation failed (phoneOk=${phoneOk})`);
       failed = true;
     } else {
-      console.log(`✓ PASS: ${l} Contract Review JSON-LD verified (6 entities, stable @ids, pricing specs, ${faqNode.mainEntity.length} verbatim FAQs)`);
+      console.log(`✓ PASS: ${l} JSON-LD verified (6 CR entities, stable @ids, pricing specs, ${faqNode.mainEntity.length} verbatim FAQs, direct telephone ${VARDA_CONTACT_CHANNELS.phoneDisplay})`);
     }
   }
 

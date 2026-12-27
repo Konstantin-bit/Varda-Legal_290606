@@ -40,6 +40,10 @@ function renderHtmlDocument(
     <meta property="og:description" content="${meta.description}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${meta.canonicalUrl}" />
+    <meta property="og:image" content="${meta.ogImageUrl}" />
+    <meta property="og:image:width" content="${meta.ogImageWidth}" />
+    <meta property="og:image:height" content="${meta.ogImageHeight}" />
+    <meta property="og:image:alt" content="${meta.ogImageAlt}" />
     <meta property="og:locale" content="${meta.ogLocale}" />
     <meta property="og:locale:alternate" content="${meta.ogLocaleAlternate}" />
 
@@ -47,6 +51,8 @@ function renderHtmlDocument(
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${meta.title}" />
     <meta name="twitter:description" content="${meta.description}" />
+    <meta name="twitter:image" content="${meta.ogImageUrl}" />
+    <meta name="twitter:image:alt" content="${meta.ogImageAlt}" />
 
     <!-- Structured Data (JSON-LD) -->
     <script id="ld-json-schema" type="application/ld+json">

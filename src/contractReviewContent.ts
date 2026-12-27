@@ -35,21 +35,6 @@ export interface ContractReviewContent {
       body: string;
     }[];
   };
-  example: {
-    label: string;
-    heading: string;
-    context: string;
-    originalLabel: string;
-    originalDraft: string;
-    redlineLabel: string;
-    redlineSegments: {
-      type: "text" | "del" | "ins";
-      content: string;
-    }[];
-    explanationHeading: string;
-    explanationParagraphs: string[];
-    note: string;
-  };
   contractTypes: {
     label: string;
     heading: string;
@@ -105,6 +90,13 @@ export interface ContractReviewContent {
     role: string;
     emailLabel: string;
     email: string;
+    phoneLabel: string;
+    phoneDisplay: string;
+    phoneHref: string;
+    whatsappLabel: string;
+    whatsappDisplay: string;
+    whatsappHref: string;
+    whatsappNotice: string;
     addressLabel: string;
     addressLines: string[];
     closingNote: string;
@@ -169,38 +161,8 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
         }
       ]
     },
-    example: {
-      label: "04 / BEISPIEL",
-      heading: "Was anwaltliche Prüfung konkret verändert.",
-      context:
-        "Ein Unternehmen erbringt laufende Dienstleistungen für einen Geschäftskunden. Der Vertragsentwurf sieht vor, dass der Kunde die Zusammenarbeit jederzeit mit sofortiger Wirkung beenden kann.",
-      originalLabel: "URSPRÜNGLICHER ENTWURF",
-      originalDraft:
-        "Der Auftraggeber kann den Vertrag jederzeit mit sofortiger Wirkung kündigen. Bereits erbrachte Leistungen werden vergütet.",
-      redlineLabel: "ANWALTLICHE ÜBERARBEITUNG",
-      redlineSegments: [
-        { type: "text", content: "Der Auftraggeber kann den Vertrag " },
-        { type: "del", content: "jederzeit mit sofortiger Wirkung" },
-        { type: "text", content: " " },
-        { type: "ins", content: "ordentlich mit einer Frist von drei Monaten zum Monatsende" },
-        { type: "text", content: " kündigen. " },
-        { type: "del", content: "Bereits erbrachte Leistungen werden vergütet." },
-        { type: "text", content: " " },
-        {
-          type: "ins",
-          content:
-            "Die vertraglichen Vergütungsansprüche bis zum Wirksamwerden der Kündigung sowie das Recht zur Kündigung aus wichtigem Grund bleiben unberührt."
-        }
-      ],
-      explanationHeading: "Warum diese Änderung relevant sein kann.",
-      explanationParagraphs: [
-        "Die ursprüngliche Klausel berücksichtigt nicht, dass der Dienstleister Personal und Kapazitäten für die Vertragslaufzeit eingeplant haben könnte. Eine angemessene Kündigungsfrist kann dazu beitragen, dieses wirtschaftliche Risiko zu begrenzen.",
-        "Welche Regelung im konkreten Fall sinnvoll und rechtlich tragfähig ist, hängt insbesondere vom Vertragstyp, den Interessen der Parteien und der vereinbarten Risikoverteilung ab."
-      ],
-      note: "Fiktives, vereinfachtes Beispiel zur Veranschaulichung des Beratungsansatzes. Keine zur Übernahme bestimmte Musterklausel."
-    },
     contractTypes: {
-      label: "05 / VERTRAGSARTEN",
+      label: "04 / VERTRAGSARTEN",
       heading: "Verträge, mit denen Unternehmen arbeiten.",
       intro:
         "Ich prüfe insbesondere Vertragsentwürfe aus dem laufenden Geschäftsbetrieb sowie Verträge im Zusammenhang mit der Gründung und Entwicklung von Unternehmen.",
@@ -220,7 +182,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
         "Die Prüfung erfolgt auf Grundlage des deutschen Rechts. Bei komplexeren Vertragswerken stimme ich Leistungsumfang und Honorar individuell mit Ihnen ab."
     },
     fees: {
-      label: "06 / HONORAR",
+      label: "05 / HONORAR",
       heading: "Klarer Auftrag. Fester Preis.",
       intro:
         "Vor Beginn der Prüfung wissen Sie, welche Leistungen Sie erhalten und was diese kosten.",
@@ -244,7 +206,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
         "Welcher Leistungsumfang für Ihren Vertrag sinnvoll ist, klären wir vor der Mandatierung. Maßgeblich sind insbesondere die rechtliche Komplexität, die wirtschaftliche Bedeutung und der Umfang des Vertrags. Alle Honorare verstehen sich zzgl. gesetzlicher Umsatzsteuer."
     },
     process: {
-      label: "07 / ABLAUF",
+      label: "06 / ABLAUF",
       heading: "Vom Entwurf zur Entscheidung.",
       steps: [
         {
@@ -270,7 +232,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
       ]
     },
     partner: {
-      label: "08 / IHR ANSPRECHPARTNER",
+      label: "07 / IHR ANSPRECHPARTNER",
       heading: "Ihr Vertrag wird von einem Wirtschaftsanwalt geprüft. Persönlich.",
       name: "Dr. Konstantin Filbinger",
       role: "Rechtsanwalt · Gründer von Varda Legal",
@@ -284,7 +246,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
       profileLinkHref: "/#konstantin"
     },
     faq: {
-      label: "09 / HÄUFIGE FRAGEN",
+      label: "08 / HÄUFIGE FRAGEN",
       heading: "Was Sie vorab wissen sollten.",
       items: [
         {
@@ -345,7 +307,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
       ]
     },
     contact: {
-      label: "10 / KONTAKT",
+      label: "09 / KONTAKT",
       heading: "Sie haben bereits einen Entwurf?",
       subheading: "Lassen Sie uns darüber sprechen.",
       body: "Schildern Sie mir kurz, um welchen Vertrag es geht und was Sie damit erreichen möchten. Ich melde mich persönlich bei Ihnen und teile Ihnen mit, welchen Leistungsumfang ich empfehle und mit welchem Honorar Sie rechnen können.",
@@ -353,6 +315,14 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
       role: "Rechtsanwalt · Varda Legal",
       emailLabel: "E-MAIL",
       email: "info@vardalegal.com",
+      phoneLabel: "Telefon",
+      phoneDisplay: "+49 155 60961182",
+      phoneHref: "tel:+4915560961182",
+      whatsappLabel: "WhatsApp",
+      whatsappDisplay: "+49 176 51056043",
+      whatsappHref: "https://wa.me/4917651056043",
+      whatsappNotice:
+        "WhatsApp für allgemeine Kontaktanfragen und Terminabstimmungen. Bitte übermitteln Sie darüber keine vertraulichen Informationen oder Mandatsunterlagen.",
       addressLabel: "KANZLEISITZ",
       addressLines: ["Auenstraße 21", "80469 München"],
       closingNote:
@@ -421,41 +391,8 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
         }
       ]
     },
-    example: {
-      label: "04 / EXAMPLE",
-      heading: "What a legal review changes in practice.",
-      context:
-        "A business provides ongoing services to a commercial customer. The draft contract allows the customer to terminate the arrangement at any time with immediate effect.",
-      originalLabel: "ORIGINAL DRAFT",
-      originalDraft:
-        "The customer may terminate the agreement at any time with immediate effect. Services already provided shall be paid for.",
-      redlineLabel: "ILLUSTRATIVE LEGAL REVISION",
-      redlineSegments: [
-        { type: "text", content: "The customer may terminate the agreement " },
-        { type: "del", content: "at any time with immediate effect" },
-        { type: "text", content: " " },
-        {
-          type: "ins",
-          content: "for convenience by giving three months' notice, effective at the end of a calendar month"
-        },
-        { type: "text", content: ". " },
-        { type: "del", content: "Services already provided shall be paid for." },
-        { type: "text", content: " " },
-        {
-          type: "ins",
-          content:
-            "The contractual entitlement to remuneration until termination takes effect and the right to terminate for cause remain unaffected."
-        }
-      ],
-      explanationHeading: "Why this amendment may matter.",
-      explanationParagraphs: [
-        "The original clause does not take into account that the service provider may have allocated staff and capacity for the duration of the agreement. An appropriate notice period can help mitigate this commercial risk.",
-        "The appropriate and legally effective provision will depend, among other things, on the type of contract, the parties' interests and the agreed allocation of risk."
-      ],
-      note: "A fictional, simplified example illustrating the approach to legal review. Not intended as a model clause for use in other contracts."
-    },
     contractTypes: {
-      label: "05 / TYPES OF CONTRACTS",
+      label: "04 / TYPES OF CONTRACTS",
       heading: "The contracts businesses rely on.",
       intro:
         "I review contracts used in day-to-day business operations, as well as agreements relating to the establishment and development of companies.",
@@ -475,7 +412,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
         "Contracts are reviewed on the basis of German law. For more complex agreements, I agree the scope of work and fees with you individually."
     },
     fees: {
-      label: "06 / FEES",
+      label: "05 / FEES",
       heading: "A clear scope. A fixed fee.",
       intro:
         "Before the review begins, you know what work will be carried out and what it will cost.",
@@ -499,7 +436,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
         "The appropriate scope of work is agreed before engagement, taking into account the legal complexity, commercial significance and length of the agreement. All fees are exclusive of applicable VAT."
     },
     process: {
-      label: "07 / PROCESS",
+      label: "06 / PROCESS",
       heading: "From draft to decision.",
       steps: [
         {
@@ -525,7 +462,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
       ]
     },
     partner: {
-      label: "08 / YOUR LAWYER",
+      label: "07 / YOUR LAWYER",
       heading: "Your contract is reviewed by a commercial lawyer. Personally.",
       name: "Dr. Konstantin Filbinger",
       role: "German-qualified lawyer · Founder of Varda Legal",
@@ -539,7 +476,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
       profileLinkHref: "/en/#konstantin"
     },
     faq: {
-      label: "09 / FREQUENTLY ASKED QUESTIONS",
+      label: "08 / FREQUENTLY ASKED QUESTIONS",
       heading: "What you should know before getting in touch.",
       items: [
         {
@@ -600,7 +537,7 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
       ]
     },
     contact: {
-      label: "10 / CONTACT",
+      label: "09 / CONTACT",
       heading: "Already have a draft?",
       subheading: "Let's discuss it.",
       body: "Send me a brief description of the contract and what you want to achieve. I will respond personally and let you know what scope of work I recommend and what fee you can expect.",
@@ -608,6 +545,14 @@ export const contractReviewContent: Record<Language, ContractReviewContent> = {
       role: "German-qualified lawyer · Varda Legal",
       emailLabel: "EMAIL",
       email: "info@vardalegal.com",
+      phoneLabel: "Phone",
+      phoneDisplay: "+49 155 60961182",
+      phoneHref: "tel:+4915560961182",
+      whatsappLabel: "WhatsApp",
+      whatsappDisplay: "+49 176 51056043",
+      whatsappHref: "https://wa.me/4917651056043",
+      whatsappNotice:
+        "WhatsApp is available for general enquiries and appointment arrangements. Please do not send confidential information or engagement-related documents through this channel.",
       addressLabel: "MUNICH OFFICE",
       addressLines: ["Auenstraße 21", "80469 Munich, Germany"],
       closingNote:
