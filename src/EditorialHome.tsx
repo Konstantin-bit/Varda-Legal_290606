@@ -237,6 +237,7 @@ export default function EditorialHome({
             Eine fiktive Verhandlung und die Frage, wer nach dem Verkauf noch
             Einfluss auf den Kaufpreis hat.
           </p>
+          <a className="link" href="/quarterly/das-hoehere-angebot.pdf" download="Varda-Quarterly-1-2027-Das-hoehere-Angebot.pdf">Ausgabe herunterladen ↓ (PDF · 26 Seiten · 1,3 MB)</a>
         </section>
       </div>
       <div className="wrap row line bio" id="ich">
