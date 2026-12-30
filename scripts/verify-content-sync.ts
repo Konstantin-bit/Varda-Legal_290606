@@ -267,7 +267,9 @@ async function runRegressionTest() {
       return;
     }
     const content = fs.readFileSync(fullPath, 'utf-8');
-    const missing = expectedTexts.filter((txt) => !content.includes(txt));
+    // React escapes ampersands in pre-rendered text.
+    const decoded = content.replaceAll('&amp;', '&');
+    const missing = expectedTexts.filter((txt) => !content.includes(txt) && !decoded.includes(txt));
     if (missing.length > 0) {
       console.error(`❌ FAIL: ${relPath} is missing expected strings: ${missing.join(' | ')}`);
       failed = true;

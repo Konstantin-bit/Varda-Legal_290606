@@ -1,3 +1,6 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import EditorialHome from "../src/EditorialHome.tsx";
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -80,7 +83,9 @@ function generateHtml(lang: 'DE' | 'EN'): string {
   return renderHtmlDocument(
     siteMetadata[lang],
     buildJsonLdSchema(lang),
-    renderStaticHtmlForLanguage(lang)
+    lang === "DE"
+      ? renderToStaticMarkup(createElement(EditorialHome, {onLegal: () => {}}))
+      : renderStaticHtmlForLanguage(lang)
   );
 }
 

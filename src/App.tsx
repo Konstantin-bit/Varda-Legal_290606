@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import EditorialHome from "./EditorialHome";
+import "./editorial.css";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
@@ -63,6 +65,8 @@ import vardaContactCashmere1122 from "./assets/images/optimized/varda-contact-ca
 // Dedicated environment/variable configuration for recipient email
 const CONTACT_FORM_RECIPIENT = import.meta.env.VITE_CONTACT_FORM_RECIPIENT || "info@vardalegal.com";
 
+const aliases:Record<string,string>={home:'oben',letsgo:'kontakt',konstantin:'ich','so-arbeitet-varda':'arbeit','startups-scaleups':'struktur',mandate:'struktur',manifest:'arbeit','selected-deal':'transaktion','selected-experience':'ich',erfahrung:'ich',experience:'ich',fokus:'ma',methode:'arbeit',wir:'ich','beispiel-output':'mag'};
+function getSection(id:string){return document.getElementById(id==='home'&&document.querySelector('.editorial')?'oben':id) || document.getElementById(aliases[id]||'')}
 export default function App() {
   const [lang, setLang] = useState<Language>(() => {
     if (typeof window !== "undefined") {
@@ -91,7 +95,7 @@ export default function App() {
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
   const handleNavigateToConsult = (_msg: string) => {
-    document.getElementById("letsgo")?.scrollIntoView({ behavior: "smooth" });
+    getSection("letsgo")?.scrollIntoView({ behavior: "smooth" });
   };
 
   // Menu and legal modal state
@@ -224,7 +228,7 @@ export default function App() {
     setIsMenuOpen(false);
     setTimeout(() => {
       if (cleanHash && cleanHash !== "#home") {
-        const el = document.getElementById(cleanHash.slice(1));
+        const el = getSection(cleanHash.slice(1));
         if (el) {
           el.scrollIntoView({ behavior: "smooth" });
           return;
@@ -276,6 +280,7 @@ export default function App() {
         }, 150);
       } else {
         const anchors = [
+          "#oben","#struktur","#tech","#arbeit","#mag","#ich",
           "#home", 
           "#fokus", 
           "#methode", 
@@ -302,7 +307,7 @@ export default function App() {
           }
           setCurrentView("website");
           setTimeout(() => {
-            const element = document.getElementById(hash.slice(1));
+            const element = getSection(hash.slice(1));
             if (element) {
               element.scrollIntoView({ behavior: "smooth" });
             }
@@ -574,6 +579,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-paper-light text-charcoal selection:bg-[#8F5E27] selection:text-white">
+      {lang==="DE" && currentView==="website" ? <EditorialHome onLegal={setActiveLegalModal}/> : <>
       {/* Structural Varda Grid Lines - Background overlay (Subtle margins/columns mimic) */}
       <div className="pointer-events-none fixed inset-y-0 left-1/4 z-0 w-[1px] bg-charcoal/5 hidden md:block" />
       <div className="pointer-events-none fixed inset-y-0 left-2/4 z-0 w-[1px] bg-charcoal/5 hidden md:block" />
@@ -1974,6 +1980,7 @@ export default function App() {
         </div>
       </footer>
 
+      </>}
       {/* Elegant, high-fashion legal notices modal */}
       <AnimatePresence>
         {activeLegalModal && (
